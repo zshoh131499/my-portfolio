@@ -612,6 +612,142 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
 .hero.has-fluid .hero-fluid{opacity:.92}
 .hero.has-fluid .hero-particle-field{opacity:.3}
 @media(prefers-reduced-motion:reduce){.hero-fluid{display:none}}
+/* Work stage (assets/stage.js): pinned, scroll-driven Selected Work on large fine-pointer screens */
+.stage{display:none}
+html.has-stage body{overflow-x:clip}
+html.has-stage .projects{overflow:clip;padding-bottom:0}
+html.has-stage .projects-layout{position:absolute;left:0;top:0;width:100%;height:0;margin:0;overflow:hidden;visibility:hidden;pointer-events:none}
+html.has-stage .stage{display:block;position:relative;margin:1.5rem -2.5rem 0;height:calc(var(--stage-screens,4.3) * 100vh)}
+.stage-sticky{--stage-accent:94,234,212;--stage-k:1;position:sticky;top:0;height:100vh;overflow:clip;perspective:1500px;perspective-origin:50% 46%}
+.stage-sky{position:absolute;inset:0;pointer-events:none;opacity:var(--stage-k)}
+.stage-ambient,.stage-ghosts{position:absolute;inset:0}
+.stage-glow{position:absolute;left:-10%;top:-10%;width:120%;height:120%;max-width:none;object-fit:cover;opacity:0;filter:blur(80px) saturate(1.5);will-change:opacity;-webkit-mask-image:radial-gradient(ellipse 44% 58% at var(--ax,50%) 50%,#000,transparent 74%);mask-image:radial-gradient(ellipse 44% 58% at var(--ax,50%) 50%,#000,transparent 74%)}
+.stage-fx{position:absolute;inset:0;width:100%;height:100%}
+.stage-ghost{position:absolute;left:0;top:0;font-family:var(--font-display);font-weight:900;font-size:44vh;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(var(--stage-accent),.24);opacity:0;user-select:none;will-change:transform,opacity}
+.stage-window{position:absolute;left:0;top:0;z-index:2;padding:0;appearance:none;font:inherit;color:inherit;cursor:pointer;overflow:hidden;border:1px solid rgba(255,245,235,.2);border-radius:14px;background:#060b26;box-shadow:0 44px 90px rgba(0,0,0,.5),0 0 0 1px rgba(var(--stage-accent),.2),0 0 80px rgba(var(--stage-accent),.13);will-change:transform,width,height}
+.stage-slide{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;will-change:opacity,transform}
+.stage-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.17),transparent 46%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 30%)}
+.stage-glint{position:absolute;top:0;bottom:0;left:0;width:14%;translate:-50% 0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:linear-gradient(90deg,transparent,rgba(var(--stage-accent),.5) 42%,rgba(255,255,255,.95) 50%,rgba(var(--stage-accent),.5) 58%,transparent)}
+.stage-window{user-select:none;-webkit-user-select:none}
+.stage-window.is-dragging{cursor:grabbing}
+.stage-slide{pointer-events:none;-webkit-user-drag:none}
+.stage-chips{position:absolute;left:.85rem;right:.85rem;top:.85rem;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.stage-chip{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:var(--text-micro);line-height:1.4;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:.34rem .72rem;border-radius:999px;background:rgba(4,10,32,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,245,235,.14);color:rgb(var(--stage-accent))}
+.stage-labels{position:relative;display:block;height:2rem}
+.stage-label{position:absolute;left:0;top:0}
+.stage-count{color:rgba(255,245,235,.72);gap:.3em}
+.stage-digits{display:inline-block;height:1.4em;overflow:hidden;color:var(--cream);-webkit-mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent)}
+.stage-strip{display:block;will-change:transform}
+.stage-strip i{display:block;height:1.4em;font-style:normal}
+.stage-hint{position:absolute;right:.85rem;bottom:.85rem;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.14em;text-transform:uppercase;padding:.34rem .72rem;border-radius:999px;background:rgba(4,10,32,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,245,235,.14);color:var(--cream);opacity:0;transform:translateY(6px);transition:opacity var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
+.stage-window:hover .stage-hint,.stage-window:focus-visible .stage-hint{opacity:1;transform:none}
+.stage-sat{position:absolute;left:0;top:0;z-index:3;padding:0;border:0;background:none;appearance:none;cursor:pointer;will-change:transform,opacity}
+.stage-sat>span{display:block;width:100%;height:100%;overflow:hidden;border-radius:10px;border:1px solid rgba(255,245,235,.22);background:#060b26;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:stageFloat 7s ease-in-out infinite;animation-delay:var(--d,0s);transition:border-color var(--motion-base),scale var(--motion-base) var(--ease-out)}
+.stage-sat:hover>span,.stage-sat:focus-visible>span{border-color:rgb(var(--stage-accent));scale:1.05}
+.stage-sat img{width:100%;height:100%;max-width:none;object-fit:cover}
+@keyframes stageFloat{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+.stage-panel{position:absolute;top:50%;left:0;z-index:4;will-change:transform}
+.stage-panel[inert]{visibility:hidden}
+.stage-panel .proj-info{display:block;padding:0}
+.stage-panel .proj-info>*{will-change:opacity,transform}
+.stage-panel .proj-info h3{font-size:clamp(2rem,3.3vw,3.3rem);max-width:12ch;margin-bottom:1rem}
+.stage-panel .proj-info p{font-size:1rem;max-width:34rem;color:rgba(255,245,235,.68)}
+.stage-kicker,.stage-panel .featured-case-kicker{display:flex;justify-content:space-between;gap:1rem;margin-bottom:1.2rem;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--stage-accent))}
+.stage-kicker span:last-child{color:rgba(255,245,235,.6)}
+.stage-rail{position:absolute;left:50%;bottom:1.5rem;z-index:5;display:flex;padding:.3rem;translate:-50% 0;border-radius:12px;background:rgba(7,14,43,.58);backdrop-filter:blur(16px);border:1px solid rgba(255,245,235,.12);box-shadow:var(--shadow-card)}
+.stage-rail button{position:relative;z-index:1;min-height:44px;padding:0 1.05rem;border:0;background:none;cursor:pointer;white-space:nowrap;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,245,235,.62);transition:color var(--motion-base) var(--ease-out)}
+.stage-rail button:hover{color:var(--cream)}
+.stage-rail button[aria-current="true"]{color:var(--navy);font-weight:700}
+.stage-rail-ind{position:absolute;left:0;top:.3rem;bottom:.3rem;width:0;border-radius:8px;background:rgb(var(--stage-accent));will-change:transform,width}
+
+/* Site sky: one fixed animated backdrop behind every section below the hero. */
+.site-sky{display:none}
+html.has-sky{background:#060b26}
+html.has-sky body{background:transparent}
+html.has-sky .site-sky{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+html.has-sky .about,html.has-sky .projects,html.has-sky .signal-lab,html.has-sky .experience-section,html.has-sky .education-section,html.has-sky .contact-section{background:transparent}
+/* The hero dissolves into the sky instead of ending on a hard navy edge. */
+html.has-sky .hero-video,html.has-sky .hero-overlay{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.72) 64%,rgba(0,0,0,.3) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.72) 64%,rgba(0,0,0,.3) 84%,transparent 100%)}
+html.has-sky .hero-overlay{background:linear-gradient(180deg,rgba(12,20,69,0) 0%,rgba(12,20,69,0) 36%,rgba(10,17,58,.5) 60%,rgba(6,11,38,.78) 100%)}
+html.has-sky .projects{padding-top:6rem}
+html.has-sky .tools-section{background:rgba(5,11,34,.34);backdrop-filter:blur(10px)}
+html.has-sky footer{background:rgba(6,11,38,.66)}
+html.has-sky .expertise-merged::before{background:linear-gradient(180deg,rgba(6,11,38,0),rgba(6,11,38,.3));border-top:0;box-shadow:none}
+
+/* About: editorial statement, free-standing portrait, scroll-lit manifesto. */
+.about{padding:8.5rem 2.5rem 6rem}
+.about-inner{max-width:1320px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2rem;row-gap:0;align-items:start}
+.about-head{grid-column:1/-1;grid-row:1;position:relative;z-index:2;pointer-events:none}
+.about-title{font-size:clamp(3.1rem,10.4vw,10.5rem);font-weight:900;line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:0}
+.about-title>span{display:block;will-change:transform}
+.about-l2{padding-left:14%}
+.about-l3{color:transparent;-webkit-text-stroke:1.5px var(--pool);padding-left:3%}
+.about-visual{grid-column:9/-1;grid-row:1/span 2;position:relative;z-index:1;margin-top:11rem;justify-self:end;width:min(100%,236px);margin-right:3rem}
+.about-card,.about-card:hover{background:none;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible;text-align:left;transform:none}
+.about-card::before{display:none}
+.about-portrait{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 14px 14px;background:#0a1238;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(255,245,235,.14);rotate:3deg}
+.about-portrait img{position:absolute;left:0;top:-7%;width:100%;height:114%;max-width:none;object-fit:cover;transform:translate3d(0,var(--about-par,0px),0);will-change:transform}
+.about-portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(0,212,255,.16),transparent 42%,rgba(192,132,252,.2));mix-blend-mode:screen;pointer-events:none}
+.about-ring{position:absolute;left:-3.6rem;top:0;margin-top:calc(125% - 6.2rem);width:7.2rem;height:7.2rem;z-index:2;overflow:visible;transform:rotate(var(--about-spin,0deg));will-change:transform}
+.about-ring text{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;fill:var(--cream)}
+.about-ring-mark{fill:var(--pool)}
+.about-meta{margin-top:2.2rem;padding-left:0}
+.about-meta .about-name{font-size:1.25rem;margin-bottom:.35rem}
+.about-meta .about-titles{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.1em;text-transform:uppercase;line-height:1.8;color:rgba(255,245,235,.62);margin-bottom:1rem}
+.about-meta .about-badges{justify-content:flex-start}
+.about-text{grid-column:1/8;grid-row:2;margin-top:4.5rem;max-width:52rem}
+.about-text p{font-family:var(--font-display);font-weight:500;font-size:clamp(1.25rem,2.05vw,1.95rem);line-height:1.42;letter-spacing:-.01em;color:var(--cream);margin-bottom:1.6em;text-wrap:pretty}
+.about-text p:last-child{margin-bottom:0}
+.about-text strong{font-weight:700}
+.about-text .w{opacity:var(--o,1);transition:opacity 220ms linear,color 220ms linear}
+.about-text strong .w.is-lit,.about-text.is-plain strong{color:var(--pool)}
+.about-text p:nth-child(2) strong .w.is-lit{color:var(--sunset-purple)}
+.about-text p:nth-child(3) strong .w.is-lit{color:var(--mint)}
+
+/* Expertise: four oversized type rows in place of cards. One row is open at a time. */
+.expertise-merged{max-width:1320px;border-top:0;margin-top:7rem;padding-top:3rem}
+.expertise-cards{display:block;margin-top:1.5rem;border-top:1px solid rgba(255,245,235,.16)}
+.expertise-cards .exp-card{--acc:var(--pool);display:block;min-height:0;padding:0;border:0;border-bottom:1px solid rgba(255,245,235,.16);border-radius:0;background:none;box-shadow:none;transform:none;overflow:visible}
+.expertise-cards .exp-card-product{--acc:var(--mint)}
+.expertise-cards .exp-card-game{--acc:var(--sunset-purple)}
+.expertise-cards .exp-card-vfx{--acc:var(--coral)}
+.expertise-cards .exp-card::before{display:none}
+.expertise-cards .exp-card::after{content:'';display:block;position:absolute;inset:auto 0 -1px 0;height:1px;border-radius:0;opacity:1;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-effect) var(--ease-out);z-index:1}
+.expertise-cards .exp-card.is-open::after{transform:scaleX(1)}
+.expertise-cards .exp-card[data-expertise-mode]:hover,.expertise-cards .exp-card[data-expertise-mode]:focus-within,.expertise-cards .exp-card.is-motion-active{border-color:rgba(255,245,235,.16);box-shadow:none;transform:none}
+.exp-row{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto auto;align-items:center;column-gap:1.5rem;padding:1.15rem 0;cursor:pointer}
+.exp-index{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.18em;color:rgba(255,245,235,.5);transition:color var(--motion-base)}
+.expertise-cards .exp-card h3{margin:0;font-size:clamp(2.1rem,7vw,6.6rem);font-weight:900;line-height:1;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(255,245,235,.5);transition:color var(--motion-slow) var(--ease-out),-webkit-text-stroke-color var(--motion-slow) var(--ease-out),transform var(--motion-slow) var(--ease-out)}
+.expertise-cards .exp-card.is-open h3{color:var(--acc);-webkit-text-stroke-color:var(--acc);transform:translateX(1.4rem)}
+.expertise-cards .exp-card.is-open .exp-index{color:var(--acc)}
+.expertise-cards .product-kicker{color:var(--mint)}
+.expertise-cards .exp-card-icon,.expertise-cards .icon-product{width:52px;height:44px;margin:0;border-radius:999px}
+.exp-detail{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--motion-slow) var(--ease-out)}
+html.has-exp-list .exp-card:not(.is-open) .exp-detail{grid-template-rows:0fr}
+.exp-detail-inner{min-height:0;overflow:hidden;display:grid;grid-template-columns:3.5rem minmax(0,34rem) minmax(0,1fr);column-gap:1.5rem;align-items:start;transition:opacity var(--motion-slow) var(--ease-out)}
+html.has-exp-list .exp-card:not(.is-open) .exp-detail-inner{opacity:0}
+.expertise-cards .exp-detail-inner p{grid-column:2;margin:.2rem 0 2.2rem 1.4rem;max-width:none;font-size:1.02rem;line-height:1.75;color:rgba(255,245,235,.74)}
+.expertise-cards .exp-detail-inner .exp-tags{grid-column:3;justify-content:flex-end;align-content:flex-start;margin:.5rem 0 2.2rem;gap:.5rem 1rem}
+.expertise-cards .exp-card.is-open .exp-tags span{border-bottom-color:var(--acc);color:rgba(255,245,235,.78)}
+html.has-sky .expertise-vfx{opacity:.42}
+@media(max-width:900px){
+  .about{padding:5rem 1.5rem 4rem}
+  .about-title{font-size:clamp(2.2rem,11.2vw,7rem)}
+  .about-l2{padding-left:8%}
+  .about-visual{grid-column:1/-1;grid-row:2;justify-self:start;width:min(46%,180px);margin:2.5rem 0 0 2.6rem}
+  .about-text{grid-column:1/-1;grid-row:3;margin-top:3rem}
+  .expertise-merged{margin-top:4.5rem}
+  .exp-row{grid-template-columns:2rem minmax(0,1fr) auto;column-gap:.8rem}
+  .expertise-cards .product-kicker{display:none}
+  .expertise-cards .exp-card h3{white-space:normal;font-size:clamp(1.9rem,9.4vw,4.4rem)}
+  .expertise-cards .exp-card.is-open h3{transform:translateX(.4rem)}
+  .exp-detail-inner{grid-template-columns:2rem minmax(0,1fr);column-gap:.8rem}
+  .expertise-cards .exp-detail-inner p{margin:.2rem 0 1.2rem .4rem}
+  .expertise-cards .exp-detail-inner .exp-tags{grid-column:2;justify-content:flex-start;margin:0 0 1.8rem .4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .exp-detail,.exp-detail-inner,.expertise-cards .exp-card h3,.expertise-cards .exp-card::after{transition:none}
+}
 </style>
 </head>
 <body>
@@ -670,7 +806,7 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
     <p class="section-note">Product thinking leads the story, followed by selected worlds, systems, and visual craft.</p>
     <div class="projects-layout">
 
-      <div class="proj" id="proj-bizsim">
+      <div class="proj" id="proj-bizsim" data-stage-label="Simulator">
         <div class="proj-top flip">
           <div class="proj-info">
             <div class="featured-case-kicker"><span>Featured Product Case</span><span>Product · AI · Front-end</span></div>
@@ -697,7 +833,7 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
         </div>
       </div>
 
-      <div class="proj" id="proj-dream">
+      <div class="proj" id="proj-dream" data-stage-label="Dream Raiders">
         <div class="proj-top">
           <button class="proj-thumb" type="button" aria-label="Open Dream Raiders 2 image preview">
             <img id="dream-hero" src="assets/images/dream-raiders-2-hero.webp" alt="Dream Raiders 2 combat interface and visual effects" width="1080" height="800" loading="lazy" decoding="async">
@@ -717,7 +853,7 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
         </div>
       </div>
 
-      <div class="proj" id="proj-exile">
+      <div class="proj" id="proj-exile" data-stage-label="Freestyle Exile">
         <div class="proj-top flip">
           <div class="proj-info">
             <h3>Freestyle Exile</h3>
@@ -738,7 +874,7 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
         </div>
       </div>
 
-      <div class="proj" id="proj-calli">
+      <div class="proj" id="proj-calli" data-stage-label="Calligraphy">
         <div class="proj-top">
           <button class="proj-thumb" type="button" aria-label="Open Calligraphy and 3D image preview">
             <img id="calli-hero" src="assets/images/calligraphy-3d-hero.webp" alt="Chinese calligraphy transformed into a 3D exhibition environment" width="1400" height="599" loading="lazy" decoding="async">
@@ -765,20 +901,23 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
 </section>
 
 <section class="about" id="about">
-  <div class="float-shape" style="width:300px;height:300px;background:rgba(0,212,255,.06);top:10%;right:-5%"></div>
-  <div class="float-shape" style="width:200px;height:200px;background:rgba(192,132,252,.05);bottom:15%;left:-3%;animation-delay:-3s"></div>
   <div class="about-inner">
+    <div class="about-head">
+      <div class="stag">✦ About Me</div>
+      <h2 class="stitle about-title"><span class="about-l1">Design With</span><span class="about-l2">Intention</span><span class="about-l3">&amp; Soul</span></h2>
+    </div>
     <div class="about-visual">
       <div class="about-card">
-        <div class="about-avatar" style="padding:0;overflow:hidden"><img src="assets/images/toby-tang-headshot.webp" alt="Portrait of Aicheng Toby Tang" width="300" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
-        <div class="about-name">Aicheng (Toby) Tang</div>
-        <div class="about-titles">Product Designer · UI/UX Designer · Game Designer · VFX Artist</div>
-        <div class="about-badges"><span class="badge badge-ux">UX Research</span><span class="badge badge-ux">UI Design</span><span class="badge badge-game">Game Design</span><span class="badge badge-vfx">VFX Art</span><span class="badge badge-3d">3D Modeling</span></div>
+        <div class="about-portrait"><img src="assets/images/toby-tang-headshot.webp" alt="Portrait of Aicheng Toby Tang" width="300" height="300" loading="lazy" decoding="async"></div>
+        <svg class="about-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><path id="aboutRingPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#aboutRingPath" textLength="496" lengthAdjust="spacing">Product ✦ UI / UX ✦ Game Design ✦ VFX Art ✦</textPath></text><path class="about-ring-mark" d="M100 78 L104.5 95.5 L122 100 L104.5 104.5 L100 122 L95.5 104.5 L78 100 L95.5 95.5 Z"/></svg>
+        <div class="about-meta">
+          <div class="about-name">Aicheng (Toby) Tang</div>
+          <div class="about-titles">Product Designer · UI/UX Designer · Game Designer · VFX Artist</div>
+          <div class="about-badges"><span class="badge badge-ux">UX Research</span><span class="badge badge-ux">UI Design</span><span class="badge badge-game">Game Design</span><span class="badge badge-vfx">VFX Art</span><span class="badge badge-3d">3D Modeling</span></div>
+        </div>
       </div>
     </div>
-    <div class="about-text">
-      <div class="stag">✦ About Me</div>
-      <h2 class="stitle">Design With<br>Intention & Soul</h2>
+    <div class="about-text" data-scrub-text>
       <p>Hi, I'm <strong>Toby</strong> — a creative who works at the intersection of <strong>UI/UX design</strong>, <strong>game design</strong>, and <strong>visual effects art</strong>.</p>
       <p>I believe the best design feels like a waking dream — intuitive yet unexpected, functional yet beautiful. My UX-driven approach ensures every interface serves its users, while my VFX background adds layers of <strong>visual storytelling</strong> that turn interactions into moments.</p>
       <p>Whether it's crafting seamless user flows, designing gameplay systems, or building particle simulations — I bring a <strong>holistic vision</strong> that bridges art and logic.</p>
@@ -788,10 +927,22 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
     <canvas class="expertise-vfx" id="expertiseVfx" aria-hidden="true"></canvas>
     <div class="stag">✦ What I Do</div><h2 class="stitle">Core Expertise</h2>
     <div class="expertise-cards">
-      <div class="exp-card exp-card-product" data-capability="product" data-expertise-mode="grid"><div class="product-card-top"><button class="exp-card-icon exp-motion-trigger icon-product" type="button" aria-label="Preview Product Design particle grid">PD</button><span class="product-kicker">Primary Focus</span></div><h3>Product Design</h3><p>I design the product layer and build the front end behind it: flows, interaction models, design systems, and polished interfaces that can move from Figma into production.</p><div class="product-proof"><span>Product Thinking</span><span>Figma to React</span><span>Ship-ready UI</span></div></div>
-      <div class="exp-card exp-card-ux" data-capability="ux" data-expertise-mode="nodes"><button class="exp-card-icon exp-motion-trigger icon-ux" type="button" aria-label="Preview UI and UX flow nodes">UX</button><h3>UI / UX Design</h3><p>User research, wireframing, prototyping, and building interfaces that feel natural. Translating complex systems into seamless, delightful journeys.</p><div class="exp-tags"><span>Figma</span><span>User Research</span><span>Wireframing</span><span>Prototyping</span><span>Usability Testing</span><span>Design Systems</span><span>HCI</span></div></div>
-      <div class="exp-card exp-card-game" data-capability="game" data-expertise-mode="trails"><button class="exp-card-icon exp-motion-trigger icon-game" type="button" aria-label="Preview Game Design trajectory trails">GD</button><h3>Game Design</h3><p>Concept development, mechanics design, level design, and systems balancing. Crafting gameplay loops that keep players in flow.</p><div class="exp-tags"><span>Unity</span><span>Game Programming</span><span>Level Design</span><span>Systems Design</span><span>Playtesting</span><span>GDD</span><span>Narrative</span></div></div>
-      <div class="exp-card exp-card-vfx" data-capability="vfx" data-expertise-mode="ripple"><button class="exp-card-icon exp-motion-trigger icon-vfx" type="button" aria-label="Preview VFX energy ripple">FX</button><h3>VFX Art</h3><p>Real-time & pre-rendered visual effects, particle systems, shaders, and compositing that add spectacle and emotion.</p><div class="exp-tags"><span>Houdini</span><span>After Effects</span><span>VFX Graph</span><span>Shader Graph</span><span>Particle System</span><span>Blender</span><span>Unity</span></div></div>
+      <div class="exp-card exp-card-product" data-capability="product" data-expertise-mode="grid">
+        <div class="exp-row"><span class="exp-index">01</span><h3>Product Design</h3><span class="product-kicker">Primary Focus</span><button class="exp-card-icon exp-motion-trigger icon-product" type="button" aria-expanded="true" aria-controls="exp-detail-1" aria-label="Preview Product Design particle grid">PD</button></div>
+        <div class="exp-detail" id="exp-detail-1"><div class="exp-detail-inner"><p>I design the product layer and build the front end behind it: flows, interaction models, design systems, and polished interfaces that can move from Figma into production.</p><div class="exp-tags"><span>Product Thinking</span><span>Figma to React</span><span>Ship-ready UI</span></div></div></div>
+      </div>
+      <div class="exp-card exp-card-ux" data-capability="ux" data-expertise-mode="nodes">
+        <div class="exp-row"><span class="exp-index">02</span><h3>UI / UX Design</h3><span class="product-kicker" aria-hidden="true"></span><button class="exp-card-icon exp-motion-trigger icon-ux" type="button" aria-expanded="true" aria-controls="exp-detail-2" aria-label="Preview UI and UX flow nodes">UX</button></div>
+        <div class="exp-detail" id="exp-detail-2"><div class="exp-detail-inner"><p>User research, wireframing, prototyping, and building interfaces that feel natural. Translating complex systems into seamless, delightful journeys.</p><div class="exp-tags"><span>Figma</span><span>User Research</span><span>Wireframing</span><span>Prototyping</span><span>Usability Testing</span><span>Design Systems</span><span>HCI</span></div></div></div>
+      </div>
+      <div class="exp-card exp-card-game" data-capability="game" data-expertise-mode="trails">
+        <div class="exp-row"><span class="exp-index">03</span><h3>Game Design</h3><span class="product-kicker" aria-hidden="true"></span><button class="exp-card-icon exp-motion-trigger icon-game" type="button" aria-expanded="true" aria-controls="exp-detail-3" aria-label="Preview Game Design trajectory trails">GD</button></div>
+        <div class="exp-detail" id="exp-detail-3"><div class="exp-detail-inner"><p>Concept development, mechanics design, level design, and systems balancing. Crafting gameplay loops that keep players in flow.</p><div class="exp-tags"><span>Unity</span><span>Game Programming</span><span>Level Design</span><span>Systems Design</span><span>Playtesting</span><span>GDD</span><span>Narrative</span></div></div></div>
+      </div>
+      <div class="exp-card exp-card-vfx" data-capability="vfx" data-expertise-mode="ripple">
+        <div class="exp-row"><span class="exp-index">04</span><h3>VFX Art</h3><span class="product-kicker" aria-hidden="true"></span><button class="exp-card-icon exp-motion-trigger icon-vfx" type="button" aria-expanded="true" aria-controls="exp-detail-4" aria-label="Preview VFX energy ripple">FX</button></div>
+        <div class="exp-detail" id="exp-detail-4"><div class="exp-detail-inner"><p>Real-time & pre-rendered visual effects, particle systems, shaders, and compositing that add spectacle and emotion.</p><div class="exp-tags"><span>Houdini</span><span>After Effects</span><span>VFX Graph</span><span>Shader Graph</span><span>Particle System</span><span>Blender</span><span>Unity</span></div></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -902,6 +1053,9 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script src="assets/enhance.js" defer></script>
+<script src="assets/stage.js" defer></script>
+<script src="assets/sections.js" defer></script>
+<script src="assets/sky.js" defer></script>
 <script src="assets/fluid.js" defer></script>
 </body>
 </html>

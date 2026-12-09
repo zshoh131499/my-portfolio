@@ -84,3 +84,32 @@ A compact WebGL stable-fluids solver (advection, vorticity confinement, Jacobi p
 - Palette follows the selected discipline pill (Product mint, UX pool, Game purple, VFX coral); switching a pill fires a short burst in the new color, and hovering a pill previews its palette.
 - Profiles: Full runs a 128-cell simulation with a 720-wide dye buffer, Lite drops to 96 and 480, Static and reduced-motion never start it. A frame-time watchdog downgrades once and then disables the layer on slow GPUs.
 - Pause Motion, hidden tabs, open menus and the lightbox freeze the current frame and resume where they left off; Static, reduced motion, coarse pointers, a lost context or a slow GPU tear the layer down and clear it. Touch pointers do not drive it.
+
+## Work stage (`assets/stage.js`)
+
+On large fine-pointer screens the Selected Work grid becomes one pinned, scroll-driven scene, borrowing the single-stage storytelling of the Sammy landing page. The grid markup stays the source of truth: the stage is built from it at runtime and the grid returns whenever the stage is not allowed.
+
+- Structure: a tall track (`.stage`) with a `position: sticky` viewport (`.stage-sticky`). Scroll progress maps to a continuous chapter position; each chapter rests for 62% of its length and morphs during the rest. Scrolling never rests mid-morph: it settles to the nearer pose 220 ms after input stops.
+- One glass window holds the project image and interpolates between per-project poses (centre, width, aspect, tilt) under CSS perspective. Copy, gallery satellites, the rolling counter, the accent color and the chapter rail all read the same chapter position.
+- Pointer adds a few degrees of tilt, moves the glare and parallaxes the satellites and backdrop by depth. The loop renders only when something changed and stops off screen.
+- The window and satellites open the existing lightbox through the original thumbnails, so paging and captions are unchanged.
+- Gate: Full profile, fine pointer, at least 1024 × 620, motion not paused or reduced. Everything else (touch, Lite, Static, Pause Motion) keeps the grid. Poses live in `POSES`; add an entry when a fifth project is added, and set `data-stage-label` on the card for its rail name.
+- Handoffs: during a morph the window pulls back in depth and leans with the travel direction, the next image wipes in behind a light edge, and the satellites fold into the window and burst back out for the next project. Scroll speed adds a small forward or backward lean.
+- Direct control: drag the window sideways (80 px or more) or press the left and right arrow keys while the stage is pinned to move one project; the chapter rail still jumps to any project.
+- Backdrop: each project has its own canvas scene tinted with its accent (agent nodes, rising sparks, a perspective grid, ink washes and ripples), a blurred glow of its own image behind the window and an outlined chapter numeral. Scenes slide through each other during a morph and react to the pointer. The canvas draws on every second frame, only while the stage is on screen and the lightbox is closed. Scene order follows `MOTIFS`.
+
+## Site sky (`assets/sky.js`)
+
+One fixed WebGL layer sits behind every section below the hero, so the page reads as a single continuous space instead of stacked navy panels. It draws slow colour clouds crossed by flowing contour lines, takes its palette from the section in view (Work mint/purple, About purple/pool, Expertise mint/coral, Process pool/purple, Experience pool/mint, Contact coral/purple), drifts with scroll and brightens slightly around the pointer.
+
+- `html.has-sky` turns the section backgrounds transparent; without WebGL the original gradients stay.
+- Full renders at 0.75× resolution and about 30fps, Lite at 0.45× and about 20fps. Static, reduced motion and Pause Motion hold one still frame. The layer skips drawing while the hero covers the viewport, while the tab is hidden and while the lightbox is open.
+- Keep it dark: clouds stay under roughly a third of full brightness and lines stay thin, so body copy never needs a scrim.
+
+## About and Expertise (`assets/sections.js`)
+
+Neither section uses cards.
+
+- **About** is an editorial composition: a three-line oversized headline (the last line outlined in Pool), a free-standing arch portrait that overlaps it, a seal of the four disciplines, and a large-type manifesto. The manifesto lights up word by word with scroll, the headline lines drift in opposite directions, the portrait parallaxes and the seal turns. All of it is scroll-driven, so nothing loops while the page is still.
+- **Expertise** is four oversized outlined type rows. One row is open at a time (hover, keyboard focus or tap): its title fills with the discipline colour, an accent rule draws across and the description and tools unfold. The existing Expertise canvas effects still fire from the same rows.
+- Without the script every row stays open and the manifesto is fully lit; Static, reduced motion and Pause Motion show the lit, untransformed state.

@@ -49,7 +49,7 @@
 
   function trackBase(item){
     if(!item)return item;
-    if(item.scrollTrigger||item.vars)state.baseTweens.push(item);
+    if(typeof item.progress==='function')state.baseTweens.push(item);
     else state.baseTriggers.push(item);
     return item;
   }
@@ -304,8 +304,8 @@
     var last=null;
     var settle=0;
     var labelFor=function(target){
-      if(target.closest('.proj-thumb'))return 'View';
-      if(target.closest('.gallery-thumb'))return 'Open';
+      if(target.closest('.proj-thumb, .stage-window'))return 'View';
+      if(target.closest('.gallery-thumb, .stage-sat'))return 'Open';
       if(target.closest('.lightbox-nav'))return target.closest('.lightbox-prev')?'Prev':'Next';
       if(target.closest('.lightbox-close'))return 'Close';
       return '';
