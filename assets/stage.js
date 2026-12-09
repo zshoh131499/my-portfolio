@@ -22,6 +22,7 @@
   /* Window pose per chapter, in viewport fractions: centre x, width, aspect,
      resting tilt, then the copy column (left edge and width). */
   var POSES=[
+    {cx:.33,w:.50,ar:1.6,ry:12,rx:3,cl:.64,cw:.30},
     {cx:.69,w:.50,ar:1.6,ry:-13,rx:3,cl:.06,cw:.33},
     {cx:.30,w:.27,ar:.8,ry:15,rx:2,cl:.52,cw:.36},
     {cx:.68,w:.52,ar:1.78,ry:-10,rx:4,cl:.06,cw:.33},
@@ -30,7 +31,7 @@
   /* Satellite anchors relative to the window box, kept on the side away from the copy. */
   var SAT_RIGHT=[{x:.98,y:.44,d:1},{x:.74,y:1.01,d:.55},{x:.66,y:-.03,d:.3}];
   var SAT_LEFT=[{x:.02,y:.46,d:1},{x:.26,y:1.01,d:.55},{x:.34,y:-.03,d:.3}];
-  var ACCENTS={'label-ai':[94,234,212],'label-vfx':[255,107,127],'label-game':[192,132,252],'label-ux':[0,212,255]};
+  var ACCENTS={'label-ai':[94,234,212],'label-vfx':[255,107,127],'label-game':[192,132,252],'label-ux':[0,212,255],'label-sammy':[196,181,253]};
   var HOLD=.62;      /* share of a chapter that rests before the morph starts */
   var SCREENS=.9;    /* scroll length of one chapter, in viewport heights */
 
@@ -414,7 +415,34 @@
         }
       }
     }
+    /* Listening lines: thin voice-like waves crossing the sky. */
+    function fxWaves(t,alpha,rgb){
+      ctx.lineCap='round';
+      for(var n=0;n<5;n++){
+        var base=vh*(.26+n*.12)-py*(8+n*4);
+        var amp=vh*(.018+.012*n);
+        ctx.strokeStyle='rgba('+rgb+','+(alpha*(.5-n*.06)).toFixed(3)+')';
+        ctx.lineWidth=n===2?1.6:1;
+        ctx.beginPath();
+        for(var x=-20;x<=vw+20;x+=18){
+          var u=x/vw;
+          var env=Math.exp(-Math.pow((u-.5-px*.06)/.34,2));
+          var y=base+Math.sin(u*9+t*(.8+n*.17)+n*1.7)*amp*env+Math.sin(u*23-t*1.3+n)*amp*.35*env;
+          if(x===-20)ctx.moveTo(x-px*14,y);else ctx.lineTo(x-px*14,y);
+        }
+        ctx.stroke();
+      }
+      for(var k=0;k<5;k++){
+        var travel=(t*.07+rnd(k,7))%1;
+        var u2=travel;
+        var env2=Math.exp(-Math.pow((u2-.5-px*.06)/.34,2));
+        var py2=vh*(.26+k*.12)-py*(8+k*4)+Math.sin(u2*9+t*(.8+k*.17)+k*1.7)*vh*(.018+.012*k)*env2+Math.sin(u2*23-t*1.3+k)*vh*(.018+.012*k)*.35*env2;
+        ctx.fillStyle='rgba(255,245,235,'+(alpha*.8*Math.sin(travel*Math.PI)).toFixed(3)+')';
+        ctx.beginPath();ctx.arc(u2*vw-px*14,py2,2.4,0,6.2832);ctx.fill();
+      }
+    }
     var MOTIFS=[fxNodes,fxSparks,fxGrid,fxInk];
+    var MOTIF_BY_NAME={waves:fxWaves,nodes:fxNodes,sparks:fxSparks,grid:fxGrid,ink:fxInk};
 
     /* Each project keeps its own backdrop scene; neighbours slide through each other during a morph. */
     function drawFx(now){
@@ -428,7 +456,7 @@
         if(weight<.01)return;
         ctx.save();
         ctx.translate(-d*vw*.24,0);
-        MOTIFS[index%MOTIFS.length](t,weight,chapter.accent.join(','));
+        (MOTIF_BY_NAME[chapter.project.getAttribute('data-stage-motif')]||MOTIFS[index%MOTIFS.length])(t,weight,chapter.accent.join(','));
         ctx.restore();
       });
     }

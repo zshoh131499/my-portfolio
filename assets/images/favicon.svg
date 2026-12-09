@@ -1,6 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#0c1445"/>
-  <rect x="14" y="17" width="36" height="9" rx="2" fill="#00d4ff"/>
-  <rect x="27.5" y="17" width="9" height="31" rx="2" fill="#00d4ff"/>
-  <circle cx="46" cy="46" r="4" fill="#5eead4"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b4bd6"/>
+      <stop offset=".45" stop-color="#c084fc"/>
+      <stop offset=".78" stop-color="#ff9ecb"/>
+      <stop offset="1" stop-color="#ffd9a8"/>
+    </linearGradient>
+    <clipPath id="door"><path d="M17 56V29a15 15 0 0 1 30 0v27z"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#080d2e"/>
+  <path d="M52 8l1.200 3.300 3.300 1.200-3.300 1.200-1.200 3.300-1.200-3.300-3.300-1.200 3.300-1.200z" fill="#fff5eb"/>
+  <circle cx="10.500" cy="20" r="1.100" fill="#fff5eb" opacity=".8"/>
+  <circle cx="55" cy="38" r=".9" fill="#fff5eb" opacity=".6"/>
+  <g clip-path="url(#door)">
+    <rect x="17" y="14" width="30" height="42" fill="url(#sky)"/>
+    <path d="M19.500 33.500Q32 21 44.500 33.500 32 46 19.500 33.500z" fill="#fff5eb"/>
+    <circle cx="32" cy="33.500" r="5.800" fill="#00d4ff"/>
+    <circle cx="32" cy="33.500" r="2.900" fill="#080d2e"/>
+    <circle cx="33.700" cy="31.700" r="1.150" fill="#fff"/>
+    <ellipse cx="22" cy="55" rx="7" ry="4.200" fill="#fff5eb"/>
+    <ellipse cx="31" cy="56.500" rx="6" ry="3.600" fill="#fff5eb"/>
+    <ellipse cx="42" cy="55" rx="7.500" ry="4.600" fill="#fff5eb"/>
+  </g>
+  <path d="M17 56V29a15 15 0 0 1 30 0v27" fill="none" stroke="#fff5eb" stroke-width="1.600" stroke-linecap="round"/>
 </svg>

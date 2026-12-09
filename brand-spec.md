@@ -113,3 +113,15 @@ Neither section uses cards.
 - **About** is an editorial composition: a three-line oversized headline (the last line outlined in Pool), a free-standing arch portrait that overlaps it, a seal of the four disciplines, and a large-type manifesto. The manifesto lights up word by word with scroll, the headline lines drift in opposite directions, the portrait parallaxes and the seal turns. All of it is scroll-driven, so nothing loops while the page is still.
 - **Expertise** is four oversized outlined type rows. One row is open at a time (hover, keyboard focus or tap): its title fills with the discipline colour, an accent rule draws across and the description and tools unfold. The existing Expertise canvas effects still fire from the same rows.
 - Without the script every row stays open and the manifesto is fully lit; Static, reduced motion and Pause Motion show the lit, untransformed state.
+
+## Sammy by Sammurai (lead project)
+
+The first project is current, shipped work. Every image is a screenshot of the public sites (sammurai.ai and sammurai.com) and the copy only restates what those pages and the Experience entry already say; nothing internal is shown. Its stage chapter uses a lilac accent and a "listening lines" backdrop (`data-stage-motif="waves"`), echoing the lines behind Sammy on the landing page. Backdrops are now chosen per project with `data-stage-motif` rather than by position.
+
+## Signal Lab (`assets/signal.js`)
+
+The process section is an instrument rather than a card. One canvas signal tells the story: scattered noisy traces (Frame, Pool) converge into a single clean wave (Prototype, Sunset purple) and lock into a steady line with a travelling pulse (Ship, Mint). An oversized phase word rolls like a reel, outlined numerals sit behind it, and the pointer swells the wave. On large fine-pointer screens the section pins and scroll plays the three phases; elsewhere it is an accessible tablist. Static, reduced motion and Pause Motion draw one still frame, and without the script the three panels stack.
+
+## Personal mark
+
+The tab icon and nav mark are a dreamcore doorway: an arch opening onto a violet-to-peach sky with a single Pool eye and clouds at the threshold, on deep navy. It replaces the plain "T".
