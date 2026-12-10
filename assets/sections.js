@@ -128,3 +128,24 @@
     update();
   })();
 })();
+
+/* Contact: a soft glow that trails the pointer across the closing section. */
+(function(){
+  'use strict';
+  var section=document.querySelector('[data-contact]');
+  if(!section)return;
+  var queued=false,x=0,y=0;
+  section.addEventListener('pointermove',function(event){
+    if(event.pointerType!=='mouse')return;
+    if(window.siteMotion&&window.siteMotion.isPaused&&window.siteMotion.isPaused())return;
+    var rect=section.getBoundingClientRect();
+    x=event.clientX-rect.left;y=event.clientY-rect.top;
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      section.style.setProperty('--mx',x.toFixed(0)+'px');
+      section.style.setProperty('--my',y.toFixed(0)+'px');
+    });
+  },{passive:true});
+})();

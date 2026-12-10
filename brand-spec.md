@@ -133,3 +133,10 @@ The tab icon and nav mark are a dreamcore doorway: an arch opening onto a violet
 - Desktop (1024px and up): rows on the left, the open role's detail on the right with an outlined numeral; hover, focus, click, arrow keys or a ruler bar switches role.
 - Narrower screens: the same rows are a one-open accordion. Without `assets/experience.js` every role is listed in full.
 - Keep each role to two or three bullets.
+
+## Hero line, Education, Contact, mobile projects
+
+- Hero headline is "I design it. / I build it. / I ship it." with "build" in pool; the description names the role and company.
+- Education uses open rows in the Experience language (hairlines, accent bar on hover, courses as underlined mono tags). No cards.
+- Contact is a left-aligned typographic closer: three-line uppercase headline with the last line outlined in coral, the email as the main action, and numbered link rows (LinkedIn, ArtStation, Resume). A coral glow trails the pointer. Do not wrap the links in a `nav` element; the site nav styles are global.
+- At 900px and below, project cards drop their shells: full-bleed image, outlined project number, hairline meta rows.

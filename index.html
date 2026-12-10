@@ -871,6 +871,84 @@ html.sig-pinned .sig-reel-track,html.sig-pinned .sig-rail-fill{transition:none}
 @media(prefers-reduced-motion:reduce){
   .sig-reel-track,.sig-rail-fill{transition:none}
 }
+/* Hero: role tags readable at a glance */
+.hero-tag{font-size:.76rem}
+.role-pill{font-size:.82rem}
+.hero-desc{max-width:540px}
+
+/* Education: open rows in the Experience language */
+html.has-xp .edu-inner{max-width:min(78rem,100%)}
+.edu-cards{gap:0}
+.edu-card,.edu-card:hover{background:none;border:0;border-top:1px solid rgba(255,245,235,.1);border-radius:0;box-shadow:none}
+.edu-card{position:relative;grid-template-columns:auto minmax(0,1fr) auto;column-gap:1.4rem;row-gap:1.1rem;align-items:center;padding:1.8rem 0;transition:padding var(--motion-base) var(--ease-out)}
+.edu-card:last-child{border-bottom:1px solid rgba(255,245,235,.1)}
+.edu-card::before{content:'';position:absolute;left:0;top:1.8rem;width:3px;height:3.2rem;background:rgb(var(--xa));box-shadow:0 0 16px rgba(var(--xa),.6);transform:scaleY(0);transition:transform var(--motion-base) var(--ease-out)}
+.edu-card:hover{padding-left:1.1rem}
+.edu-card:hover::before{transform:scaleY(1)}
+.edu-info h3{font-size:clamp(1.35rem,2.6vw,2.3rem);font-weight:800;line-height:1.08;margin-bottom:.35rem}
+.edu-info h4{color:rgb(var(--xa));font-size:.9rem}
+.edu-side{text-align:right}
+.edu-date{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgba(255,245,235,.62)}
+.edu-gpa{margin-top:.35rem;font-size:.88rem;color:var(--cream)}
+.edu-courses{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;margin:0;padding:0;list-style:none}
+.edu-courses li{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.1em;text-transform:uppercase;padding-bottom:.3rem;border-bottom:1px solid rgba(255,245,235,.16);color:rgba(255,245,235,.62);transition:color var(--motion-base) var(--ease-out),border-color var(--motion-base) var(--ease-out)}
+.edu-card:hover .edu-courses li{color:rgba(255,245,235,.9);border-bottom-color:rgba(var(--xa),.7)}
+@media(max-width:900px){
+  .edu-card{grid-template-columns:1fr;row-gap:.8rem}
+  .edu-side{text-align:left}
+  .edu-courses{grid-column:1}
+}
+
+/* Contact: a typographic closer with link rows */
+.contact-section{text-align:left;padding:9rem 2.5rem 6rem}
+.contact-inner{max-width:min(78rem,100%)}
+.contact-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(30rem circle at var(--mx,72%) var(--my,38%),rgba(255,107,127,.17),rgba(192,132,252,.07) 45%,transparent 72%)}
+.contact-inner .contact-title{font-size:clamp(1.9rem,7vw,7.5rem);font-weight:900;line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin:0}
+.contact-title>span{display:block}
+.contact-title>span:nth-child(2){padding-left:7%}
+.contact-out{color:transparent;-webkit-text-stroke:1.5px var(--coral);padding-left:2%}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(2rem,6vw,6rem);align-items:end;margin-top:clamp(3rem,6vw,5.5rem)}
+.contact-desc{max-width:30rem;margin-bottom:2rem}
+.contact-row{justify-content:flex-start}
+.contact-email{font-size:clamp(1.25rem,3.1vw,2.7rem);padding:0;margin-right:.4rem}
+.contact-btns{display:block;margin:0}
+.contact-btns .c-link{position:relative;display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto auto;column-gap:1rem;align-items:baseline;padding:1.3rem 0;border:0;border-top:1px solid rgba(255,245,235,.12);border-radius:0;background:none;box-shadow:none;font-size:1rem;transition:padding var(--motion-base) var(--ease-out),color var(--motion-base) var(--ease-out)}
+.contact-btns .c-link:last-child{border-bottom:1px solid rgba(255,245,235,.12)}
+.contact-btns .c-link::before{content:'';position:absolute;left:0;top:50%;width:3px;height:52%;background:rgb(var(--xa));box-shadow:0 0 16px rgba(var(--xa),.6);transform:translateY(-50%) scaleY(0);transition:transform var(--motion-base) var(--ease-out)}
+.contact-btns .c-link:hover,.contact-btns .c-link:focus-visible{padding-left:1rem;color:var(--cream);border-color:rgba(255,245,235,.12);box-shadow:none}
+.contact-btns .c-link:hover::before,.contact-btns .c-link:focus-visible::before{transform:translateY(-50%) scaleY(1)}
+.c-n{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgb(var(--xa))}
+.c-name{font-family:var(--font-display);font-weight:800;font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.1}
+.c-note{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,245,235,.6)}
+.contact-btns .ext-mark{font-size:1.2rem;color:rgb(var(--xa));transition:transform var(--motion-base) var(--ease-out)}
+.contact-btns .c-link:hover .ext-mark,.contact-btns .c-link:focus-visible .ext-mark{transform:translate(4px,-4px)}
+@media(max-width:900px){
+  .contact-section{padding:5rem 1.5rem 4rem}
+  .contact-title>span:nth-child(2),.contact-out{padding-left:0}
+  .contact-grid{grid-template-columns:1fr;row-gap:3rem}
+  .c-note{display:none}
+  .contact-btns .c-link{grid-template-columns:2.2rem minmax(0,1fr) auto}
+}
+
+/* Projects on narrow screens: no card shells, full-bleed imagery */
+@media(max-width:900px){
+  .projects-layout{counter-reset:proj;row-gap:4.5rem}
+  .proj,.proj:hover,#proj-sammy,#proj-bizsim{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none}
+  .proj{counter-increment:proj;min-width:0}
+  .proj .proj-top,.proj .proj-info{min-width:0;max-width:100%}
+  .proj .proj-thumb,#proj-sammy .proj-thumb,#proj-bizsim .proj-thumb{order:-1;width:auto;margin:0 -1.5rem;aspect-ratio:16/10;min-height:0}
+  .proj .proj-info,#proj-sammy .proj-info,#proj-bizsim .proj-info{position:relative;padding:1.7rem 0 0}
+  .proj .proj-info::before{content:counter(proj,decimal-leading-zero);position:absolute;right:0;top:-.6em;font-family:var(--font-display);font-weight:900;font-size:5.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,245,235,.34);pointer-events:none}
+  .proj .proj-info h3{font-size:clamp(1.9rem,8.6vw,2.8rem);max-width:none}
+  .proj .proj-case-meta{border:0;border-top:1px solid rgba(255,245,235,.12);border-radius:0;background:none}
+  .proj .proj-case-meta div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(255,245,235,.12)}
+  .proj .proj-case-meta div:last-child{border-bottom:1px solid rgba(255,245,235,.12)}
+  .proj .proj-case-meta span{margin:0;flex-shrink:0}
+  .proj .proj-case-meta strong{text-align:right;font-size:.82rem}
+  .proj .proj-tags{gap:.5rem 1rem}
+  .proj .proj-tags span{padding:0 0 .25rem;border-radius:0;background:none;border-bottom:1px solid rgba(255,245,235,.2)}
+  .proj .proj-gallery{margin:1.3rem -1.5rem 0;padding:0 1.5rem .6rem}
+}
 </style>
 </head>
 <body>
@@ -912,10 +990,10 @@ html.sig-pinned .sig-reel-track,html.sig-pinned .sig-rail-fill{transition:none}
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-tag">Product Engineer at Sammurai ✦</div>
-    <h1><span class="line">Crafting</span> <span class="line"><span class="accent">Dreams</span> Into</span> <span class="line">Experiences.</span></h1>
+    <h1><span class="line">I design it.</span> <span class="line">I <span class="accent">build</span> it.</span> <span class="line">I ship it.</span></h1>
     <p class="sr-only" id="heroFlowHelp">Choose a discipline to gently reshape the decorative particle current.</p>
     <div class="hero-roles" role="group" aria-label="Explore design disciplines" aria-describedby="heroFlowHelp"><button class="role-pill role-product" type="button" data-flow-mode="product" aria-pressed="true">✦ Product Engineer</button><button class="role-pill role-ux" type="button" data-flow-mode="ux" aria-pressed="false">◎ UI/UX Designer</button><button class="role-pill role-game" type="button" data-flow-mode="game" aria-pressed="false">◆ Game Designer</button><button class="role-pill role-vfx" type="button" data-flow-mode="vfx" aria-pressed="false">✦ VFX Artist</button></div>
-    <p class="hero-desc">Blending user-centered design with visual artistry to craft immersive, unforgettable digital worlds.</p>
+    <p class="hero-desc">Product Engineer at Sammurai. I take a product from first sketch to shipped front end, with a game designer's sense of play and a VFX artist's eye.</p>
     <div class="hero-cta"><a href="#projects" class="btn btn-primary">View My Work ↓</a><a href="#contact" class="btn btn-ghost">Get in Touch</a></div>
   </div>
   <div class="hero-motion-caption" aria-hidden="true"><span></span>From Particle to Product</div>
@@ -1161,14 +1239,18 @@ html.sig-pinned .sig-reel-track,html.sig-pinned .sig-rail-fill{transition:none}
   <div class="edu-inner">
     <div class="stag">✦ Academic</div><h2 class="stitle">Education</h2>
     <div class="edu-cards">
-      <div class="edu-card">
+      <article class="edu-card" style="--xa:0,212,255">
         <div class="edu-logo"><img src="assets/images/logo-cornell.webp" alt="Cornell University logo" width="44" height="44" loading="lazy" decoding="async"></div>
-        <div class="edu-info"><h3>Cornell University</h3><h4>M.P.S Information Science</h4><div class="edu-date">AUG 2025 — MAY 2026 · Ithaca, NY</div><div class="edu-gpa">GPA: 4.17</div><div class="edu-courses">HCI Design · Designing Technology for Social Impact · Crowdsourcing & Human Computation · AI Chatbots, RAG & AI Agents</div></div>
-      </div>
-      <div class="edu-card">
+        <div class="edu-info"><h3>Cornell University</h3><h4>M.P.S Information Science</h4></div>
+        <div class="edu-side"><div class="edu-date">AUG 2025 — MAY 2026 · Ithaca, NY</div><div class="edu-gpa">GPA: 4.17</div></div>
+        <ul class="edu-courses"><li>HCI Design</li><li>Designing Technology for Social Impact</li><li>Crowdsourcing &amp; Human Computation</li><li>AI Chatbots, RAG &amp; AI Agents</li></ul>
+      </article>
+      <article class="edu-card" style="--xa:192,132,252">
         <div class="edu-logo"><img src="assets/images/logo-rpi.webp" alt="Rensselaer Polytechnic Institute logo" width="80" height="80" loading="lazy" decoding="async"></div>
-        <div class="edu-info"><h3>Rensselaer Polytechnic Institute</h3><h4>B.S. Games & Simulations Arts and Sciences / B.S. Electronic Arts</h4><div class="edu-date">AUG 2021 — DEC 2024 · Troy, NY</div><div class="edu-gpa">GPA: 3.54 · Dean's Honor List (2022–2024)</div><div class="edu-courses">Game Design · Experimental Game Design · Game Programming · 3D VFX · 3D Technical Direction · 3D Digital Modeling · Game Animation · Interactive Media Design</div></div>
-      </div>
+        <div class="edu-info"><h3>Rensselaer Polytechnic Institute</h3><h4>B.S. Games &amp; Simulations Arts and Sciences / B.S. Electronic Arts</h4></div>
+        <div class="edu-side"><div class="edu-date">AUG 2021 — DEC 2024 · Troy, NY</div><div class="edu-gpa">GPA: 3.54 · Dean's Honor List (2022–2024)</div></div>
+        <ul class="edu-courses"><li>Game Design</li><li>Experimental Game Design</li><li>Game Programming</li><li>3D VFX</li><li>3D Technical Direction</li><li>3D Digital Modeling</li><li>Game Animation</li><li>Interactive Media Design</li></ul>
+      </article>
     </div>
   </div>
 </div>
@@ -1176,18 +1258,27 @@ html.sig-pinned .sig-reel-track,html.sig-pinned .sig-rail-fill{transition:none}
 
 
 
-<section class="contact-section" id="contact">
+<section class="contact-section" id="contact" data-contact>
+  <div class="contact-glow" aria-hidden="true"></div>
   <div class="contact-inner">
     <div class="stag">✦ Let's Connect</div>
-    <h2 class="stitle">Ready to Build<br>Something Beautiful?</h2>
-    <p class="contact-desc">Always open to new projects, creative ideas, or opportunities to be part of your vision.</p>
-    <div class="contact-btns"><a href="https://www.linkedin.com/in/aicheng-tang-8ba807297/" class="c-link" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a><a href="https://tobytang.artstation.com/" class="c-link" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 002.164 1.333h13.457l-2.792-4.838H0zm24-2.218a2.42 2.42 0 00-.468-1.442L14.356.464C13.878-.18 13.1.001 12.462.001H8.463l9.66 16.74h5.245c.422.001.634-.28.632-.236zM4.964 0L.463 7.818l2.026 3.51L8.964 0H4.964z"/></svg> ArtStation <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></div>
-    <div class="contact-row">
-      <a href="mailto:taczuishuai@gmail.com" class="contact-email">taczuishuai@gmail.com</a>
-      <button class="contact-copy" id="copyEmail" type="button" data-copy="taczuishuai@gmail.com" aria-label="Copy email address to clipboard">Copy</button>
+    <h2 class="stitle contact-title"><span>Ready to</span><span>Build Something</span><span class="contact-out">Beautiful?</span></h2>
+    <div class="contact-grid">
+      <div class="contact-main">
+        <p class="contact-desc">Always open to new projects, creative ideas, or opportunities to be part of your vision.</p>
+        <div class="contact-row">
+          <a href="mailto:taczuishuai@gmail.com" class="contact-email">taczuishuai@gmail.com</a>
+          <button class="contact-copy" id="copyEmail" type="button" data-copy="taczuishuai@gmail.com" aria-label="Copy email address to clipboard">Copy</button>
+        </div>
+        <div class="contact-meta"><span class="contact-clock" id="contactClock" data-timezone="America/New_York"><span class="clock-dot" aria-hidden="true"></span>Port Washington, NY · <time>--:--</time></span></div>
+        <span class="sr-only" id="copyStatus" aria-live="polite"></span>
+      </div>
+      <div class="contact-btns" role="group" aria-label="Find me elsewhere">
+        <a href="https://www.linkedin.com/in/aicheng-tang-8ba807297/" class="c-link" target="_blank" rel="noopener noreferrer" style="--xa:0,212,255"><span class="c-n">01</span><span class="c-name">LinkedIn</span><span class="c-note">Work history</span><span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://tobytang.artstation.com/" class="c-link" target="_blank" rel="noopener noreferrer" style="--xa:192,132,252"><span class="c-n">02</span><span class="c-name">ArtStation</span><span class="c-note">Game art &amp; VFX</span><span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+        <a href="assets/aicheng-toby-tang-resume.pdf" class="c-link" target="_blank" rel="noopener noreferrer" style="--xa:94,234,212"><span class="c-n">03</span><span class="c-name">Resume</span><span class="c-note">PDF</span><span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+      </div>
     </div>
-    <div class="contact-meta"><span class="contact-clock" id="contactClock" data-timezone="America/New_York"><span class="clock-dot" aria-hidden="true"></span>Port Washington, NY · <time>--:--</time></span></div>
-    <span class="sr-only" id="copyStatus" aria-live="polite"></span>
   </div>
 </section>
 </main>

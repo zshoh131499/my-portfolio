@@ -119,7 +119,7 @@
     var split;
     /* The About headline already ships as three positioned lines; re-splitting it
        re-flows them and clips the widest one on narrow screens. */
-    if(title.classList.contains('about-title')){
+    if(title.classList.contains('about-title')||title.classList.contains('contact-title')){
       gsap.from(title,{y:28,opacity:0,duration:.9,ease:EASE_SOFT,clearProps:'transform,opacity'});
       return;
     }
