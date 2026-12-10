@@ -140,3 +140,9 @@ The tab icon and nav mark are a dreamcore doorway: an arch opening onto a violet
 - Education uses open rows in the Experience language (hairlines, accent bar on hover, courses as underlined mono tags). No cards.
 - Contact is a left-aligned typographic closer: three-line uppercase headline with the last line outlined in coral, the email as the main action, and numbered link rows (LinkedIn, ArtStation, Resume). A coral glow trails the pointer. Do not wrap the links in a `nav` element; the site nav styles are global.
 - At 900px and below, project cards drop their shells: full-bleed image, outlined project number, hairline meta rows.
+
+## One world: pixel sky under crisp UI
+
+- The hero's pixel-art city sets the rule for the whole page: pixel-art backdrop, crisp type and UI on top.
+- The site sky renders as pixel art (one canvas pixel per 4 CSS px, 3 on phones, 5 on Lite), posterised through a 4x4 ordered dither, with block stars. `.site-sky` must keep `image-rendering:pixelated`.
+- The first palette below the hero is sunset pink and purple so the city fades into the same sky.

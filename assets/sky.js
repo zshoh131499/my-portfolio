@@ -1,5 +1,7 @@
 /* Site sky: one fixed WebGL layer behind every section below the hero. It
-   draws slow, domain-warped colour clouds crossed by flowing contour lines,
+   is drawn as pixel art to continue the hero's pixel-art city: a small canvas
+   scaled up with hard edges, colours posterised through an ordered dither.
+   It draws slow, domain-warped colour clouds crossed by flowing contour lines,
    takes its palette from whichever section is in view and bends toward the
    pointer. Sections turn translucent (html.has-sky) so the layer reads as one
    continuous backdrop. Lite renders smaller and slower, Static and Pause
@@ -28,6 +30,8 @@
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
+    'float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}',
+    'float b4(vec2 a){return b2(.5*a)*.25+b2(a);}',
     'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return v;}',
     'void main(){',
     ' vec2 uv=gl_FragCoord.xy/uRes;',
@@ -42,17 +46,17 @@
     ' vec3 col=vec3(.022,.042,.135);',
     ' col=mix(col,uA*.34,c1*.62);',
     ' col=mix(col,uB*.32,c2*.52);',
-    ' float f=fract(n*9.);float line=smoothstep(.05,0.,abs(f-.5)-.004);',
-    ' float major=smoothstep(.05,0.,abs(fract(n*3.)-.5)-.008);',
+    ' float f=fract(n*9.);float line=smoothstep(.07,0.,abs(f-.5)-.012);',
+    ' float major=smoothstep(.06,0.,abs(fract(n*3.)-.5)-.014);',
     ' float lit=.11+c1*.12+near*.38;',
     ' col+=uC*line*lit*.55;',
     ' col+=mix(uA,uC,.5)*major*lit*.4;',
     ' col+=uC*near*.07;',
-    ' float star=step(.9988,hash(floor(gl_FragCoord.xy)));',
-    ' col+=vec3(.75,.9,1.)*star*.3*(.4+.6*noise(gl_FragCoord.xy*.05+uT*.6));',
+    ' float star=step(.9965,hash(floor(gl_FragCoord.xy)));',
+    ' col+=vec3(.75,.9,1.)*star*.34*step(.35,noise(gl_FragCoord.xy*.3+uT*.35));',
     ' float vig=smoothstep(1.25,.25,length((uv-.5)*vec2(1.15,1.)));',
     ' col*=.62+.38*vig;',
-    ' col+=(hash(gl_FragCoord.xy+uT)-.5)*.018;',
+    ' col=floor(col*22.+b4(gl_FragCoord.xy))/22.;',
     ' gl_FragColor=vec4(col,1.);',
     '}'
   ].join('\n');
@@ -77,10 +81,10 @@
   var U={};
   ['uRes','uT','uS','uP','uPk','uA','uB','uC'].forEach(function(name){U[name]=gl.getUniformLocation(program,name);});
 
-  var POOL=[0,.83,1],MINT=[.37,.92,.83],PURPLE=[.75,.52,.99],CORAL=[1,.42,.5],CREAM=[1,.96,.92];
+  var PINK=[1,.5,.72],POOL=[0,.83,1],MINT=[.37,.92,.83],PURPLE=[.75,.52,.99],CORAL=[1,.42,.5],CREAM=[1,.96,.92];
   /* cloud A, cloud B, contour-line colour */
   var PALETTES={
-    projects:[MINT,PURPLE,POOL],
+    projects:[PINK,PURPLE,POOL],
     about:[PURPLE,POOL,CREAM],
     expertise:[MINT,CORAL,MINT],
     process:[POOL,PURPLE,POOL],
@@ -115,9 +119,10 @@
   }
 
   function resize(){
-    var scale=tier()==='full'?.75:.45;
-    var w=Math.max(2,Math.round(window.innerWidth*scale));
-    var h=Math.max(2,Math.round(window.innerHeight*scale));
+    /* One canvas pixel covers a block of CSS pixels, close to the hero art's grain. */
+    var block=window.innerWidth<700?3:(tier()==='full'?4:5);
+    var w=Math.max(2,Math.ceil(window.innerWidth/block));
+    var h=Math.max(2,Math.ceil(window.innerHeight/block));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
     dirty=true;
   }
@@ -154,7 +159,7 @@
     frameId=requestAnimationFrame(frame);
     if(covered()&&!dirty)return;
     tick++;
-    var skip=tier()==='full'?2:3;
+    var skip=tier()==='full'?3:4;
     if(live&&tick%skip&&!dirty)return;
     var step=live?dt*skip:0;
     if(document.body.classList.contains('lightbox-open')&&!dirty)return;
