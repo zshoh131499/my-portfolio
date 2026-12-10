@@ -220,24 +220,6 @@ nav.hide{transform:translateY(-100%)}
 .experience-section{position:relative;overflow:hidden;padding:7rem 2.5rem;background:linear-gradient(180deg,var(--surface-2) 0%,#0f184b 54%,var(--surface-3) 100%)}
 .experience-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 48% 36% at 76% 18%,rgba(0,212,255,.045),transparent 66%),radial-gradient(ellipse 40% 35% at 10% 76%,rgba(192,132,252,.04),transparent 64%);pointer-events:none}
 .exp-inner{max-width:800px;margin:0 auto}
-.timeline{position:relative;padding-left:2.5rem;margin-top:2.5rem}
-.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--pool),var(--sunset-purple),var(--coral),transparent)}
-.tl-item{position:relative;padding-bottom:2.8rem;opacity:.82;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease;will-change:opacity,transform}
-.tl-item.active{opacity:1;transform:translateX(0)}
-.tl-item::before{content:'';position:absolute;left:-2.5rem;top:.4rem;width:12px;height:12px;border-radius:50%;border:2px solid var(--pool);background:var(--navy);transform:translateX(-5px);box-shadow:0 0 8px rgba(0,212,255,.2);transition:background .4s,box-shadow .4s}
-.tl-item.active::before{box-shadow:0 0 18px rgba(0,212,255,.6);background:var(--pool)}
-.tl-date{font-family:var(--font-mono);font-size:var(--text-micro);color:var(--pool);letter-spacing:.12em;margin-bottom:.4rem}
-.tl-item h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin-bottom:.2rem;transition:font-size .4s ease,color .4s ease}
-.tl-item.active h3{font-size:1.45rem;color:var(--white)}
-.tl-item h4{color:var(--text-muted);font-size:.88rem;font-weight:400;margin-bottom:.6rem;transition:color .4s}
-.tl-item.active h4{color:var(--text-soft)}
-.tl-head{display:flex;align-items:center;gap:12px;margin-bottom:.2rem}
-.tl-logo{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center;flex-shrink:0;background:transparent;padding:0;display:block}
-.tl-head h3{margin-bottom:0 !important}
-.tl-item ul{list-style:none;padding:0}
-.tl-item ul li{color:var(--text-aa);font-size:.83rem;line-height:1.7;padding-left:1em;position:relative;margin-bottom:.3rem;transition:color .4s,opacity .4s;opacity:.88}
-.tl-item.active ul li{color:var(--text-soft);opacity:1}
-.tl-item ul li::before{content:'›';position:absolute;left:0;color:var(--pool);font-weight:700}
 
 .education-section{position:relative;overflow:hidden;padding:7rem 2.5rem;background:linear-gradient(180deg,var(--surface-3) 0%,#0d1645 50%,var(--surface-0) 100%)}
 .education-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 34% at 14% 16%,rgba(255,107,127,.035),transparent 66%),radial-gradient(ellipse 42% 38% at 86% 70%,rgba(94,234,212,.032),transparent 66%);pointer-events:none}
@@ -373,8 +355,6 @@ body::before{opacity:.018;background-size:5px 5px}
 .tools-set{display:flex;align-items:center;gap:2rem;padding-right:2rem}
 .tool-chip{padding:.5rem 1rem;border:1px solid rgba(255,255,255,.05);border-radius:8px;background:rgba(255,255,255,.03);font-family:var(--font-body);font-size:.8rem;font-weight:500;letter-spacing:0;transition:color var(--motion-fast),border-color var(--motion-fast),background var(--motion-fast)}
 .tools-section:hover .tools-track,.motion-paused .tools-track,.menu-open .tools-track,.lightbox-open .tools-track{animation-play-state:paused}
-.tl-item h3,.tl-item.active h3{font-size:1.25rem}
-.tl-item.active::before{box-shadow:0 0 12px rgba(0,212,255,.36)}
 .experience-section::before{opacity:.45}
 .experience-section .education-section{width:100%;margin:4.5rem auto 0;padding:4rem 0 0;background:transparent;border-top:1px solid var(--border-subtle)}
 .experience-section .education-section::before,.experience-section .education-section::after{display:none}
@@ -452,8 +432,6 @@ nav{transition:transform var(--motion-base) var(--ease-out)}
 .gallery-thumb{transition:opacity var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-out)}
 .lightbox{animation-duration:var(--motion-base);animation-timing-function:var(--ease-out)}
 .lightbox-close,.contact-email{transition-duration:var(--motion-fast);transition-timing-function:var(--ease-out)}
-.tl-item{transition:opacity var(--motion-slow) var(--ease-out),transform var(--motion-slow) var(--ease-out)}
-.tl-item::before,.tl-item h3,.tl-item h4,.tl-item ul li{transition-duration:var(--motion-base);transition-timing-function:var(--ease-out)}
 .tools-track{animation-duration:var(--motion-loop);animation-play-state:paused;will-change:auto}
 .is-motion-visible .tools-track{animation-play-state:running;will-change:transform}
 .tools-section:hover .tools-track,.motion-paused .tools-track,.menu-open .tools-track,.lightbox-open .tools-track,.page-hidden .tools-track{animation-play-state:paused;will-change:auto}
@@ -570,9 +548,6 @@ html.is-enhanced .hero-tag,html.is-enhanced .hero h1,html.is-enhanced .hero-role
 .stitle>[class$="-mask"]{padding:.04em .14em .18em 0!important;margin:-.04em -.14em -.18em 0!important}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:102;pointer-events:none;background:linear-gradient(90deg,var(--pool),var(--mint));transform:scaleX(0);transform-origin:left;opacity:0}
 html.is-enhanced .scroll-progress{opacity:.9}
-html.is-enhanced .timeline-progress{opacity:1}
-html.is-enhanced .timeline::before{opacity:.22}
-.timeline-progress{position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(to bottom,var(--pool),var(--sunset-purple),var(--coral));transform:scaleY(0);transform-origin:top;box-shadow:0 0 12px rgba(0,212,255,.3);opacity:0;pointer-events:none}
 html.is-rich .proj-thumb img{top:-9%;bottom:auto;height:118%;transition:scale var(--motion-slow) var(--ease-out),filter var(--motion-slow) var(--ease-out)}
 html.is-rich .proj:hover .proj-thumb img{scale:1.035}
 html.is-rich .btn,html.is-rich .c-link,html.is-rich .hero-motion-toggle,html.is-rich .proj-link.featured-primary,html.is-rich .contact-copy,html.is-rich .nav-logo{transition-property:color,background-color,border-color,box-shadow,opacity,gap,text-shadow;will-change:transform}
@@ -730,10 +705,76 @@ html.has-exp-list .exp-card:not(.is-open) .exp-detail-inner{opacity:0}
 .expertise-cards .exp-detail-inner .exp-tags{grid-column:3;justify-content:flex-end;align-content:flex-start;margin:.5rem 0 2.2rem;gap:.5rem 1rem}
 .expertise-cards .exp-card.is-open .exp-tags span{border-bottom-color:var(--acc);color:rgba(255,245,235,.78)}
 html.has-sky .expertise-vfx{opacity:.42}
+/* Experience: role index + time ruler */
+.xp{position:relative;margin-top:2.5rem;--xa:0,212,255}
+.xp-ruler{display:none}
+.xp-item{border-top:1px solid rgba(255,245,235,.1)}
+.xp-item:last-child{border-bottom:1px solid rgba(255,245,235,.1)}
+.xp-h{margin:0;font:inherit}
+.xp-row{position:relative;display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;column-gap:1rem;row-gap:.3rem;align-items:baseline;width:100%;padding:1.2rem 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:default}
+.xp-n{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgba(var(--xa),.9)}
+.xp-role{font-family:var(--font-display);font-weight:800;font-size:clamp(1.2rem,2vw,1.8rem);line-height:1.1;color:var(--cream,#fff5eb)}
+.xp-co{grid-column:2;grid-row:2;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,245,235,.6)}
+.xp-yr{grid-column:3;grid-row:1;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgba(255,245,235,.6);white-space:nowrap}
+.xp-detail-inner{padding:0 0 1.8rem 3.2rem}
+.xp-top{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+.xp-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:rgba(255,255,255,.06);flex-shrink:0}
+.xp-logo-blank{display:grid;place-items:center;color:rgb(var(--xa));font-size:1rem}
+.xp-date{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgb(var(--xa))}
+.xp-place{font-size:.88rem;color:rgba(255,245,235,.7);margin-top:.15rem}
+.xp-title{display:none}
+.xp-detail ul{list-style:none;margin:0;padding:0}
+.xp-detail li{position:relative;padding-left:1.4rem;margin-bottom:.7rem;font-size:.95rem;line-height:1.7;color:rgba(255,245,235,.84)}
+.xp-detail li::before{content:'';position:absolute;left:0;top:.72em;width:.6rem;height:2px;background:rgb(var(--xa))}
+html.has-xp .exp-inner{max-width:min(78rem,100%)}
+html.has-xp .xp-row{cursor:pointer;transition:padding var(--motion-base) var(--ease-out)}
+html.has-xp .xp-row:focus-visible{outline:2px solid rgb(var(--xa));outline-offset:4px}
+html.has-xp .xp-row::before{content:'';position:absolute;left:0;top:50%;width:3px;height:56%;background:rgb(var(--xa));box-shadow:0 0 16px rgba(var(--xa),.6);transform:translateY(-50%) scaleY(0);transition:transform var(--motion-base) var(--ease-out)}
+html.has-xp .xp-item.is-open .xp-row{padding-left:1rem}
+html.has-xp .xp-item.is-open .xp-row::before{transform:translateY(-50%) scaleY(1)}
+html.has-xp .xp-role{transition:color var(--motion-base) var(--ease-out)}
+html.has-xp .xp-item:not(.is-open) .xp-role{color:rgba(255,245,235,.46)}
+html.has-xp .xp-item:not(.is-open) .xp-row:hover .xp-role{color:rgba(255,245,235,.8)}
+html.has-xp .xp-item.is-open .xp-yr{color:rgb(var(--xa))}
+html.has-xp .xp-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-slow) var(--ease-out)}
+html.has-xp .xp-item.is-open .xp-detail{grid-template-rows:1fr}
+html.has-xp .xp-clip{overflow:hidden;min-height:0}
+html.has-xp .xp-detail li{opacity:0;transform:translateX(-10px);transition:opacity var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
+html.has-xp .xp-item.is-open .xp-detail li{opacity:1;transform:none}
+html.has-xp .xp-item.is-open .xp-detail li:nth-child(1){transition-delay:.14s}
+html.has-xp .xp-item.is-open .xp-detail li:nth-child(2){transition-delay:.22s}
+html.has-xp .xp-item.is-open .xp-detail li:nth-child(3){transition-delay:.3s}
+html.has-xp .xp-ruler{display:block;position:relative;height:3.6rem;margin-bottom:1.4rem}
+html.has-xp .xp-ruler::before{content:'';position:absolute;left:0;right:0;top:.82rem;height:1px;background:rgba(255,245,235,.16)}
+.xp-tick{position:absolute;top:.2rem;height:1.3rem;border-left:1px solid rgba(255,245,235,.2)}
+.xp-tick i{position:absolute;left:-.1rem;top:1.7rem;font-style:normal;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgba(255,245,235,.5)}
+.xp-seg{position:absolute;top:.55rem;height:.58rem;padding:0;border:0;border-radius:99px;background:rgba(var(--xa),.34);cursor:pointer;transition:background var(--motion-base) var(--ease-out),box-shadow var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
+.xp-seg::after{content:'';position:absolute;inset:-.7rem -.15rem}
+.xp-seg.is-on{background:rgb(var(--xa));box-shadow:0 0 18px rgba(var(--xa),.6);transform:scaleY(1.5)}
+.xp-now{position:absolute;right:-.2rem;top:.56rem;width:.56rem;height:.56rem;border-radius:50%;background:var(--cream,#fff5eb);box-shadow:0 0 0 4px rgba(255,245,235,.14)}
+.xp-now i{position:absolute;right:0;top:1.34rem;font-style:normal;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,245,235,.7)}
+@media(min-width:1024px){
+  html.has-xp .xp-list{position:relative}
+  html.has-xp .xp-item{width:43%}
+  html.has-xp .xp-row{padding:1.35rem 0}
+  html.has-xp .xp-detail{position:absolute;top:0;right:0;width:51%;display:block;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity var(--motion-base) var(--ease-out),transform var(--motion-slow) var(--ease-out),visibility 0s linear var(--motion-base)}
+  html.has-xp .xp-item.is-open .xp-detail{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html.has-xp .xp-clip{overflow:visible}
+  html.has-xp .xp-detail-inner{padding:1.2rem 0 1rem}
+  html.has-xp .xp-detail::before{content:attr(data-n);position:absolute;right:-.4rem;top:-2.6rem;z-index:-1;font-family:var(--font-display);font-weight:900;font-size:clamp(9rem,15vw,15rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(var(--xa),.22);pointer-events:none}
+  html.has-xp .xp-title{display:block;margin:0 0 1.4rem;font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3.4rem);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;color:rgb(var(--xa))}
+  html.has-xp .xp-detail li{font-size:1.02rem;margin-bottom:.9rem}
+  html.has-xp .xp-logo{width:46px;height:46px}
+}
+@media(max-width:1023px){
+  .xp-detail-inner{padding-left:0}
+  .xp-yr{display:none}
+  .xp-tick i{font-size:.56rem}
+}
 /* Quiet the sky behind long-form copy: a soft navy pool, no visible edge. */
-html.has-sky .about-text,html.has-sky .timeline,html.has-sky .edu-cards{position:relative;isolation:isolate}
-html.has-sky .about-text::before,html.has-sky .timeline::after,html.has-sky .edu-cards::before{content:'';position:absolute;z-index:-1;inset:-3.5rem -4.5rem;pointer-events:none;background:radial-gradient(closest-side,rgba(8,12,42,.86) 0%,rgba(8,12,42,.8) 62%,rgba(8,12,42,.45) 84%,rgba(8,12,42,0) 100%)}
-@media(max-width:900px){html.has-sky .about-text::before,html.has-sky .timeline::after,html.has-sky .edu-cards::before{inset:-2.5rem -1.5rem;background:linear-gradient(180deg,rgba(8,12,42,0),rgba(8,12,42,.8) 2.5rem,rgba(8,12,42,.8) calc(100% - 2.5rem),rgba(8,12,42,0))}}
+html.has-sky .about-text,html.has-sky .edu-cards{position:relative;isolation:isolate}
+html.has-sky .about-text::before,html.has-sky .edu-cards::before{content:'';position:absolute;z-index:-1;inset:-3.5rem -4.5rem;pointer-events:none;background:radial-gradient(closest-side,rgba(8,12,42,.86) 0%,rgba(8,12,42,.8) 62%,rgba(8,12,42,.45) 84%,rgba(8,12,42,0) 100%)}
+@media(max-width:900px){html.has-sky .about-text::before,html.has-sky .edu-cards::before{inset:-2.5rem -1.5rem;background:linear-gradient(180deg,rgba(8,12,42,0),rgba(8,12,42,.8) 2.5rem,rgba(8,12,42,.8) calc(100% - 2.5rem),rgba(8,12,42,0))}}
 @media(max-width:900px){
   .about{padding:5rem 1.5rem 4rem}
   .about-title{font-size:clamp(2.2rem,11.2vw,7rem)}
@@ -1103,14 +1144,16 @@ html.sig-pinned .sig-reel-track,html.sig-pinned .sig-rail-fill{transition:none}
 <section class="experience-section" id="experience">
   <div class="exp-inner">
     <div class="stag">✦ Professional</div><h2 class="stitle">Experience</h2>
-    <div class="timeline">
-      <span class="timeline-progress" aria-hidden="true"></span>
-      <div class="tl-item"><div class="tl-date">MAY 2026 — PRESENT</div><div class="tl-head"><img style="height:34px;width:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px" src="assets/images/logo-sammurai.webp" alt="SAMMURAI logo" width="100" height="100" loading="lazy" decoding="async"><h3>Product Engineer</h3></div><h4>SAMMURAI · Full-time · Port Washington, NY</h4><ul><li>Build and ship the product front-end for an early stage AI startup, owning UI implementation end-to-end from design to deployment.</li><li>Drive UX across core flows: research, information architecture, and interaction design — translating product direction into usable interfaces.</li><li>Produce creative direction including video scripts and storyboards, such as the company's TechCrunch Disrupt 2026 submission.</li></ul></div>
-      <div class="tl-item"><div class="tl-date">JAN 2026 — MAY 2026</div><div class="tl-head"><img style="height:28px;width:auto;border-radius:6px;object-fit:contain;vertical-align:middle;margin-right:8px" src="assets/images/logo-assurant.webp" alt="Assurant logo" width="194" height="170" loading="lazy" decoding="async"><h3>UX Researcher</h3></div><h4>Assurant · Atlanta, Georgia</h4><ul><li>Researched GenAI integration in enterprise IVR, with a focus on disclosure, flow design, and handoffs between IVR, AI, and live agents.</li><li>Helped develop prompt strategy, persona direction, voice continuity, fallback behavior, and transition logic for auto-service experiences.</li><li>Contributed to prototype flows, research synthesis, and user testing plans around confidence, clarity, and containment.</li><li>Translated findings into clear recommendations and design guidance for stakeholders.</li></ul></div>
-      <div class="tl-item"><div class="tl-date">SEP 2025 — DEC 2025</div><img src="assets/images/logo-ecolab.webp" alt="Ecolab logo" width="81" height="44" loading="lazy" decoding="async" style="height:28px;width:auto;border-radius:6px;object-fit:contain;vertical-align:middle;margin-right:8px"><h3 style="display:inline">Data Science / ML Researcher</h3><h4>Ecolab (Contract) · Ithaca, NY</h4><ul><li>Developed data quality and analytics pipeline for large time-series datasets</li><li>Applied EDA and visualization to surface high-value signals</li><li>Achieved 100% accuracy on no-corrosion cases, 74% detection on corrosion with XGBoost</li></ul></div>
-      <div class="tl-item"><div class="tl-date">FEB 2025 — MAY 2025</div><img src="assets/images/logo-mechanist-games.webp" alt="Mechanist Games logo" width="44" height="44" loading="lazy" decoding="async" style="width:32px;height:32px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px"><h3 style="display:inline">VFX Artist</h3><h4>Mechanist Games · Xiamen, China</h4><ul><li>Created real-time VFX in Unity — UI effects, character effects, illustration-based special effects</li><li>Collaborated with designers and programmers to align gameplay with visual impact</li><li>Optimized assets and managed resources, improving game performance</li></ul></div>
-      <div class="tl-item"><div class="tl-date">JUN 2023 — AUG 2024</div><img src="assets/images/logo-sharron-art-center.webp" alt="Sharron Art Center logo" width="44" height="44" loading="lazy" decoding="async" style="width:32px;height:32px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px"><h3 style="display:inline">Game Design Instructor</h3><h4>Sharron Art Center · North Brunswick, NJ</h4><ul><li>Sole instructor for "Intro to Game Design" across 2 summer terms (30 classes)</li><li>Taught concept art, character art, game art pipeline, and animation</li><li>Students built individual portfolios using Blender, Unity, Houdini, Photoshop</li></ul></div>
-      <div class="tl-item"><div class="tl-date">DEC 2022 — FEB 2023</div><h3>Private Portfolio Instructor</h3><h4>Self-Employed · Warren, NJ</h4><ul><li>Developed personalized lesson plans for each student's artistic goals</li><li>Assisted students in curating portfolios for college admissions</li></ul></div>
+    <div class="xp" data-xp>
+      <div class="xp-ruler" aria-hidden="true"></div>
+      <div class="xp-list">
+        <article class="xp-item" data-start="2026-05" data-end="present" style="--xa:196,181,253"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-1" aria-expanded="false" aria-controls="xp-d-1"><span class="xp-n">01</span><span class="xp-role">Product Engineer</span><span class="xp-co">Sammurai</span><span class="xp-yr">2026 — Now</span></button></h3><div class="xp-detail" id="xp-d-1" role="region" aria-labelledby="xp-r-1" data-n="01"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-sammurai.webp" alt="Sammurai logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">MAY 2026 — PRESENT</div><div class="xp-place">Sammurai · Full-time · Port Washington, NY</div></div></div><p class="xp-title" aria-hidden="true">Product Engineer</p><ul><li>Build and ship the product front-end for an early stage AI startup, owning UI implementation end-to-end from design to deployment.</li><li>Drive UX across core flows: research, information architecture, and interaction design, translating product direction into usable interfaces.</li><li>Produce creative direction including video scripts and storyboards, such as the company's TechCrunch Disrupt 2026 submission.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2026-01" data-end="2026-05" style="--xa:0,212,255"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-2" aria-expanded="false" aria-controls="xp-d-2"><span class="xp-n">02</span><span class="xp-role">UX Researcher</span><span class="xp-co">Assurant</span><span class="xp-yr">2026</span></button></h3><div class="xp-detail" id="xp-d-2" role="region" aria-labelledby="xp-r-2" data-n="02"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-assurant.webp" alt="Assurant logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JAN 2026 — MAY 2026</div><div class="xp-place">Assurant · Atlanta, Georgia</div></div></div><p class="xp-title" aria-hidden="true">UX Researcher</p><ul><li>Researched GenAI integration in enterprise IVR, with a focus on disclosure, flow design, and handoffs between IVR, AI, and live agents.</li><li>Helped develop prompt strategy, persona direction, voice continuity, fallback behavior, and transition logic for auto-service experiences.</li><li>Contributed to prototype flows, research synthesis, and user testing plans, then translated findings into design guidance for stakeholders.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2025-09" data-end="2025-12" style="--xa:94,234,212"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-3" aria-expanded="false" aria-controls="xp-d-3"><span class="xp-n">03</span><span class="xp-role">Data Science / ML Researcher</span><span class="xp-co">Ecolab</span><span class="xp-yr">2025</span></button></h3><div class="xp-detail" id="xp-d-3" role="region" aria-labelledby="xp-r-3" data-n="03"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-ecolab.webp" alt="Ecolab logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">SEP 2025 — DEC 2025</div><div class="xp-place">Ecolab (Contract) · Ithaca, NY</div></div></div><p class="xp-title" aria-hidden="true">Data Science / ML Researcher</p><ul><li>Developed data quality and analytics pipeline for large time-series datasets.</li><li>Applied EDA and visualization to surface high-value signals.</li><li>Achieved 100% accuracy on no-corrosion cases, 74% detection on corrosion with XGBoost.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2025-02" data-end="2025-05" style="--xa:255,107,127"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-4" aria-expanded="false" aria-controls="xp-d-4"><span class="xp-n">04</span><span class="xp-role">VFX Artist</span><span class="xp-co">Mechanist Games</span><span class="xp-yr">2025</span></button></h3><div class="xp-detail" id="xp-d-4" role="region" aria-labelledby="xp-r-4" data-n="04"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-mechanist-games.webp" alt="Mechanist Games logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">FEB 2025 — MAY 2025</div><div class="xp-place">Mechanist Games · Xiamen, China</div></div></div><p class="xp-title" aria-hidden="true">VFX Artist</p><ul><li>Created real-time VFX in Unity: UI effects, character effects, illustration-based special effects.</li><li>Collaborated with designers and programmers to align gameplay with visual impact.</li><li>Optimized assets and managed resources, improving game performance.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2023-06" data-end="2024-08" style="--xa:192,132,252"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-5" aria-expanded="false" aria-controls="xp-d-5"><span class="xp-n">05</span><span class="xp-role">Game Design Instructor</span><span class="xp-co">Sharron Art Center</span><span class="xp-yr">2023 — 24</span></button></h3><div class="xp-detail" id="xp-d-5" role="region" aria-labelledby="xp-r-5" data-n="05"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-sharron-art-center.webp" alt="Sharron Art Center logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JUN 2023 — AUG 2024</div><div class="xp-place">Sharron Art Center · North Brunswick, NJ</div></div></div><p class="xp-title" aria-hidden="true">Game Design Instructor</p><ul><li>Sole instructor for "Intro to Game Design" across 2 summer terms (30 classes).</li><li>Taught concept art, character art, game art pipeline, and animation.</li><li>Students built individual portfolios using Blender, Unity, Houdini, Photoshop.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2022-12" data-end="2023-02" style="--xa:255,245,235"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-6" aria-expanded="false" aria-controls="xp-d-6"><span class="xp-n">06</span><span class="xp-role">Private Portfolio Instructor</span><span class="xp-co">Self-Employed</span><span class="xp-yr">2022 — 23</span></button></h3><div class="xp-detail" id="xp-d-6" role="region" aria-labelledby="xp-r-6" data-n="06"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><span class="xp-logo xp-logo-blank" aria-hidden="true">✦</span><div><div class="xp-date">DEC 2022 — FEB 2023</div><div class="xp-place">Self-Employed · Warren, NJ</div></div></div><p class="xp-title" aria-hidden="true">Private Portfolio Instructor</p><ul><li>Developed personalized lesson plans for each student's artistic goals.</li><li>Assisted students in curating portfolios for college admissions.</li></ul></div></div></div></article>
+      </div>
     </div>
   </div>
 
@@ -1161,6 +1204,7 @@ html.sig-pinned .sig-reel-track,html.sig-pinned .sig-rail-fill{transition:none}
 <script src="assets/stage.js" defer></script>
 <script src="assets/sections.js" defer></script>
 <script src="assets/signal.js" defer></script>
+<script src="assets/experience.js" defer></script>
 <script src="assets/sky.js" defer></script>
 <script src="assets/fluid.js" defer></script>
 </body>

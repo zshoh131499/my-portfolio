@@ -125,3 +125,11 @@ The process section is an instrument rather than a card. One canvas signal tells
 ## Personal mark
 
 The tab icon and nav mark are a dreamcore doorway: an arch opening onto a violet-to-peach sky with a single Pool eye and clouds at the threshold, on deep navy. It replaces the plain "T".
+
+## Experience index
+
+- Experience is a role index, not a bullet timeline: six rows (index, role, company, years) with one role open at a time.
+- A time ruler above the rows draws one bar per role from its real start and end month (`data-start` / `data-end` on `.xp-item`); the open role's bar lights in that role's accent (`--xa`).
+- Desktop (1024px and up): rows on the left, the open role's detail on the right with an outlined numeral; hover, focus, click, arrow keys or a ruler bar switches role.
+- Narrower screens: the same rows are a one-open accordion. Without `assets/experience.js` every role is listed in full.
+- Keep each role to two or three bullets.
