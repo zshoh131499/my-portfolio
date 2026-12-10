@@ -7,6 +7,7 @@ The portfolio presents Toby as a multidisciplinary product designer who turns pa
 ## Existing identity assets
 
 - Wordmark: `TOBY TANG`, set in Anybody, heavy weight.
+- Mark: `assets/images/favicon.svg`, a cream T on a navy tile crossed by three flowing light lines (Pool → Sunset purple → Coral) with a small Pool star, echoing the hero and sky light lines. `favicon-32.png` and `apple-touch-icon.png` are rendered from it.
 - Hero world: the pixel-city video in `hero-bg.mp4`.
 - Portrait: `assets/images/toby-tang-headshot.webp`.
 - Project imagery: the WebP files in `assets/images/` remain the primary proof and should not be obscured by effects.
@@ -75,15 +76,13 @@ The enhancement layer sits on top of `motion.js` and borrows the vocabulary of a
 - Reveals clear their inline styles on completion so the existing hover transforms keep working; hover zoom on thumbnails uses the `scale` property so it can coexist with GSAP transforms.
 - Contact adds a local-time clock for the current base and a copy-to-clipboard control with visible and announced feedback; both work without GSAP.
 
-## Hero fluid ink (`assets/fluid.js`)
+## Hero flowing light (`assets/heroflow.js`)
 
-A compact WebGL stable-fluids solver (advection, vorticity confinement, Jacobi pressure solve) renders brand-colored ink over the hero. Pointer movement injects velocity and dye; the ink swirls, dissolves over roughly six seconds and the loop sleeps shortly after the last input, so the layer idles at zero frames.
+The hero's interactive layer speaks the same language as the site sky below it: domain-warped contour lines drawn as light, so the hero and the rest of the page read as one space. It replaces the earlier soft fluid ink, which read as smoke against the pixel-art city.
 
-- Layering: the fluid canvas sits at z-index 3 between the particle field and the copy, blends with `screen`, and dims the particle field to 30% while active. Three intersecting masks keep the ink faint under the headline (left), away from the bright sun (centre) and off the CTAs (bottom), so it lives mostly in the dark sky and city on the right.
-- Brightness is tone-mapped with a hard cap (`OPACITY`, 0.42) so overlapping strokes saturate instead of washing the hero white; single strokes land around 0.3. Raise `OPACITY` or soften the masks to make it louder.
-- Palette follows the selected discipline pill (Product mint, UX pool, Game purple, VFX coral); switching a pill fires a short burst in the new color, and hovering a pill previews its palette.
-- Profiles: Full runs a 128-cell simulation with a 720-wide dye buffer, Lite drops to 96 and 480, Static and reduced-motion never start it. A frame-time watchdog downgrades once and then disables the layer on slow GPUs.
-- Pause Motion, hidden tabs, open menus and the lightbox freeze the current frame and resume where they left off; Static, reduced motion, coarse pointers, a lost context or a slow GPU tear the layer down and clear it. Touch pointers do not drive it.
+- A transparent WebGL canvas at the hero art's grain (one canvas pixel per 4 CSS pixels on Full, 5 on Lite, 3 under 700 px wide), posterised through the same ordered dither as the sky and screened over the video at z-index 3. A left-to-right mask keeps it faint under the headline; it also dims toward the city at the bottom.
+- Brighter patches drift through the lines so light seems to stream along them. The pointer bends and lights the lines near it. The line colours follow the selected discipline (Product mint/pool, UX pool/cream, Game purple/pink, VFX coral/purple), hovering a pill previews its colours, and choosing a pill sends a ring of light out from it.
+- Full draws about 30 fps, Lite about 20 fps. Static and reduced motion hold one still frame, Pause Motion freezes it, and it stops whenever the hero is off screen or the tab is hidden. `window.siteHeroFlow.debug()` reports its state.
 
 ## Work stage (`assets/stage.js`)
 

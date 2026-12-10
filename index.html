@@ -582,11 +582,9 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
 @media(hover:none),(pointer:coarse){.cursor{display:none}}
 @media(prefers-reduced-motion:reduce){.scroll-progress,.cursor,.timeline-progress{display:none}}
 
-/* Hero fluid ink (fluid.js) */
-.hero-fluid{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity var(--motion-slow) var(--ease-out);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.72) 56%,#000 72%),radial-gradient(40% 46% at 57% 44%,rgba(0,0,0,.26) 0%,rgba(0,0,0,.4) 58%,#000 100%),linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.3) 100%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.72) 56%,#000 72%),radial-gradient(40% 46% at 57% 44%,rgba(0,0,0,.26) 0%,rgba(0,0,0,.4) 58%,#000 100%),linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.3) 100%);mask-composite:intersect}
-.hero.has-fluid .hero-fluid{opacity:.92}
-.hero.has-fluid .hero-particle-field{opacity:.3}
-@media(prefers-reduced-motion:reduce){.hero-fluid{display:none}}
+/* Hero flowing light (heroflow.js): the sky's contour lines, lit, over the pixel city. */
+.hero-flow{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s var(--ease-out);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.4) 32%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.4) 32%,#000 60%)}
+.hero.has-flow .hero-flow{opacity:1}
 /* Work stage (assets/stage.js): pinned, scroll-driven Selected Work on large fine-pointer screens */
 .stage{display:none}
 html.has-stage body{overflow-x:clip}
@@ -986,7 +984,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
     <source src="hero-bg.mp4" type="video/mp4" media="(min-width: 900px)">
   </video>
   <canvas class="hero-particle-field" id="heroParticleField" aria-hidden="true"></canvas>
-  <canvas class="hero-fluid" id="heroFluid" aria-hidden="true"></canvas>
+  <canvas class="hero-flow" id="heroFlow" aria-hidden="true"></canvas>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-tag">Product Engineer at Sammurai ✦</div>
@@ -1297,6 +1295,6 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
 <script src="assets/signal.js" defer></script>
 <script src="assets/experience.js" defer></script>
 <script src="assets/sky.js" defer></script>
-<script src="assets/fluid.js" defer></script>
+<script src="assets/heroflow.js" defer></script>
 </body>
 </html>
