@@ -38,7 +38,7 @@
     var tier=staticTier?'static':(liteTier?'lite':'full');
     return {
       tier:tier,
-      maxDpr:tier==='full'?1.5:1,
+      maxDpr:tier==='full'?1.25:1,
       maxCanvasPixels:tier==='full'?5000000:(tier==='lite'?2000000:1600000),
       heroParticles:tier==='full'?150:(tier==='lite'?56:32),
       frameInterval:tier==='lite'?33:0,

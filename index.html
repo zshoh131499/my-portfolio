@@ -730,6 +730,10 @@ html.has-exp-list .exp-card:not(.is-open) .exp-detail-inner{opacity:0}
 .expertise-cards .exp-detail-inner .exp-tags{grid-column:3;justify-content:flex-end;align-content:flex-start;margin:.5rem 0 2.2rem;gap:.5rem 1rem}
 .expertise-cards .exp-card.is-open .exp-tags span{border-bottom-color:var(--acc);color:rgba(255,245,235,.78)}
 html.has-sky .expertise-vfx{opacity:.42}
+/* Quiet the sky behind long-form copy: a soft navy pool, no visible edge. */
+html.has-sky .about-text,html.has-sky .timeline,html.has-sky .edu-cards{position:relative;isolation:isolate}
+html.has-sky .about-text::before,html.has-sky .timeline::after,html.has-sky .edu-cards::before{content:'';position:absolute;z-index:-1;inset:-3.5rem -4.5rem;pointer-events:none;background:radial-gradient(closest-side,rgba(8,12,42,.86) 0%,rgba(8,12,42,.8) 62%,rgba(8,12,42,.45) 84%,rgba(8,12,42,0) 100%)}
+@media(max-width:900px){html.has-sky .about-text::before,html.has-sky .timeline::after,html.has-sky .edu-cards::before{inset:-2.5rem -1.5rem;background:linear-gradient(180deg,rgba(8,12,42,0),rgba(8,12,42,.8) 2.5rem,rgba(8,12,42,.8) calc(100% - 2.5rem),rgba(8,12,42,0))}}
 @media(max-width:900px){
   .about{padding:5rem 1.5rem 4rem}
   .about-title{font-size:clamp(2.2rem,11.2vw,7rem)}

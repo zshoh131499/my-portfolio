@@ -56,7 +56,7 @@
 
   function resize(){
     var rect=sticky.getBoundingClientRect();
-    dpr=Math.min(window.devicePixelRatio||1,tier()==='full'?1.5:1);
+    dpr=Math.min(window.devicePixelRatio||1,tier()==='full'?1.25:1);
     width=Math.max(1,Math.round(rect.width));
     height=Math.max(1,Math.round(rect.height));
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
