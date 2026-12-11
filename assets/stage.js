@@ -26,12 +26,13 @@
     {cx:.69,w:.50,ar:1.6,ry:-13,rx:3,cl:.06,cw:.33},
     {cx:.30,w:.27,ar:.8,ry:15,rx:2,cl:.52,cw:.36},
     {cx:.68,w:.52,ar:1.78,ry:-10,rx:4,cl:.06,cw:.33},
-    {cx:.36,w:.56,ar:2.2,ry:9,rx:3,cl:.68,cw:.26}
+    {cx:.36,w:.56,ar:2.2,ry:9,rx:3,cl:.68,cw:.26},
+    {cx:.67,w:.5,ar:1.6,ry:-12,rx:3,cl:.06,cw:.33}
   ];
   /* Satellite anchors relative to the window box, kept on the side away from the copy. */
   var SAT_RIGHT=[{x:.98,y:.44,d:1},{x:.74,y:1.01,d:.55},{x:.66,y:-.03,d:.3}];
   var SAT_LEFT=[{x:.02,y:.46,d:1},{x:.26,y:1.01,d:.55},{x:.34,y:-.03,d:.3}];
-  var ACCENTS={'label-ai':[94,234,212],'label-vfx':[255,107,127],'label-game':[192,132,252],'label-ux':[0,212,255],'label-sammy':[196,181,253]};
+  var ACCENTS={'label-ai':[94,234,212],'label-vfx':[255,107,127],'label-game':[192,132,252],'label-ux':[0,212,255],'label-sammy':[196,181,253],'label-3d':[255,179,138]};
   var HOLD=.62;      /* share of a chapter that rests before the morph starts */
   var SCREENS=.9;    /* scroll length of one chapter, in viewport heights */
 
@@ -120,7 +121,9 @@
       sticky.appendChild(panel);
 
       var anchors=pose.cx>.5?SAT_RIGHT:SAT_LEFT;
-      var sats=Array.prototype.slice.call(project.querySelectorAll('.gallery-thumb')).slice(0,anchors.length).map(function(source,k){
+      /* data-stage-sats caps the satellites: a collage card already shows several works in its window. */
+      var satLimit=project.hasAttribute('data-stage-sats')?Number(project.getAttribute('data-stage-sats'))||0:anchors.length;
+      var sats=Array.prototype.slice.call(project.querySelectorAll('.gallery-thumb')).slice(0,Math.min(anchors.length,satLimit)).map(function(source,k){
         var image=source.querySelector('img');
         var sat=el('button','stage-sat','<span></span>');
         sat.type='button';

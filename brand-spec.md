@@ -8,7 +8,7 @@ The portfolio presents Toby as a multidisciplinary product designer who turns pa
 
 - Wordmark: `TOBY TANG`, set in Anybody, heavy weight.
 - Mark: `assets/images/favicon.svg`, a cream T on a navy tile crossed by three flowing light lines (Pool → Sunset purple → Coral) with a small Pool star, echoing the hero and sky light lines. `favicon-32.png` and `apple-touch-icon.png` are rendered from it.
-- Hero world: the pixel-city video in `hero-bg.mp4`.
+- Hero world: the pixel-city video in `hero-bg.mp4`, framed as a window with a pixel-art waterfront and a scroll-driven dive by `heroscene.js`.
 - Portrait: `assets/images/toby-tang-headshot.webp`.
 - Project imagery: the WebP files in `assets/images/` remain the primary proof and should not be obscured by effects.
 
@@ -76,13 +76,30 @@ The enhancement layer sits on top of `motion.js` and borrows the vocabulary of a
 - Reveals clear their inline styles on completion so the existing hover transforms keep working; hover zoom on thumbnails uses the `scale` property so it can coexist with GSAP transforms.
 - Contact adds a local-time clock for the current base and a copy-to-clipboard control with visible and announced feedback; both work without GSAP.
 
-## Hero flowing light (`assets/heroflow.js`)
+## Hero window (`assets/heroscene.js`)
 
-The hero's interactive layer speaks the same language as the site sky below it: domain-warped contour lines drawn as light, so the hero and the rest of the page read as one space. It replaces the earlier soft fluid ink, which read as smoke against the pixel-art city.
+The first screen is a small playful scene rather than a backdrop. The copy has the left half of the screen to itself; the pixel city stands at the water's edge inside a rounded window on the right, and small stickers pop out around it. Scrolling is the way in: the window opens to full screen, the camera dives under the water and Selected Work rises out of it. The motion language borrows from the Sammy landing page: things pop in with a little overshoot, float, bounce when touched, and fly apart when you move on.
 
-- A transparent WebGL canvas at the hero art's grain (one canvas pixel per 4 CSS pixels on Full, 5 on Lite, 3 under 700 px wide), posterised through the same ordered dither as the sky and screened over the video at z-index 3. A left-to-right mask keeps it faint under the headline; it also dims toward the city at the bottom.
-- Brighter patches drift through the lines so light seems to stream along them. The pointer bends and lights the lines near it. The line colours follow the selected discipline (Product mint/pool, UX pool/cream, Game purple/pink, VFX coral/purple), hovering a pill previews its colours, and choosing a pill sends a ring of light out from it.
-- Full draws about 30 fps, Lite about 20 fps. Static and reduced motion hold one still frame, Pause Motion freezes it, and it stops whenever the hero is off screen or the tab is hidden. `window.siteHeroFlow.debug()` reports its state.
+- Layout: `html.has-hero-window` is set in the head before first paint when WebGL is available and reduced motion is off. The hero becomes a 230vh track (190vh on small screens) with a sticky 100vh `.hero-stage`, and Selected Work overlaps the last part of the track so its heading rises as the dive ends. `body` uses `overflow-x: clip` here, because `hidden` would turn it into a scroll container and stop the stage from sticking.
+- The window: the footage is drawn through WebGL into a rounded rect (right half on desktop, the top of the screen above the copy on phones, sized to the room the copy leaves). Above the waterline the footage gets a light unsharp mask, since the source video is soft; below it the scene is mirrored as a pixel-art reflection on the art's own grid, with a slow swell, smeared lights and depth. Keep the motion at a calm, lagoon pace. The window pops in with a slight overshoot, and the pointer tilts the scene and the stickers a few pixels.
+- Stickers (`.hw-sticker`): a chat bubble from Toby (click for the next line, after a typing indicator), a "Toby · designing" cursor, a "build passing" chip, a "Now shipping · Sammy" card that links to the Sammy case study, the mark as a badge, and a "Dive in" button. They pop in one after another, float gently, and bounce when touched. Hovering a headline line pops its sticker (design: cursor, build: build chip, ship: shipping card); choosing a discipline bounces the badge, ripples the water and tints the reflected neon (Product mint, UX pool, Game purple, VFX coral). Phones keep only the chat bubble and the shipping card.
+- Art stickers (`.hw-art`): ten works from ArtStation (`assets/images/art/`, 240px WebP, about 60 KB in all) as die-cut shapes with a cream outline, each one a different shape with its own idle motion: Cyber Pop Sphere as a planet with a tilted ring and Serene Lotus Pond as its orbiting moon, The Tome of Ethereal Whispers as a tilting hexagon, Temple in the Clouds as a drifting cloud inside the window's sky, Firework as a slowly turning starburst (sparks screened over a coral-to-purple gradient), NFT Coin as a diamond that flips now and then, Ethereal Evaporation as a glossy bubble on the water, the hand puppy rig as a beating heart, The Sentinel of Sunset as a wobbling star, Reverie on the Last Train as a swinging ticket (LAST TRAIN 23:59), and a Storyboard frame as a swaying polaroid. They pop in after the main stickers, spring bigger on hover with a title label, open the work on ArtStation in a new tab, and fly out on scroll with the rest. They are mouse-only shortcuts (`tabindex="-1"`, `aria-hidden`), since the ArtStation link elsewhere on the page carries the same work. Phones keep the planet, the star and the bubble, scaled down; the others and the labels are hidden. Each one drifts on its own path (`--ft` period, `--fdx`/`--fdy` travel, `--frz` sway) and answers the pointer in its own way: the planet turns, the tome opens toward you, the cloud puffs up, the firework bursts, the coin flips over, the bubble wobbles like jelly, the heart races, the star spins one point, the ticket is tugged on its string and the polaroid is picked up and straightened. They are scattered on purpose rather than lined up on the frame: two float in the gap between the headline and the window, four sit inside the window's sky, two hang off its right edge and two drop below it. Each can carry a resting tilt (`--rot`) and size (`--s`) so no two read alike. Keep new stickers clear of the headline text, the pills, the buttons, the Dive in button and the motion toggle; at 1366 × 768 the lowest ones end just inside the viewport.
+- Scroll story (progress through the pinned track): the copy slides left and fades by about 22%; the stickers fly outward and fade by 30%; the window opens to full screen by 50%; from 40% to 92% the water rises over the frame with light shafts and pixel bubbles drifting up, and the scene dissolves through an ordered dither (no soft gradient) into the site sky, where Selected Work is already rising.
+- Water input: the mouse draws ripples, a click on the scene drops a larger one, and the odd drop lands on its own while the window is at rest.
+- Fallbacks: without WebGL, or with reduced motion, the hero keeps its original single-screen layout and the same scene fills it edge to edge, with the copy's box measured and darkened behind it. Without WebGL the original video and overlay remain. Small screens use the poster. Full draws about 30 fps at up to 1.5× DPR, Lite about 20 fps at 1×; Static holds a still frame, and Pause Motion freezes the water and the floating stickers (scrolling still opens the window, since it follows the user's own input). It stops off screen.
+
+## Hero drop (`assets/herodrop.js`)
+- Clicking or tapping anywhere in the hero (not on a link, button or window sticker) throws 10 of Toby's own works out of that point (7 on Lite, 6 under 700px). They tumble and drift down like paper. On first load, 6 works (3 on phones) drift down over the window by themselves about 2.3s after load, so people find the idea. The caption reads "Click anywhere · Scroll to dive in" and the chat line "Tap anywhere. My work rains down."
+- Each work is a two-sided die-cut card in CSS 3D: the art on a cream sticker border at the front, cream paper at the back. Shapes are circle, rounded square, hex, diamond, star, burst, heart, or a captioned polaroid. Images are 240px square crops in `assets/images/art/` (`3d-*` crops come from the ArtStation frames). The works are dealt from a shuffled deck, so one burst rarely repeats a piece.
+- Physics, per card:
+  - gravity of 1400px/s²;
+  - quadratic drag, so a fast throw (1400–2500px/s, fanned over the upper half) brakes hard and hangs at about 0.55s;
+  - linear drag that is low during the launch and rises as the card "catches the air". It grows further when the card tips flat, giving a terminal speed of about 400px/s;
+  - a damped spring that keeps the card near face-on, plus a slow rock, so it flips at the burst and then flutters;
+  - a sideways glide driven by the rock, so it sways as it falls.
+- Light from the upper left shades each card and slides a highlight across it as it turns. Cards are sorted by depth.
+- Cards behind the front plane that reach the window's waterline sink into the water, fading as they go, and ripple it. Nearer cards pass in front of the window.
+- It does not run under reduced motion, Pause Motion or the Static profile; pausing clears any cards already falling. The loop only runs while cards are alive, with at most 64 cards.
 
 ## Work stage (`assets/stage.js`)
 
@@ -92,7 +109,7 @@ On large fine-pointer screens the Selected Work grid becomes one pinned, scroll-
 - One glass window holds the project image and interpolates between per-project poses (centre, width, aspect, tilt) under CSS perspective. Copy, gallery satellites, the rolling counter, the accent color and the chapter rail all read the same chapter position.
 - Pointer adds a few degrees of tilt, moves the glare and parallaxes the satellites and backdrop by depth. The loop renders only when something changed and stops off screen.
 - The window and satellites open the existing lightbox through the original thumbnails, so paging and captions are unchanged.
-- Gate: Full profile, fine pointer, at least 1024 × 620, motion not paused or reduced. Everything else (touch, Lite, Static, Pause Motion) keeps the grid. Poses live in `POSES`; add an entry when a fifth project is added, and set `data-stage-label` on the card for its rail name.
+- Gate: Full profile, fine pointer, at least 1024 × 620, motion not paused or reduced. Everything else (touch, Lite, Static, Pause Motion) keeps the grid. Poses live in `POSES` (six now); add an entry when a project is added, and set `data-stage-label` on the card for its rail name. `data-stage-sats` caps how many gallery images float around the window as satellites (the default is three; the 3D Worlds collage uses 0 because the window already shows several works).
 - Handoffs: during a morph the window pulls back in depth and leans with the travel direction, the next image wipes in behind a light edge, and the satellites fold into the window and burst back out for the next project. Scroll speed adds a small forward or backward lean.
 - Direct control: drag the window sideways (80 px or more) or press the left and right arrow keys while the stage is pinned to move one project; the chapter rail still jumps to any project.
 - Backdrop: each project has its own canvas scene tinted with its accent (agent nodes, rising sparks, a perspective grid, ink washes and ripples), a blurred glow of its own image behind the window and an outlined chapter numeral. Scenes slide through each other during a morph and react to the pointer. The canvas draws on every second frame, only while the stage is on screen and the lightbox is closed. Scene order follows `MOTIFS`.
@@ -117,6 +134,19 @@ Neither section uses cards.
 
 The first project is current, shipped work. Every image is a screenshot of the public sites (sammurai.ai and sammurai.com) and the copy only restates what those pages and the Experience entry already say; nothing internal is shown. Its stage chapter uses a lilac accent and a "listening lines" backdrop (`data-stage-motif="waves"`), echoing the lines behind Sammy on the landing page. Backdrops are now chosen per project with `data-stage-motif` rather than by position.
 
+## 3D Worlds (collage card)
+
+The second project, right after Sammy, is a collage of personal 3D work from ArtStation: Reverie on the Last Train, Pool of Dread (poolcore) and A Normal Dream as the large tiles, with Cybernetic Seascape, Orbital Harmony and Fragmentation of Rifle along the bottom. The rifle tile is a mid-shatter frame (about 3 s into the clip, stitched from four 2× captures because the clip cannot be downloaded or drawn to a canvas), not the intact-rifle thumbnail. The collage is one 1600 × 1000 WebP (`assets/images/3d-worlds-collage.webp`) composed from the full-size ArtStation frames with 12 px navy gutters and rounded tiles, so the stage window and the lightbox treat it like any other hero image. The gallery holds five single frames (`3d-worlds-*.webp`, 1200 px wide) that the lightbox pages through after the collage.
+
+- Grid: a full-width card under Sammy with the copy on the left and the collage framed at 16:10 on the right. On hover or keyboard focus a name tag rises onto each tile (`.worlds-tags`, positioned in percentages of the 16:10 frame, so the frame must stay 16:10 and this card skips the image parallax and hover zoom). Phones show the collage edge to edge without tags.
+- Stage: chapter two, window on the right, peach accent (`label-3d`), the perspective-grid backdrop (it echoes the tiled pool rooms) and no satellites.
+- Order: Sammy, 3D Worlds, Dream Raiders, Freestyle Exile, Calligraphy × 3D, then the AI Business Simulator as the closing full-width card. Poses are taken by position, so the Simulator now uses the last pose (window right, 16:10).
+- To swap a tile, rebuild the collage with the same grid so the tag positions still match, or move the tags with it.
+
+## Experience timeline (`assets/experience.js`)
+
+Roles are listed newest first and numbered in order; the ruler above them places one bar per role by its real start and end month. Roles that overlap in time (the part-time Cornell research role runs beside Assurant and Sammurai) move up a lane (`--lane`), so no bar hides another. The Cornell entry restates the résumé's Sibley School research (Unity VR simulations for agrivoltaic farms); the earlier self-employed portfolio tutoring entry was removed.
+
 ## Signal Lab (`assets/signal.js`)
 
 The process section is an instrument rather than a card. One canvas signal tells the story: scattered noisy traces (Frame, Pool) converge into a single clean wave (Prototype, Sunset purple) and lock into a steady line with a travelling pulse (Ship, Mint). An oversized phase word rolls like a reel, outlined numerals sit behind it, and the pointer swells the wave. On large fine-pointer screens the section pins and scroll plays the three phases; elsewhere it is an accessible tablist. Static, reduced motion and Pause Motion draw one still frame, and without the script the three panels stack.
@@ -135,7 +165,7 @@ The tab icon and nav mark are a dreamcore doorway: an arch opening onto a violet
 
 ## Hero line, Education, Contact, mobile projects
 
-- Hero headline is "I design it. / I build it. / I ship it." with "build" in pool; the description names the role and company.
+- Hero headline is "Small worlds / you'll want / to stay in." with "worlds" in pool: it ties the product work, the games and the 3D worlds to the town-by-the-water hero. The description names the role and company.
 - Education uses open rows in the Experience language (hairlines, accent bar on hover, courses as underlined mono tags). No cards.
 - Contact is a left-aligned typographic closer: three-line uppercase headline with the last line outlined in coral, the email as the main action, and numbered link rows (LinkedIn, ArtStation, Resume). A coral glow trails the pointer. Do not wrap the links in a `nav` element; the site nav styles are global.
 - At 900px and below, project cards drop their shells: full-bleed image, outlined project number, hairline meta rows.

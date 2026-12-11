@@ -261,6 +261,8 @@
     var content=hero?hero.querySelector('.hero-content'):null;
     var video=hero?hero.querySelector('.hero-video'):null;
     if(!hero||!content)return;
+    /* the pinned hero window (heroscene.js) drives its own scroll motion */
+    if(root.classList.contains('has-hero-window'))return;
     var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
     tl.to(content,{yPercent:22,opacity:.25,ease:'none'},0);
     if(video)tl.to(video,{yPercent:12,ease:'none'},0);
@@ -271,6 +273,7 @@
     root.classList.add('is-rich');
     $('.proj-thumb img').forEach(function(image){
       var thumb=image.closest('.proj-thumb');
+      if(thumb.closest('#proj-worlds'))return; /* collage tags sit on fixed tiles */
       state.richTweens.push(gsap.fromTo(image,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:thumb,start:'top bottom',end:'bottom top',scrub:true}}));
     });
   }

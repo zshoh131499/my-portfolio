@@ -61,8 +61,16 @@
       tick.innerHTML='<i>'+year+'</i>';
       ruler.appendChild(tick);
     }
+    /* Roles that overlap in time (a part-time role beside a full-time one) move up a lane so no bar hides another. */
+    var lanes=[],laneOf=items.map(function(item,i){
+      var lane=0;
+      while(lanes[lane]&&lanes[lane].some(function(s){return starts[i]<s[1]&&s[0]<ends[i];}))lane++;
+      (lanes[lane]=lanes[lane]||[]).push([starts[i],ends[i]]);
+      return lane;
+    });
     items.forEach(function(item,i){
       var seg=document.createElement('button');
+      seg.style.setProperty('--lane',laneOf[i]);
       seg.type='button';seg.className='xp-seg';seg.tabIndex=-1;
       seg.setAttribute('aria-hidden','true');
       seg.style.left=((starts[i]-min)/span*100).toFixed(2)+'%';

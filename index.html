@@ -8,6 +8,8 @@
 <meta name="author" content="Aicheng (Toby) Tang">
 <meta name="theme-color" content="#0c1445">
 <link rel="canonical" href="https://zshoh131499.github.io/my-portfolio/">
+<script>/* Hero window layout needs WebGL and allows motion; decide before first paint. */
+(function(){try{var c=document.createElement('canvas');if(window.WebGLRenderingContext&&c.getContext('webgl')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-hero-window');}catch(e){}})();</script>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -582,9 +584,222 @@ html.has-cursor .proj-thumb,html.has-cursor .gallery-thumb{cursor:none}
 @media(hover:none),(pointer:coarse){.cursor{display:none}}
 @media(prefers-reduced-motion:reduce){.scroll-progress,.cursor,.timeline-progress{display:none}}
 
-/* Hero flowing light (heroflow.js): the sky's contour lines, lit, over the pixel city. */
-.hero-flow{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s var(--ease-out);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.4) 32%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.4) 32%,#000 60%)}
-.hero.has-flow .hero-flow{opacity:1}
+/* Hero waterfront (heroscene.js): the city and its pixel reflection, drawn in WebGL. */
+.hero-scene{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;display:block;opacity:0}
+.hero.has-scene .hero-scene{opacity:1}
+.hero.has-scene .hero-video{opacity:0}
+.hero.has-scene .hero-overlay{display:none}
+.hero.has-scene .hero-desc{color:rgba(255,245,235,.82);text-shadow:0 1px 2px rgba(6,11,38,.9),0 0 18px rgba(6,11,38,.75)}
+/* Hero window (heroscene.js + html.has-hero-window): the pixel city lives in a window on the right,
+   stickers float around it, and scrolling opens the window and dives into the water. */
+.hero-stage{display:contents}
+.hero-window{display:none}
+/* overflow-x:hidden would make body a scroll container and stop the pinned stage from sticking */
+html.has-hero-window body{overflow-x:clip}
+html.has-hero-window .hero{height:230vh;height:230svh;min-height:0;padding:0;display:block;overflow:visible;z-index:1}
+html.has-hero-window .hero+.projects{position:relative;z-index:2;margin-top:calc(-36vh - 9rem);margin-top:calc(-36svh - 9rem)}
+html.has-hero-window .hero:not(.has-scene) .hw-sticker,html.has-hero-window .hero:not(.has-scene) .hw-dive{animation-play-state:paused}
+html.has-hero-window .hero:not(.has-scene) .hero-window{box-shadow:none}
+.hero.is-diving .hw-sticker,.hero.is-diving .hw-dive{visibility:hidden}
+.hero.is-diving .hero-content,.hero.is-diving .hero-motion-toggle{pointer-events:none}
+html.has-hero-window .hero-stage{display:flex;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;align-items:center;padding:5rem clamp(1.5rem,4vw,3.5rem) 2rem}
+html.has-hero-window .hero-video{opacity:0}
+html.has-hero-window .hero-overlay{display:none}
+html.has-hero-window .hero-particle-field{visibility:hidden}
+html.has-hero-window .hero-content{max-width:min(45vw,640px);padding-bottom:0;transform:translate3d(calc(var(--p,0) * -22vw),0,0);opacity:calc(1 - var(--p,0) * 4.5);will-change:transform,opacity}
+html.has-hero-window .hero h1{font-size:clamp(3rem,5.6vw,5.8rem)}
+/* The copy column's empty space is click-through, so stickers floating beside the headline can still be hovered. */
+html.has-hero-window .hero-content{pointer-events:none}
+html.has-hero-window .hero-content>*,html.has-hero-window .hero h1 .line{pointer-events:auto}
+html.has-hero-window .hero h1,html.has-hero-window .hero-tag{pointer-events:none}
+html.has-hero-window .hero h1 .line{width:fit-content}
+html.has-hero-window .hero-motion-caption,html.has-hero-window .hero-motion-toggle{opacity:calc(1 - var(--p,0) * 4)}
+html.has-hero-window .hero-window{display:block;position:absolute;z-index:4;left:var(--wx,50%);top:var(--wy,14%);width:var(--ww,45%);height:var(--wh,74%);border-radius:var(--wr,28px);pointer-events:none;box-shadow:0 0 0 1px rgba(255,245,235,calc(.16 * (1 - var(--p,0) * 2))),0 60px 120px -40px rgba(0,0,0,calc(.7 * (1 - var(--p,0) * 2))),0 0 90px -20px rgba(192,132,252,calc(.38 * (1 - var(--p,0) * 2)))}
+.hw-sticker{position:absolute;pointer-events:auto;transform:translate3d(calc(var(--fx) * var(--fly,0) * 34vw + var(--mx,0) * var(--d) * 6px),calc(var(--fy) * var(--fly,0) * 30vh + var(--my,0) * var(--d) * 6px),0) scale(calc(1 + var(--fly,0) * .35));opacity:calc(1 - var(--fly,0) * 1.5);animation:hw-pop .8s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:var(--delay,.5s)}
+.hw-float{animation:hw-float var(--ft,5.5s) ease-in-out infinite alternate;animation-delay:calc(var(--delay,.5s) * -3)}
+.hw-body{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem .65rem .7rem;border-radius:16px;background:rgba(10,16,52,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,245,235,.14);box-shadow:0 18px 40px -12px rgba(0,0,0,.55);color:var(--cream);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color var(--motion-fast),box-shadow var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
+.hw-body:hover,.hw-body:focus-visible{border-color:rgba(0,212,255,.45);box-shadow:0 22px 48px -12px rgba(0,0,0,.6),0 0 0 4px rgba(0,212,255,.08);transform:translateY(-3px) scale(1.03)}
+.hw-sticker.is-pop .hw-body{animation:hw-heart .62s cubic-bezier(.34,1.56,.64,1)}
+.hw-meta{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
+.hw-msg,.hw-title{display:block;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--cream)}
+.hw-avatar{width:32px;height:32px;border-radius:10px;flex:none}
+.hw-chat{left:-2.2rem;top:-1.6rem;max-width:300px}
+.hw-chat .hw-body{border-radius:16px 16px 16px 4px;background:linear-gradient(135deg,rgba(124,92,246,.92),rgba(88,64,214,.9));border-color:rgba(255,255,255,.22)}
+.hw-chat .hw-meta{color:rgba(255,245,235,.78)}
+.hw-dots{display:none;gap:4px;padding:.3rem 0 .15rem}
+.hw-dots i{width:6px;height:6px;border-radius:50%;background:var(--cream);animation:hw-dot 1s ease-in-out infinite}
+.hw-dots i:nth-child(2){animation-delay:.15s}.hw-dots i:nth-child(3){animation-delay:.3s}
+.hw-chat.is-typing .hw-msg{display:none}.hw-chat.is-typing .hw-dots{display:flex}
+.hw-cursor{left:-3.4rem;top:44%}
+.hw-cursor .hw-body{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;gap:.15rem;align-items:flex-start;cursor:default}
+.hw-cursor .hw-body:hover{transform:none;box-shadow:none}
+.hw-cursor svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.hw-tag{margin-top:1.1rem;padding:.28rem .55rem;border-radius:6px 999px 999px 999px;background:#5eead4;color:#062a2a;font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.hw-cursor .hw-float{animation:hw-wander 9s ease-in-out infinite}
+.hw-build{right:-1.6rem;top:16%}
+.hw-build .hw-body{gap:.55rem;padding:.5rem .8rem;border-radius:999px;cursor:default;font-family:var(--font-mono);font-size:.7rem}
+.hw-code{color:var(--pool);font-weight:700}
+.hw-status{display:flex;align-items:center;gap:.4rem;color:rgba(255,245,235,.82);letter-spacing:.04em}
+.hw-status i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:hw-ping 2.4s ease-out infinite}
+.hw-ship{left:-1.8rem;bottom:5.2rem}
+.hw-thumb{width:56px;height:40px;border-radius:8px;object-fit:cover;flex:none;border:1px solid rgba(255,245,235,.16)}
+.hw-badge{right:-1.4rem;top:-1.4rem}
+.hw-badge .hw-body{padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:16px;cursor:default}
+.hw-badge img{width:56px;height:56px;border-radius:16px;box-shadow:0 14px 30px -8px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.hw-badge:hover img{transform:rotate(-14deg) scale(1.12)}
+.hw-dive{position:absolute;left:50%;bottom:1.4rem;pointer-events:auto;display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem 1.1rem .55rem 1.2rem;border-radius:999px;background:rgba(255,245,235,.92);color:#1b1452;font-family:var(--font-mono);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transform:translate(-50%,calc(var(--fly,0) * 40px)) scale(calc(1 - var(--fly,0) * .2));opacity:calc(1 - var(--fly,0) * 2);animation:hw-pop-c .8s cubic-bezier(.34,1.56,.64,1) 1.35s backwards;transition:background var(--motion-fast)}
+.hw-dive:hover,.hw-dive:focus-visible{background:#fff}
+.hw-dive-ring{position:absolute;inset:-6px;border-radius:inherit;border:2px solid rgba(255,245,235,.6);animation:hw-ring 2.2s ease-out infinite;pointer-events:none}
+.hw-dive-arrow{display:inline-block;animation:hw-bob 1.6s ease-in-out infinite}
+/* Art stickers: works from ArtStation as die-cut shapes around the window. They open the work on ArtStation. */
+.hw-art{display:block;text-decoration:none;color:var(--cream);cursor:pointer}
+.hw-art .hw-float{display:block;scale:var(--s,1)}
+.hw-art .hw-art-body{rotate:var(--rot,0deg)}
+.hw-art-body{position:relative;display:block;filter:drop-shadow(2px 0 0 #fff5eb) drop-shadow(-2px 0 0 #fff5eb) drop-shadow(0 2px 0 #fff5eb) drop-shadow(0 -2px 0 #fff5eb) drop-shadow(0 12px 14px rgba(0,0,0,.45));transition:transform var(--ht,.45s) cubic-bezier(.34,1.56,.64,1),rotate var(--ht,.45s) cubic-bezier(.34,1.56,.64,1),filter .35s ease}
+.hw-art:hover .hw-art-body{transform:scale(1.1)}
+.hw-sticker.is-pop .hw-art-body{animation:hw-heart .62s cubic-bezier(.34,1.56,.64,1)}
+.hw-shape{position:relative;display:block;overflow:hidden}
+.hw-shape img{display:block;width:100%;height:100%;object-fit:cover}
+.hw-label{position:absolute;left:50%;top:calc(100% + 8px);z-index:2;padding:.28rem .55rem;border-radius:6px;background:rgba(10,16,52,.92);border:1px solid rgba(255,245,235,.16);font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;white-space:nowrap;color:var(--cream);pointer-events:none;opacity:0;transform:translate(-50%,-4px) scale(.9);transition:opacity var(--motion-fast),transform var(--motion-base) cubic-bezier(.34,1.56,.64,1)}
+.hw-label-up{top:auto;bottom:calc(100% + 8px);transform:translate(-50%,4px) scale(.9)}
+.hw-art:hover .hw-label{opacity:1;transform:translate(-50%,0) scale(1)}
+/* planet: a sphere with a tilted ring and a little moon on orbit */
+.hw-art-planet{left:61%;top:7%}
+.hw-art-planet .hw-art-body{width:88px;height:88px}
+.hw-art-planet .hw-shape{width:88px;height:88px;border-radius:50%;z-index:1}
+.hw-ring{position:absolute;left:-22px;top:30px;width:132px;height:28px;border-radius:50%;border:3px solid #c084fc;transform:rotate(-16deg);box-shadow:0 0 12px rgba(192,132,252,.6)}
+.hw-ring-front{z-index:2;clip-path:inset(50% 0 0 0)}
+.hw-moon{position:absolute;left:33px;top:33px;width:22px;height:22px;border-radius:50%;overflow:hidden;z-index:3;animation:hw-orbit 9s linear infinite}
+.hw-moon img{width:100%;height:100%;object-fit:cover;display:block}
+/* hexagon */
+.hw-art-hex{left:-19%;top:3%;--rot:-12deg;--s:1.12}
+.hw-art-hex .hw-shape{width:58px;height:58px;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);animation:hw-tilt 6s ease-in-out infinite alternate}
+/* cloud, drifting in the window's sky */
+.hw-art-cloud{left:15%;top:27%;--s:.9}
+.hw-art-cloud .hw-shape{width:116px;height:74px;clip-path:path('M28 72C12 72 2 62 2 50C2 38 12 30 24 30C26 16 38 6 52 6C64 6 74 13 78 24C82 22 86 21 90 21C104 21 114 32 114 46C114 61 103 72 88 72Z');animation:hw-drift 7s ease-in-out infinite alternate}
+.hw-art-cloud .hw-shape img{object-position:50% 40%}
+/* firework starburst, slowly turning */
+.hw-art-burst{left:-20%;top:33%;--s:.92}
+.hw-art-burst .hw-shape img{mix-blend-mode:screen;filter:brightness(1.6) contrast(1.15)}
+.hw-art-burst .hw-shape{background:radial-gradient(circle at 50% 45%,#ff8a7a,#c2410c 45%,#5b21b6 100%);width:72px;height:72px;clip-path:polygon(50.0% 0.0%,59.6% 14.3%,75.0% 6.7%,76.2% 23.8%,93.3% 25.0%,85.7% 40.4%,100.0% 50.0%,85.7% 59.6%,93.3% 75.0%,76.2% 76.2%,75.0% 93.3%,59.6% 85.7%,50.0% 100.0%,40.4% 85.7%,25.0% 93.3%,23.8% 76.2%,6.7% 75.0%,14.3% 59.6%,0.0% 50.0%,14.3% 40.4%,6.7% 25.0%,23.8% 23.8%,25.0% 6.7%,40.4% 14.3%);animation:hw-spin 24s linear infinite}
+/* coin: flips now and then */
+.hw-art-coin{right:-2.1rem;bottom:41%;--rot:8deg;--s:.88}
+.hw-art-coin .hw-art-body{perspective:300px}
+.hw-art-coin .hw-shape{width:58px;height:58px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:hw-flip 6s cubic-bezier(.5,0,.3,1) infinite}
+/* bubble on the water */
+.hw-art-bubble{left:77%;top:31%;--s:.8}
+.hw-art-bubble .hw-shape{width:60px;height:60px;border-radius:50%;animation:hw-breathe 3.4s ease-in-out infinite alternate}
+.hw-gloss{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 18%),radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 58%,rgba(200,240,255,.45) 72%,rgba(255,255,255,0) 74%);pointer-events:none}
+/* heart, beating */
+.hw-art-heart{left:5%;top:13%;--rot:-10deg;--s:.86}
+.hw-art-heart .hw-shape{width:54px;height:50px;clip-path:path('M27 48C27 48 2 32 2 16C2 7 9 2 16 2C21 2 25 5 27 9C29 5 33 2 38 2C45 2 52 7 52 16C52 32 27 48 27 48Z');animation:hw-beat 1.8s ease-in-out infinite}
+.hw-art-heart .hw-shape img{object-position:50% 30%}
+/* star under the window */
+.hw-art-star{left:3%;bottom:-5.9rem;--rot:-8deg;--s:1.1}
+.hw-art-star .hw-shape{width:76px;height:76px;clip-path:polygon(50% 0,61.5% 34.5%,98% 35.5%,68.5% 57%,79.5% 92%,50% 71%,20.5% 92%,31.5% 57%,2% 35.5%,38.5% 34.5%);animation:hw-wobble 4.4s ease-in-out infinite alternate}
+/* ticket for the last train */
+.hw-art-ticket{left:18%;bottom:-2.8rem;--rot:5deg}
+.hw-art-ticket .hw-art-body{transform-origin:50% 0;animation:hw-swing 3.8s ease-in-out infinite alternate}
+.hw-art-ticket .hw-shape{display:flex;width:132px;height:56px;border-radius:8px;background:#ffd9a8;-webkit-mask:radial-gradient(circle 7px at 70px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 70px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 7px at 70px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 70px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.hw-art-ticket .hw-shape img{width:70px;height:56px;flex:none}
+.hw-stub{display:flex;flex-direction:column;justify-content:center;flex:1;padding:0 .45rem;border-left:2px dashed rgba(60,24,40,.35);color:#3c1828;font-family:var(--font-mono);font-size:.56rem;line-height:1.15;letter-spacing:.08em}
+.hw-stub b{font-weight:800}.hw-stub i{font-style:normal;opacity:.7;margin-top:.15rem}
+/* polaroid of a storyboard frame */
+.hw-art-polaroid{right:-1.4rem;bottom:9%;--rot:-17deg;--s:.92}
+.hw-art-polaroid .hw-art-body{filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+.hw-art-polaroid .hw-shape{width:78px;padding:6px 6px 0;background:#fff5eb;border-radius:3px;transform:rotate(7deg);animation:hw-sway 5s ease-in-out infinite alternate}
+.hw-art-polaroid .hw-shape img{width:66px;height:66px}
+.hw-caption{display:block;padding:.2rem 0 .3rem;text-align:center;color:#2a2050;font-family:var(--font-mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase}
+@keyframes hw-orbit{0%{transform:translate(56px,-8px) scale(1);z-index:3}25%{transform:translate(0,14px) scale(1.15);z-index:3}49%{z-index:3}50%{transform:translate(-56px,8px) scale(1);z-index:0}75%{transform:translate(0,-14px) scale(.8);z-index:0}99%{z-index:0}100%{transform:translate(56px,-8px) scale(1);z-index:3}}
+@keyframes hw-tilt{0%{transform:rotate(-8deg)}100%{transform:rotate(10deg)}}
+@keyframes hw-drift{0%{transform:translateX(-6px)}100%{transform:translateX(12px)}}
+@keyframes hw-spin{to{transform:rotate(360deg)}}
+@keyframes hw-flip{0%,70%{transform:rotateY(0)}85%,100%{transform:rotateY(360deg)}}
+@keyframes hw-breathe{0%{transform:scale(.96)}100%{transform:scale(1.06)}}
+@keyframes hw-beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.14)}28%{transform:scale(1.04)}}
+@keyframes hw-wobble{0%{transform:rotate(-10deg)}100%{transform:rotate(8deg)}}
+@keyframes hw-swing{0%{transform:rotate(-7deg)}100%{transform:rotate(-1deg)}}
+@keyframes hw-jelly{0%{transform:scale(1)}25%{transform:scale(1.24,.84)}45%{transform:scale(.9,1.16)}65%{transform:scale(1.1,.94)}82%{transform:scale(.98,1.06)}100%{transform:scale(1.06)}}
+@keyframes hw-sway{0%{transform:rotate(4deg)}100%{transform:rotate(10deg)}}
+/* Each art sticker drifts on its own path (--ft period, --fdx/--fdy travel, --frz sway) and answers the pointer in its own way. */
+.hw-art-planet{--ft:8s;--fdx:6px;--fdy:-12px;--frz:3deg}
+.hw-art-hex{--ft:6.2s;--fdx:-5px;--fdy:-8px;--frz:-4deg}
+.hw-art-cloud{--ft:9s;--fdx:14px;--fdy:-4px}
+.hw-art-burst{--ft:4.4s;--fdx:3px;--fdy:-10px;--frz:6deg}
+.hw-art-coin{--ft:5s;--fdx:-4px;--fdy:-13px;--frz:-3deg}
+.hw-art-bubble{--ft:3.6s;--fdx:-6px;--fdy:-16px}
+.hw-art-heart{--ft:4.8s;--fdx:5px;--fdy:-7px;--frz:-5deg}
+.hw-art-star{--ft:6.8s;--fdx:-7px;--fdy:-10px;--frz:7deg}
+.hw-art-ticket{--ft:5.6s;--fdx:4px;--fdy:-6px;--frz:2deg}
+.hw-art-polaroid{--ft:7.4s;--fdx:-5px;--fdy:-9px;--frz:-3deg}
+.hw-chat{--ft:6.6s;--fdy:-7px}.hw-build{--ft:4.6s;--fdx:4px;--fdy:-6px}.hw-ship{--ft:7s;--fdx:-3px;--fdy:-11px}.hw-badge{--ft:5s;--fdy:-8px;--frz:4deg}
+/* planet turns on its axis */
+.hw-art-planet .hw-shape img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hw-art-planet:hover .hw-art-body{transform:scale(1.12) rotate(14deg)}
+.hw-art-planet:hover .hw-shape img{transform:scale(1.25) rotate(-70deg)}
+/* the tome opens toward you */
+.hw-art-hex .hw-art-body,.hw-art-coin .hw-art-body{transform:perspective(320px) rotateY(0deg) scale(1)}
+.hw-art-hex:hover .hw-art-body{transform:perspective(320px) rotateY(38deg) scale(1.14)}
+/* the cloud puffs up */
+.hw-art-cloud{--ht:.6s}
+.hw-art-cloud:hover .hw-art-body{transform:translateX(6px) scale(1.2,1.08)}
+/* the firework bursts */
+.hw-art-burst .hw-shape{transition:filter .3s ease}
+.hw-art-burst:hover .hw-art-body{transform:scale(1.32) rotate(45deg)}
+.hw-art-burst:hover .hw-shape{filter:brightness(1.3) saturate(1.25)}
+/* the coin flips over */
+.hw-art-coin{--ht:.85s}
+.hw-art-coin:hover .hw-art-body{transform:perspective(320px) rotateY(360deg) scale(1.12)}
+/* the bubble wobbles like jelly */
+.hw-art-bubble:hover .hw-art-body{animation:hw-jelly .75s ease both}
+/* the heart races */
+.hw-art-heart:hover .hw-art-body{animation:hw-beat .7s ease-in-out infinite}
+/* the star spins one point */
+.hw-art-star{--ht:.7s}
+.hw-art-star:hover .hw-art-body{transform:rotate(72deg) scale(1.16)}
+/* the ticket gets tugged on its string */
+.hw-art-ticket .hw-shape{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.hw-art-ticket:hover .hw-shape{transform:translateY(7px) rotate(9deg) scale(1.1)}
+/* the polaroid is picked up and straightened */
+.hw-art-polaroid:hover .hw-art-body{rotate:0deg;transform:translateY(-8px) scale(1.2);filter:drop-shadow(0 22px 20px rgba(0,0,0,.5))}
+.hw-art-polaroid:hover .hw-shape{animation-play-state:paused}
+.motion-paused .hw-art *,html[data-motion-profile="static"] .hw-art *{animation:none!important}
+@keyframes hw-pop{0%{opacity:0;scale:.55}60%{opacity:1}100%{opacity:1;scale:1}}
+@keyframes hw-pop-c{0%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+@keyframes hw-float{0%{translate:0 0;rotate:0deg}100%{translate:var(--fdx,0) var(--fdy,-9px);rotate:var(--frz,0deg)}}
+@keyframes hw-wander{0%,100%{translate:0 0}30%{translate:14px -18px}60%{translate:-6px 12px}}
+@keyframes hw-heart{0%{transform:none}35%{transform:scale(1.22) rotate(-3deg)}65%{transform:scale(.96)}100%{transform:none}}
+@keyframes hw-dot{0%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+@keyframes hw-ping{0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)}70%,100%{box-shadow:0 0 0 9px rgba(94,234,212,0)}}
+@keyframes hw-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.6)}}
+@keyframes hw-bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.motion-paused .hw-float,.motion-paused .hw-dive-ring,.motion-paused .hw-dive-arrow,.motion-paused .hw-status i,.motion-paused .hw-dots i,html[data-motion-profile="static"] .hw-float,html[data-motion-profile="static"] .hw-dive-ring,html[data-motion-profile="static"] .hw-dive-arrow,html[data-motion-profile="static"] .hw-status i{animation:none}
+@media(max-width:899px){
+  html.has-hero-window .hero{height:190vh;height:190svh}
+  html.has-hero-window .hero+.projects{margin-top:calc(-25vh - 7rem);margin-top:calc(-25svh - 7rem)}
+  html.has-hero-window .hero-stage{align-items:flex-end;padding:5rem max(1.25rem,env(safe-area-inset-right)) max(1.5rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left))}
+  html.has-hero-window .hero-content{max-width:100%}
+  html.has-hero-window .hero h1{font-size:clamp(2.2rem,9.5vw,3.2rem)}
+  html.has-hero-window .hero-desc,html.has-hero-window .hero-tag{display:none}
+  html.has-hero-window .hero-roles{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 1rem;margin-bottom:.9rem}
+  html.has-hero-window .role-pill{letter-spacing:.05em;white-space:nowrap;text-align:left}
+  html.has-hero-window .hero-cta{flex-direction:row;margin-top:.9rem;gap:.6rem}
+  html.has-hero-window .hero-cta .btn{flex:1 1 0;width:auto;padding-left:.6rem;padding-right:.6rem;white-space:nowrap}
+  .hw-cursor,.hw-build,.hw-badge{display:none}
+  .hw-art-hex,.hw-art-cloud,.hw-art-burst,.hw-art-coin,.hw-art-heart,.hw-art-ticket,.hw-art-polaroid{display:none}
+  .hw-art-planet{left:-.3rem;right:auto;top:auto;bottom:-2.4rem;--s:.66}
+  .hw-art-star{left:-.9rem;right:auto;bottom:auto;top:40%;--s:.6}
+  .hw-art-bubble{left:40%;right:auto;top:auto;bottom:14%;--s:.72}
+  .hw-label{display:none}
+  .hw-chat{left:.6rem;top:.6rem;max-width:200px}
+  .hw-chat .hw-msg{font-size:.78rem}
+  .hw-ship{left:auto;right:.6rem;bottom:-1.1rem}
+  .hw-dive{display:none}
+}
+@media(max-width:600px){
+  /* the toggle sits in the window's corner like a player control (window top: 84px in heroscene.js) */
+  html.has-hero-window .hero-motion-toggle{top:calc(84px + .55rem);right:calc(16px + .55rem)}
+}
 /* Work stage (assets/stage.js): pinned, scroll-driven Selected Work on large fine-pointer screens */
 .stage{display:none}
 html.has-stage body{overflow-x:clip}
@@ -746,7 +961,7 @@ html.has-xp .xp-ruler{display:block;position:relative;height:3.6rem;margin-botto
 html.has-xp .xp-ruler::before{content:'';position:absolute;left:0;right:0;top:.82rem;height:1px;background:rgba(255,245,235,.16)}
 .xp-tick{position:absolute;top:.2rem;height:1.3rem;border-left:1px solid rgba(255,245,235,.2)}
 .xp-tick i{position:absolute;left:-.1rem;top:1.7rem;font-style:normal;font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.12em;color:rgba(255,245,235,.5)}
-.xp-seg{position:absolute;top:.55rem;height:.58rem;padding:0;border:0;border-radius:99px;background:rgba(var(--xa),.34);cursor:pointer;transition:background var(--motion-base) var(--ease-out),box-shadow var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
+.xp-seg{position:absolute;top:calc(.55rem - var(--lane,0) * .9rem);height:.58rem;padding:0;border:0;border-radius:99px;background:rgba(var(--xa),.34);cursor:pointer;transition:background var(--motion-base) var(--ease-out),box-shadow var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
 .xp-seg::after{content:'';position:absolute;inset:-.7rem -.15rem}
 .xp-seg.is-on{background:rgb(var(--xa));box-shadow:0 0 18px rgba(var(--xa),.6);transform:scaleY(1.5)}
 .xp-now{position:absolute;right:-.2rem;top:.56rem;width:.56rem;height:.56rem;border-radius:50%;background:var(--cream,#fff5eb);box-shadow:0 0 0 4px rgba(255,245,235,.14)}
@@ -809,6 +1024,48 @@ html.has-sky .about-text::before,html.has-sky .edu-cards::before{content:'';posi
   #proj-sammy .proj-info{padding:1.5rem}
 }
 
+/* 3D Worlds: a full-width collage card that closes Selected Work. */
+.label-3d{color:#ffb38a}
+#proj-worlds{grid-column:1/-1;border-color:var(--border-strong);background:linear-gradient(225deg,rgba(255,107,127,.075),rgba(255,245,235,.04) 46%,rgba(255,255,255,.018));box-shadow:var(--shadow-card)}
+#proj-worlds .proj-top{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.24fr);align-items:center}
+#proj-worlds .proj-info{grid-column:1;grid-row:1;padding:2.2rem}
+#proj-worlds .proj-thumb{grid-column:2;grid-row:1;width:auto;aspect-ratio:16/10;margin:1.1rem 1.1rem 1.1rem 0;border-radius:12px;background:#090e2c}
+#proj-worlds .proj-info h3{font-size:clamp(2rem,4vw,3.4rem);max-width:11ch}
+#proj-worlds .proj-info p{font-size:1rem;color:rgba(255,245,235,.66);max-width:34rem}
+#proj-worlds .gallery-thumb{height:92px;width:144px}
+#proj-worlds .proj-thumb img,html.is-rich #proj-worlds .proj-thumb img{top:0;height:100%}
+#proj-worlds:hover .proj-thumb img{transform:none;scale:1;filter:saturate(1.08) brightness(1.06)}
+.worlds-tags{position:absolute;inset:0;z-index:2;pointer-events:none}
+.worlds-tags i{position:absolute;left:var(--x);bottom:var(--y);max-width:calc(98.6% - var(--x));padding:.36rem .58rem;border-radius:4px;font-family:var(--font-mono);font-size:var(--text-micro);font-style:normal;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:rgba(4,10,32,.64);border:1px solid rgba(255,245,235,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;translate:0 6px;transition:opacity .35s var(--ease-out),translate .35s var(--ease-out);transition-delay:calc(var(--i) * 45ms)}
+#proj-worlds:hover .worlds-tags i,#proj-worlds .proj-thumb:focus-visible .worlds-tags i{opacity:1;translate:0 0}
+@media(max-width:900px){
+  #proj-worlds{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  #proj-worlds .proj-top{grid-template-columns:1fr}
+  #proj-worlds .proj-thumb{grid-column:1;grid-row:1;margin:0 -1.5rem;border-radius:0}
+  #proj-worlds .proj-info{grid-column:1;grid-row:2;padding:1.7rem 0 0}
+  .worlds-tags{display:none}
+}
+
+/* Hero drop (assets/herodrop.js): clicked-out stickers of the works, two-sided cards in CSS 3D. */
+.hero-drop{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;perspective:1100px;perspective-origin:50% 50%}
+.drop{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.drop-face{position:absolute;inset:0;overflow:hidden;background:#fff5eb;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.drop-front{box-shadow:0 14px 26px -10px rgba(0,0,0,.6)}
+.drop-back{transform:rotateY(180deg);background:repeating-linear-gradient(135deg,rgba(120,90,60,.05) 0 2px,transparent 2px 6px),linear-gradient(135deg,#f6eadb,#e6d3bd)}
+.drop-face img{position:absolute;left:5px;top:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;display:block}
+.drop-sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,30%),rgba(255,255,255,var(--spec,0)),rgba(255,255,255,0) 58%),rgba(8,12,40,var(--shade,0))}
+.drop-cap{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:var(--font-mono);font-size:.56rem;font-weight:600;line-height:1;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#2a2050}
+.drop-circle,.drop-circle img{border-radius:50%}
+.drop-roundsq{border-radius:22%}.drop-roundsq img{border-radius:18%}
+.drop-hex,.drop-hex img{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.drop-diamond,.drop-diamond img{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.drop-star,.drop-star img{clip-path:polygon(50% 0,61.5% 34.5%,98% 35.5%,68.5% 57%,79.5% 92%,50% 71%,20.5% 92%,31.5% 57%,2% 35.5%,38.5% 34.5%)}
+.drop-burst,.drop-burst img{clip-path:polygon(50.0% 0.0%,59.6% 14.3%,75.0% 6.7%,76.2% 23.8%,93.3% 25.0%,85.7% 40.4%,100.0% 50.0%,85.7% 59.6%,93.3% 75.0%,76.2% 76.2%,75.0% 93.3%,59.6% 85.7%,50.0% 100.0%,40.4% 85.7%,25.0% 93.3%,23.8% 76.2%,6.7% 75.0%,14.3% 59.6%,0.0% 50.0%,14.3% 40.4%,6.7% 25.0%,23.8% 23.8%,25.0% 6.7%,40.4% 14.3%)}
+.drop-star img,.drop-burst img{left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 14px)}
+.drop-heart,.drop-heart img{-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path d='M50 90C50 90 2 60 2 30C2 13 15 2 29 2C39 2 46 8 50 16C54 8 61 2 71 2C85 2 98 13 98 30C98 60 50 90 50 90Z'/></svg>") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path d='M50 90C50 90 2 60 2 30C2 13 15 2 29 2C39 2 46 8 50 16C54 8 61 2 71 2C85 2 98 13 98 30C98 60 50 90 50 90Z'/></svg>") center/100% 100% no-repeat}
+.drop-polaroid{border-radius:4px}
+.drop-polaroid img{left:7%;right:7%;top:6%;width:auto;height:auto;aspect-ratio:1}
+.drop-back .drop-cap{bottom:auto;top:46%;opacity:.5}
 /* Personal mark beside the wordmark. */
 .nav-logo{display:inline-flex;align-items:center;gap:.55rem}
 .nav-mark{width:1.9rem;height:1.9rem;flex:none;transition:transform var(--motion-base) var(--ease-out)}
@@ -980,22 +1237,61 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
 
 <main id="main-content" tabindex="-1">
 <section class="hero" id="hero">
+<div class="hero-stage">
   <video class="hero-video" muted loop playsinline preload="none" poster="assets/images/hero-bg-poster.webp" aria-hidden="true" tabindex="-1">
     <source src="hero-bg.mp4" type="video/mp4" media="(min-width: 900px)">
   </video>
+  <canvas class="hero-scene" id="heroScene" aria-hidden="true"></canvas>
   <canvas class="hero-particle-field" id="heroParticleField" aria-hidden="true"></canvas>
-  <canvas class="hero-flow" id="heroFlow" aria-hidden="true"></canvas>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-tag">Product Engineer at Sammurai ✦</div>
-    <h1><span class="line">I design it.</span> <span class="line">I <span class="accent">build</span> it.</span> <span class="line">I ship it.</span></h1>
+    <h1><span class="line">Small <span class="accent">worlds</span></span> <span class="line">you'll want</span> <span class="line">to stay in.</span></h1>
     <p class="sr-only" id="heroFlowHelp">Choose a discipline to gently reshape the decorative particle current.</p>
     <div class="hero-roles" role="group" aria-label="Explore design disciplines" aria-describedby="heroFlowHelp"><button class="role-pill role-product" type="button" data-flow-mode="product" aria-pressed="true">✦ Product Engineer</button><button class="role-pill role-ux" type="button" data-flow-mode="ux" aria-pressed="false">◎ UI/UX Designer</button><button class="role-pill role-game" type="button" data-flow-mode="game" aria-pressed="false">◆ Game Designer</button><button class="role-pill role-vfx" type="button" data-flow-mode="vfx" aria-pressed="false">✦ VFX Artist</button></div>
     <p class="hero-desc">Product Engineer at Sammurai. I take a product from first sketch to shipped front end, with a game designer's sense of play and a VFX artist's eye.</p>
     <div class="hero-cta"><a href="#projects" class="btn btn-primary">View My Work ↓</a><a href="#contact" class="btn btn-ghost">Get in Touch</a></div>
   </div>
-  <div class="hero-motion-caption" aria-hidden="true"><span></span>From Particle to Product</div>
+  <div class="hero-window" id="heroWindow">
+    <div class="hw-sticker hw-chat" style="--delay:.55s;--fx:-1.2;--fy:-.9;--d:1.4">
+      <div class="hw-float"><button class="hw-body" type="button" aria-label="Say hi to Toby">
+        <img class="hw-avatar" src="assets/images/favicon.svg" alt="" width="32" height="32">
+        <span class="hw-text"><span class="hw-meta">Toby · now</span><span class="hw-msg" aria-live="polite">Hi, I'm Toby. Welcome to my side of town.</span><span class="hw-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+      </button></div>
+    </div>
+    <div class="hw-sticker hw-cursor" data-verb="0" aria-hidden="true" style="--delay:.75s;--fx:-1.6;--fy:.2;--d:2">
+      <div class="hw-float"><div class="hw-body">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5l15 9.2-6.6 1.3 3.7 7.3-2.9 1.4-3.6-7.4L4 19z" fill="#5eead4" stroke="#0a1238" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="hw-tag">Toby · designing</span>
+      </div></div>
+    </div>
+    <div class="hw-sticker hw-build" data-verb="1" aria-hidden="true" style="--delay:.9s;--fx:1.5;--fy:-.6;--d:1.7">
+      <div class="hw-float"><div class="hw-body"><span class="hw-code">&lt;/&gt;</span><span class="hw-status"><i></i>build passing</span></div></div>
+    </div>
+    <div class="hw-sticker hw-ship" data-verb="2" style="--delay:1.05s;--fx:-1.1;--fy:1.3;--d:1.2">
+      <div class="hw-float"><a class="hw-body" href="#proj-sammy">
+        <img class="hw-thumb" src="assets/images/sammurai-hero.webp" alt="" width="56" height="40" loading="lazy" decoding="async">
+        <span class="hw-text"><span class="hw-meta">Now shipping</span><span class="hw-title">Sammy by Sammurai →</span></span>
+      </a></div>
+    </div>
+    <div class="hw-sticker hw-badge" aria-hidden="true" style="--delay:1.2s;--fx:1.3;--fy:-1.3;--d:2.2">
+      <div class="hw-float"><div class="hw-body"><img src="assets/images/favicon.svg" alt="" width="56" height="56"></div></div>
+    </div>
+    <a class="hw-sticker hw-art hw-art-planet" href="https://www.artstation.com/artwork/mAzaQ9" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:1.4s;--fx:.6;--fy:-1.5;--d:2.6"><span class="hw-float"><span class="hw-art-body"><span class="hw-ring hw-ring-back"></span><span class="hw-shape"><img src="assets/images/art/cyber-pop-sphere.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><span class="hw-ring hw-ring-front"></span><span class="hw-moon"><img src="assets/images/art/serene-lotus-pond.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span></span></span><span class="hw-label">Cyber Pop Sphere ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-hex" href="https://www.artstation.com/artwork/bg0GAE" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:1.5s;--fx:-1.1;--fy:-1.3;--d:1.6"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/the-tome-of-ethereal-whispers.webp" alt="" width="58" height="58" loading="lazy" decoding="async"></span></span></span><span class="hw-label">The Tome of Ethereal Whispers ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-cloud" href="https://www.artstation.com/artwork/XJ1mO3" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:1.6s;--fx:-.8;--fy:-1;--d:1.2"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/temple-in-the-clouds.webp" alt="" width="116" height="74" loading="lazy" decoding="async"></span></span></span><span class="hw-label">Temple in the Clouds ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-burst" href="https://www.artstation.com/artwork/0l3y9Y" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:1.7s;--fx:-1.5;--fy:-.4;--d:2.2"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/firework.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span></span></span><span class="hw-label">Firework ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-coin" href="https://www.artstation.com/artwork/dya5YJ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:1.8s;--fx:1.5;--fy:.5;--d:1.8"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/nft-coin.webp" alt="" width="58" height="58" loading="lazy" decoding="async"></span></span></span><span class="hw-label">NFT Coin ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-bubble" href="https://www.artstation.com/artwork/wrJaVY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:1.9s;--fx:.9;--fy:1.1;--d:1.4"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/ethereal-evaporation.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></span><span class="hw-gloss"></span></span></span><span class="hw-label">Ethereal Evaporation ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-heart" href="https://www.artstation.com/artwork/a0EPWq" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:2s;--fx:-1;--fy:-1.2;--d:2"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/hand-puppy-rigging-animation.webp" alt="" width="54" height="50" loading="lazy" decoding="async"></span></span></span><span class="hw-label">Hand Puppy Rig ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-star" href="https://www.artstation.com/artwork/98NARq" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:2.1s;--fx:-1.1;--fy:1.4;--d:2.4"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/the-sentinel-of-sunset.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></span></span></span><span class="hw-label hw-label-up">The Sentinel of Sunset ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-ticket" href="https://www.artstation.com/artwork/zxzb8q" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:2.2s;--fx:-.3;--fy:1.6;--d:1.6"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/reverie-on-the-last-train.webp" alt="" width="70" height="56" loading="lazy" decoding="async"><span class="hw-stub"><b>LAST</b><b>TRAIN</b><i>23:59</i></span></span></span></span><span class="hw-label hw-label-up">Reverie on the Last Train ↗</span></a>
+    <a class="hw-sticker hw-art hw-art-polaroid" href="https://www.artstation.com/artwork/V2Egrb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--delay:2.3s;--fx:1.6;--fy:.6;--d:1.3"><span class="hw-float"><span class="hw-art-body"><span class="hw-shape"><img src="assets/images/art/storyboard-design.webp" alt="" width="66" height="66" loading="lazy" decoding="async"><span class="hw-caption">storyboard</span></span></span></span><span class="hw-label hw-label-up">Storyboard Design ↗</span></a>
+    <a class="hw-dive" href="#projects"><span class="hw-dive-ring" aria-hidden="true"></span><span class="hw-dive-label">Dive in</span><span class="hw-dive-arrow" aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-motion-caption" aria-hidden="true"><span></span>Click anywhere · Scroll to dive in</div>
   <button class="hero-motion-toggle" id="motionToggle" type="button" aria-pressed="false">Pause motion</button>
+</div>
 </section>
 
 <section class="projects" id="projects">
@@ -1031,30 +1327,27 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
         </div>
       </div>
 
-      <div class="proj" id="proj-bizsim" data-stage-motif="nodes" data-stage-label="Simulator">
+      <div class="proj" id="proj-worlds" data-stage-motif="grid" data-stage-label="3D Worlds" data-stage-sats="0">
         <div class="proj-top flip">
           <div class="proj-info">
-            <div class="featured-case-kicker"><span>Featured Product Case</span><span>Product · AI · Front-end</span></div>
-            <h3>AI Business Simulator</h3>
-            <p class="featured-lede">An agent-led learning platform that turns passive case reading into active business decision-making. I shaped the product experience and front end around a CEO moderator and role-specific AI agents.</p>
-            <div class="proj-case-meta"><div><span>Role</span><strong>Product Design / Front-end</strong></div><div><span>Challenge</span><strong>Active case learning</strong></div><div><span>Outcome</span><strong>Live AI prototype</strong></div></div>
-            <div class="proj-tags"><span>Product Strategy</span><span>Multi-Agent UX</span><span>React</span><span>FastAPI</span></div>
-            <div class="featured-actions">
-              <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/ai-business-simulator" class="proj-link featured-primary" target="_blank" rel="noopener noreferrer">Read Case Study <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
-              <a href="https://bizsimai.vercel.app/" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">Live Demo <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
-              <a href="https://github.com/zhouheng0118/AI-Business-Simulator" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">GitHub <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
-            </div>
+            <h3>3D Worlds</h3>
+            <p>Personal 3D short films about the uncanny calm of liminal spaces: a last train overgrown with flowers, a poolcore natatorium with a twisted slide, a recurring dream that floods the room. Modeled, simulated and lit in Blender and Houdini, then finished in After Effects.</p>
+            <div class="proj-case-meta"><div><span>Role</span><strong>Solo 3D Artist</strong></div><div><span>Challenge</span><strong>Mood in liminal spaces</strong></div><div><span>Outcome</span><strong>Short films &amp; stills</strong></div></div>
+            <div class="proj-tags"><span>Blender</span><span>Houdini</span><span>After Effects</span><span>Lighting</span><span>Simulation</span></div>
+            <a href="https://tobytang.artstation.com/" class="proj-link" target="_blank" rel="noopener noreferrer">View on ArtStation <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
           </div>
-          <button class="proj-thumb" type="button" aria-label="Open AI Business Simulator image preview">
-            <img id="bizsim-hero" src="assets/images/ai-business-simulator-hero.webp" alt="AI Business Simulator case library interface" width="2000" height="1007" loading="lazy" decoding="async">
-            <span class="proj-label label-ai">Featured · AI Product</span>
+          <button class="proj-thumb" type="button" aria-label="Open 3D Worlds collage preview">
+            <img id="worlds-hero" src="assets/images/3d-worlds-collage.webp" alt="Collage of six 3D works: Reverie on the Last Train, Pool of Dread, A Normal Dream, Cybernetic Seascape, Orbital Harmony and Fragmentation of Rifle" width="1600" height="1000" loading="lazy" decoding="async">
+            <span class="worlds-tags" aria-hidden="true"><i style="--x:1.4%;--y:46%;--i:0">Reverie on the Last Train</i><i style="--x:64.6%;--y:69.1%;--i:1">Pool of Dread</i><i style="--x:64.6%;--y:46%;--i:2">A Normal Dream</i><i style="--x:1.4%;--y:3.2%;--i:3">Cybernetic Seascape</i><i style="--x:38.8%;--y:3.2%;--i:4">Orbital Harmony</i><i style="--x:66.1%;--y:3.2%;--i:5">Fragmentation of Rifle</i></span>
+            <span class="proj-label label-3d">3D Art · Short Film</span>
           </button>
         </div>
-        <div class="proj-gallery" role="group" aria-label="AI Business Simulator image gallery">
-          <button class="gallery-thumb active" type="button" aria-label="Open AI Business Simulator case detail" aria-pressed="true"><img src="assets/images/ai-business-simulator-case-detail.webp" alt="AI Business Simulator case detail view" width="839" height="1267" loading="lazy" decoding="async"></button>
-          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator CFO agent interview" aria-pressed="false"><img src="assets/images/ai-business-simulator-cfo-agent.webp" alt="AI Business Simulator CFO agent interview" width="2000" height="1007" loading="lazy" decoding="async"></button>
-          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator instructor dashboard" aria-pressed="false"><img src="assets/images/ai-business-simulator-instructor-dashboard.webp" alt="AI Business Simulator instructor dashboard" width="2000" height="1035" loading="lazy" decoding="async"></button>
-          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator creation form" aria-pressed="false"><img src="assets/images/ai-business-simulator-create-simulation.webp" alt="AI Business Simulator creation form" width="2000" height="759" loading="lazy" decoding="async"></button>
+        <div class="proj-gallery" role="group" aria-label="3D Worlds image gallery">
+          <button class="gallery-thumb active" type="button" aria-label="Open 3D Worlds gallery image 1" aria-pressed="true"><img src="assets/images/3d-worlds-last-train.webp" alt="Reverie on the Last Train: an abandoned subway car overgrown with flowers" width="1200" height="676" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open 3D Worlds gallery image 2" aria-pressed="false"><img src="assets/images/3d-worlds-pool-of-dread.webp" alt="Pool of Dread: a red mask beside a dark tiled pool" width="1200" height="675" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open 3D Worlds gallery image 3" aria-pressed="false"><img src="assets/images/3d-worlds-normal-dream.webp" alt="A Normal Dream: a green form floating over a foggy field" width="1200" height="675" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open 3D Worlds gallery image 4" aria-pressed="false"><img src="assets/images/3d-worlds-cybernetic-seascape.webp" alt="Cybernetic Seascape: techno-organic cells floating on a dark ocean" width="1200" height="571" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open 3D Worlds gallery image 5" aria-pressed="false"><img src="assets/images/3d-worlds-ethereal-evaporation.webp" alt="Ethereal Evaporation: a glowing sphere dissolving into particles" width="1200" height="675" loading="lazy" decoding="async"></button>
         </div>
       </div>
 
@@ -1119,7 +1412,32 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
         </div>
       </div>
 
-
+      <div class="proj" id="proj-bizsim" data-stage-motif="nodes" data-stage-label="Simulator">
+        <div class="proj-top flip">
+          <div class="proj-info">
+            <div class="featured-case-kicker"><span>Featured Product Case</span><span>Product · AI · Front-end</span></div>
+            <h3>AI Business Simulator</h3>
+            <p class="featured-lede">An agent-led learning platform that turns passive case reading into active business decision-making. I shaped the product experience and front end around a CEO moderator and role-specific AI agents.</p>
+            <div class="proj-case-meta"><div><span>Role</span><strong>Product Design / Front-end</strong></div><div><span>Challenge</span><strong>Active case learning</strong></div><div><span>Outcome</span><strong>Live AI prototype</strong></div></div>
+            <div class="proj-tags"><span>Product Strategy</span><span>Multi-Agent UX</span><span>React</span><span>FastAPI</span></div>
+            <div class="featured-actions">
+              <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/ai-business-simulator" class="proj-link featured-primary" target="_blank" rel="noopener noreferrer">Read Case Study <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+              <a href="https://bizsimai.vercel.app/" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">Live Demo <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+              <a href="https://github.com/zhouheng0118/AI-Business-Simulator" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">GitHub <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+            </div>
+          </div>
+          <button class="proj-thumb" type="button" aria-label="Open AI Business Simulator image preview">
+            <img id="bizsim-hero" src="assets/images/ai-business-simulator-hero.webp" alt="AI Business Simulator case library interface" width="2000" height="1007" loading="lazy" decoding="async">
+            <span class="proj-label label-ai">Featured · AI Product</span>
+          </button>
+        </div>
+        <div class="proj-gallery" role="group" aria-label="AI Business Simulator image gallery">
+          <button class="gallery-thumb active" type="button" aria-label="Open AI Business Simulator case detail" aria-pressed="true"><img src="assets/images/ai-business-simulator-case-detail.webp" alt="AI Business Simulator case detail view" width="839" height="1267" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator CFO agent interview" aria-pressed="false"><img src="assets/images/ai-business-simulator-cfo-agent.webp" alt="AI Business Simulator CFO agent interview" width="2000" height="1007" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator instructor dashboard" aria-pressed="false"><img src="assets/images/ai-business-simulator-instructor-dashboard.webp" alt="AI Business Simulator instructor dashboard" width="2000" height="1035" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator creation form" aria-pressed="false"><img src="assets/images/ai-business-simulator-create-simulation.webp" alt="AI Business Simulator creation form" width="2000" height="759" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
 
     </div>
   </div>
@@ -1223,12 +1541,12 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
     <div class="xp" data-xp>
       <div class="xp-ruler" aria-hidden="true"></div>
       <div class="xp-list">
-        <article class="xp-item" data-start="2026-05" data-end="present" style="--xa:196,181,253"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-1" aria-expanded="false" aria-controls="xp-d-1"><span class="xp-n">01</span><span class="xp-role">Product Engineer</span><span class="xp-co">Sammurai</span><span class="xp-yr">2026 — Now</span></button></h3><div class="xp-detail" id="xp-d-1" role="region" aria-labelledby="xp-r-1" data-n="01"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-sammurai.webp" alt="Sammurai logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">MAY 2026 — PRESENT</div><div class="xp-place">Sammurai · Full-time · Port Washington, NY</div></div></div><p class="xp-title" aria-hidden="true">Product Engineer</p><ul><li>Build and ship the product front-end for an early stage AI startup, owning UI implementation end-to-end from design to deployment.</li><li>Drive UX across core flows: research, information architecture, and interaction design, translating product direction into usable interfaces.</li><li>Produce creative direction including video scripts and storyboards, such as the company's TechCrunch Disrupt 2026 submission.</li></ul></div></div></div></article>
-        <article class="xp-item" data-start="2026-01" data-end="2026-05" style="--xa:0,212,255"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-2" aria-expanded="false" aria-controls="xp-d-2"><span class="xp-n">02</span><span class="xp-role">UX Researcher</span><span class="xp-co">Assurant</span><span class="xp-yr">2026</span></button></h3><div class="xp-detail" id="xp-d-2" role="region" aria-labelledby="xp-r-2" data-n="02"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-assurant.webp" alt="Assurant logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JAN 2026 — MAY 2026</div><div class="xp-place">Assurant · Atlanta, Georgia</div></div></div><p class="xp-title" aria-hidden="true">UX Researcher</p><ul><li>Researched GenAI integration in enterprise IVR, with a focus on disclosure, flow design, and handoffs between IVR, AI, and live agents.</li><li>Helped develop prompt strategy, persona direction, voice continuity, fallback behavior, and transition logic for auto-service experiences.</li><li>Contributed to prototype flows, research synthesis, and user testing plans, then translated findings into design guidance for stakeholders.</li></ul></div></div></div></article>
-        <article class="xp-item" data-start="2025-09" data-end="2025-12" style="--xa:94,234,212"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-3" aria-expanded="false" aria-controls="xp-d-3"><span class="xp-n">03</span><span class="xp-role">Data Science / ML Researcher</span><span class="xp-co">Ecolab</span><span class="xp-yr">2025</span></button></h3><div class="xp-detail" id="xp-d-3" role="region" aria-labelledby="xp-r-3" data-n="03"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-ecolab.webp" alt="Ecolab logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">SEP 2025 — DEC 2025</div><div class="xp-place">Ecolab (Contract) · Ithaca, NY</div></div></div><p class="xp-title" aria-hidden="true">Data Science / ML Researcher</p><ul><li>Developed data quality and analytics pipeline for large time-series datasets.</li><li>Applied EDA and visualization to surface high-value signals.</li><li>Achieved 100% accuracy on no-corrosion cases, 74% detection on corrosion with XGBoost.</li></ul></div></div></div></article>
-        <article class="xp-item" data-start="2025-02" data-end="2025-05" style="--xa:255,107,127"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-4" aria-expanded="false" aria-controls="xp-d-4"><span class="xp-n">04</span><span class="xp-role">VFX Artist</span><span class="xp-co">Mechanist Games</span><span class="xp-yr">2025</span></button></h3><div class="xp-detail" id="xp-d-4" role="region" aria-labelledby="xp-r-4" data-n="04"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-mechanist-games.webp" alt="Mechanist Games logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">FEB 2025 — MAY 2025</div><div class="xp-place">Mechanist Games · Xiamen, China</div></div></div><p class="xp-title" aria-hidden="true">VFX Artist</p><ul><li>Created real-time VFX in Unity: UI effects, character effects, illustration-based special effects.</li><li>Collaborated with designers and programmers to align gameplay with visual impact.</li><li>Optimized assets and managed resources, improving game performance.</li></ul></div></div></div></article>
-        <article class="xp-item" data-start="2023-06" data-end="2024-08" style="--xa:192,132,252"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-5" aria-expanded="false" aria-controls="xp-d-5"><span class="xp-n">05</span><span class="xp-role">Game Design Instructor</span><span class="xp-co">Sharron Art Center</span><span class="xp-yr">2023 — 24</span></button></h3><div class="xp-detail" id="xp-d-5" role="region" aria-labelledby="xp-r-5" data-n="05"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-sharron-art-center.webp" alt="Sharron Art Center logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JUN 2023 — AUG 2024</div><div class="xp-place">Sharron Art Center · North Brunswick, NJ</div></div></div><p class="xp-title" aria-hidden="true">Game Design Instructor</p><ul><li>Sole instructor for "Intro to Game Design" across 2 summer terms (30 classes).</li><li>Taught concept art, character art, game art pipeline, and animation.</li><li>Students built individual portfolios using Blender, Unity, Houdini, Photoshop.</li></ul></div></div></div></article>
-        <article class="xp-item" data-start="2022-12" data-end="2023-02" style="--xa:255,245,235"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-6" aria-expanded="false" aria-controls="xp-d-6"><span class="xp-n">06</span><span class="xp-role">Private Portfolio Instructor</span><span class="xp-co">Self-Employed</span><span class="xp-yr">2022 — 23</span></button></h3><div class="xp-detail" id="xp-d-6" role="region" aria-labelledby="xp-r-6" data-n="06"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><span class="xp-logo xp-logo-blank" aria-hidden="true">✦</span><div><div class="xp-date">DEC 2022 — FEB 2023</div><div class="xp-place">Self-Employed · Warren, NJ</div></div></div><p class="xp-title" aria-hidden="true">Private Portfolio Instructor</p><ul><li>Developed personalized lesson plans for each student's artistic goals.</li><li>Assisted students in curating portfolios for college admissions.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2026-02" data-end="present" style="--xa:196,181,253"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-1" aria-expanded="false" aria-controls="xp-d-1"><span class="xp-n">01</span><span class="xp-role">Product Engineer</span><span class="xp-co">Sammurai</span><span class="xp-yr">2026 — Now</span></button></h3><div class="xp-detail" id="xp-d-1" role="region" aria-labelledby="xp-r-1" data-n="01"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-sammurai.webp" alt="Sammurai logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">FEB 2026 — PRESENT</div><div class="xp-place">Sammurai · Full-time · Port Washington, NY</div></div></div><p class="xp-title" aria-hidden="true">Product Engineer</p><ul><li>Build and ship the product front-end for an early stage AI startup, owning UI implementation end-to-end from design to deployment.</li><li>Drive UX across core flows: research, information architecture, and interaction design, translating product direction into usable interfaces.</li><li>Produce creative direction including video scripts and storyboards, such as the company's TechCrunch Disrupt 2026 submission.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2026-01" data-end="2026-09" style="--xa:255,179,138"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-2" aria-expanded="false" aria-controls="xp-d-2"><span class="xp-n">02</span><span class="xp-role">Research Assistant</span><span class="xp-co">Cornell University</span><span class="xp-yr">2026</span></button></h3><div class="xp-detail" id="xp-d-2" role="region" aria-labelledby="xp-r-2" data-n="02"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-cornell.webp" alt="Cornell University logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JAN 2026 — SEP 2026</div><div class="xp-place">Cornell Sibley School of Mechanical &amp; Aerospace Engineering · Ithaca, NY</div></div></div><p class="xp-title" aria-hidden="true">Research Assistant</p><ul><li>Developed Unity-based VR simulations for agrivoltaic farm research, using interactive environments to explore solar-panel placement on real-world farm sites.</li><li>Built scene scripts and realistic 3D assets for solar panels, farm equipment and vegetation, and adapted site layouts from satellite reference data and stakeholder feedback.</li><li>Started as a Graduate Student Researcher (Jan – May 2026) and continued as a part-time Research Assistant (Jun – Sep 2026).</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2026-01" data-end="2026-05" style="--xa:0,212,255"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-3" aria-expanded="false" aria-controls="xp-d-3"><span class="xp-n">03</span><span class="xp-role">UX Researcher</span><span class="xp-co">Assurant</span><span class="xp-yr">2026</span></button></h3><div class="xp-detail" id="xp-d-3" role="region" aria-labelledby="xp-r-3" data-n="03"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-assurant.webp" alt="Assurant logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JAN 2026 — MAY 2026</div><div class="xp-place">Assurant · Atlanta, Georgia</div></div></div><p class="xp-title" aria-hidden="true">UX Researcher</p><ul><li>Researched GenAI integration in enterprise IVR, with a focus on disclosure, flow design, and handoffs between IVR, AI, and live agents.</li><li>Helped develop prompt strategy, persona direction, voice continuity, fallback behavior, and transition logic for auto-service experiences.</li><li>Contributed to prototype flows, research synthesis, and user testing plans, then translated findings into design guidance for stakeholders.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2025-09" data-end="2025-12" style="--xa:94,234,212"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-4" aria-expanded="false" aria-controls="xp-d-4"><span class="xp-n">04</span><span class="xp-role">Data Science / ML Researcher</span><span class="xp-co">Ecolab</span><span class="xp-yr">2025</span></button></h3><div class="xp-detail" id="xp-d-4" role="region" aria-labelledby="xp-r-4" data-n="04"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-ecolab.webp" alt="Ecolab logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">SEP 2025 — DEC 2025</div><div class="xp-place">Ecolab (Contract) · Ithaca, NY</div></div></div><p class="xp-title" aria-hidden="true">Data Science / ML Researcher</p><ul><li>Developed data quality and analytics pipeline for large time-series datasets.</li><li>Applied EDA and visualization to surface high-value signals.</li><li>Achieved 100% accuracy on no-corrosion cases, 74% detection on corrosion with XGBoost.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2025-02" data-end="2025-05" style="--xa:255,107,127"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-5" aria-expanded="false" aria-controls="xp-d-5"><span class="xp-n">05</span><span class="xp-role">VFX Artist</span><span class="xp-co">Mechanist Games</span><span class="xp-yr">2025</span></button></h3><div class="xp-detail" id="xp-d-5" role="region" aria-labelledby="xp-r-5" data-n="05"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-mechanist-games.webp" alt="Mechanist Games logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">FEB 2025 — MAY 2025</div><div class="xp-place">Mechanist Games · Xiamen, China</div></div></div><p class="xp-title" aria-hidden="true">VFX Artist</p><ul><li>Created real-time VFX in Unity: UI effects, character effects, illustration-based special effects.</li><li>Collaborated with designers and programmers to align gameplay with visual impact.</li><li>Optimized assets and managed resources, improving game performance.</li></ul></div></div></div></article>
+        <article class="xp-item" data-start="2023-06" data-end="2024-08" style="--xa:192,132,252"><h3 class="xp-h"><button class="xp-row" type="button" id="xp-r-6" aria-expanded="false" aria-controls="xp-d-6"><span class="xp-n">06</span><span class="xp-role">Game Design Instructor</span><span class="xp-co">Sharron Art Center</span><span class="xp-yr">2023 — 24</span></button></h3><div class="xp-detail" id="xp-d-6" role="region" aria-labelledby="xp-r-6" data-n="06"><div class="xp-clip"><div class="xp-detail-inner"><div class="xp-top"><img class="xp-logo" src="assets/images/logo-sharron-art-center.webp" alt="Sharron Art Center logo" width="44" height="44" loading="lazy" decoding="async"><div><div class="xp-date">JUN 2023 — AUG 2024</div><div class="xp-place">Sharron Art Center · North Brunswick, NJ</div></div></div><p class="xp-title" aria-hidden="true">Game Design Instructor</p><ul><li>Sole instructor for "Intro to Game Design" across 2 summer terms (30 classes).</li><li>Taught concept art, character art, game art pipeline, and animation.</li><li>Students built individual portfolios using Blender, Unity, Houdini, Photoshop.</li></ul></div></div></div></article>
       </div>
     </div>
   </div>
@@ -1295,6 +1613,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
 <script src="assets/signal.js" defer></script>
 <script src="assets/experience.js" defer></script>
 <script src="assets/sky.js" defer></script>
-<script src="assets/heroflow.js" defer></script>
+<script src="assets/heroscene.js" defer></script>
+<script src="assets/herodrop.js" defer></script>
 </body>
 </html>
