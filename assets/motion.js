@@ -514,8 +514,10 @@
     },{passive:true});
 
     var roleButtons=Array.prototype.slice.call(hero.querySelectorAll('[data-flow-mode]'));
+    /* The pills are links to each discipline's project; the chosen one keeps
+       its underline and the hero tint (heroscene.js watches .is-on). */
     function setPressed(mode){
-      roleButtons.forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.flowMode===mode));});
+      roleButtons.forEach(function(button){button.classList.toggle('is-on',button.dataset.flowMode===mode);});
     }
     roleButtons.forEach(function(button){
       button.addEventListener('pointerenter',function(){if(finePointerQuery.matches){previewMode=button.dataset.flowMode;setFlowMode(previewMode);}});

@@ -303,8 +303,9 @@
     var spin=cursor.querySelector('.cursor-spin');
     var arrow=cursor.querySelector('.cursor-arrow');
     var REST={x:-16,y:24};
-    var xTo=gsap.quickTo(cursor,'x',{duration:.11,ease:'power2'});
-    var yTo=gsap.quickTo(cursor,'y',{duration:.11,ease:'power2'});
+    /* The arrow sits exactly on the pointer, written straight from the event:
+       any easing here reads as lag, because the real cursor is hidden. */
+    var place=function(x,y){cursor.style.transform='translate3d('+x+'px,'+y+'px,0)';};
     gsap.set(arrow,{transformOrigin:'18.75% 12.5%',rotationX:REST.x,rotationY:REST.y});
     gsap.set(spin,{rotationY:0});
     var rxTo=gsap.quickTo(arrow,'rotationX',{duration:.5,ease:'power3'});
@@ -317,6 +318,7 @@
       if(target.closest('.gallery-thumb, .stage-sat'))return 'Open';
       if(target.closest('.lightbox-nav'))return target.closest('.lightbox-prev')?'Prev':'Next';
       if(target.closest('.lightbox-close'))return 'Close';
+      if(target.closest('.role-pill'))return 'See work';
       return '';
     };
     var isInteractive=function(target){
@@ -332,9 +334,8 @@
     };
     var onMove=function(event){
       if(event.pointerType&&event.pointerType!=='mouse')return;
-      xTo(event.clientX);yTo(event.clientY);
+      place(event.clientX,event.clientY);
       if(!cursor.classList.contains('is-visible')){
-        gsap.set(cursor,{x:event.clientX,y:event.clientY});
         cursor.classList.add('is-visible');
         root.classList.add('cursor-live');
       }
@@ -364,26 +365,21 @@
     var onEnter=function(){
       if(cursor.classList.contains('is-visible'))root.classList.add('cursor-live');
     };
-    var onDown=function(){cursor.classList.add('is-down');};
-    var onUp=function(){cursor.classList.remove('is-down');};
     document.addEventListener('pointermove',onMove,{passive:true});
     document.addEventListener('pointerover',onOver,{passive:true});
-    document.addEventListener('pointerdown',onDown,{passive:true});
-    document.addEventListener('pointerup',onUp,{passive:true});
     document.documentElement.addEventListener('mouseleave',onLeave);
     document.documentElement.addEventListener('mouseenter',onEnter);
     root.classList.add('has-cursor');
     state.richCleanups.push(function(){
       document.removeEventListener('pointermove',onMove);
       document.removeEventListener('pointerover',onOver);
-      document.removeEventListener('pointerdown',onDown);
-      document.removeEventListener('pointerup',onUp);
       document.documentElement.removeEventListener('mouseleave',onLeave);
       document.documentElement.removeEventListener('mouseenter',onEnter);
       window.clearTimeout(settle);
       wobble.kill();
       gsap.killTweensOf([cursor,arrow,spin]);
-      cursor.classList.remove('is-visible','is-active','has-label','is-down');
+      cursor.style.transform='';
+      cursor.classList.remove('is-visible','is-active','has-label');
       root.classList.remove('has-cursor','cursor-live');
     });
   }

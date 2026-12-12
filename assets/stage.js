@@ -39,6 +39,7 @@
   var N=projects.length;
   var UNITS=(N-1)+.7;
   var built=null;
+  var jump=null;     /* goTo of the live stage, for links to a single project */
 
   function clamp(v,a,b){return v<a?a:v>b?b:v;}
   function lerp(a,b,k){return a+(b-a)*k;}
@@ -597,8 +598,10 @@
     ks=smoother(clamp(1-first.top/(vh*.8),0,1));
     render();
     run(true);
+    jump=goTo;
 
     return function teardown(){
+      jump=null;
       run(false);
       window.clearTimeout(snapTimer);
       if(observer)observer.disconnect();
@@ -632,5 +635,14 @@
     if(query.addEventListener)query.addEventListener('change',sync);
   });
   window.addEventListener('load',refreshOthers);
-  window.siteStage={isActive:function(){return Boolean(built);}};
+  window.siteStage={
+    isActive:function(){return Boolean(built);},
+    /* Scroll the pinned stage to one project's chapter. False when the grid is showing. */
+    show:function(project){
+      var index=projects.indexOf(project);
+      if(!jump||index<0)return false;
+      jump(index);
+      return true;
+    }
+  };
 })();

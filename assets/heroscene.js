@@ -437,7 +437,7 @@
   });
 
   function pressedMode(){
-    var pressed=hero.querySelector('.role-pill[aria-pressed="true"]');
+    var pressed=hero.querySelector('.role-pill.is-on');
     return pressed?pressed.dataset.flowMode:'product';
   }
   var group=hero.querySelector('.hero-roles');
@@ -451,7 +451,7 @@
       if(animated())addRipple(.5,WATERLINE+.06,1.1);
       pop(hero.querySelector('.hw-badge'));
       dirty=true;wake();
-    }).observe(group,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+    }).observe(group,{attributes:true,subtree:true,attributeFilter:['class']});
   }
 
   /* Each headline line pops one of the window stickers: cursor, build chip, now shipping. */

@@ -199,7 +199,9 @@ anchors.forEach(function(anchor){
     var navHeight=nav.getBoundingClientRect().height||80;
     var top=target.getBoundingClientRect().top+window.scrollY-navHeight;
     var smoothScroll=!motionQuery.matches;
-    var handled=Boolean(window.siteEnhance&&typeof window.siteEnhance.scrollTo==='function'&&window.siteEnhance.scrollTo(Math.max(0,top),smoothScroll));
+    /* While the pinned work stage is live, a project lives at its chapter, not at its grid card. */
+    var staged=target.classList.contains('proj')&&Boolean(window.siteStage&&typeof window.siteStage.show==='function'&&window.siteStage.show(target));
+    var handled=staged||Boolean(window.siteEnhance&&typeof window.siteEnhance.scrollTo==='function'&&window.siteEnhance.scrollTo(Math.max(0,top),smoothScroll));
     if(!handled)window.scrollTo({top:Math.max(0,top),behavior:smoothScroll?'smooth':'auto'});
     history.pushState(null,'',href);
     if(this.classList.contains('skip-link'))target.focus({preventScroll:true});

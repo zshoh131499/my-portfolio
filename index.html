@@ -309,10 +309,10 @@ body::before{opacity:.018;background-size:5px 5px}
 .nav-logo,.hero-tag,.stag,.contact-email{text-shadow:none}
 .hero h1 .accent{text-shadow:var(--glow-primary)}
 .hero-roles{gap:.7rem 1rem}
-.role-pill{appearance:none;min-height:44px;padding:.15rem 0;border-radius:0;background:transparent;box-shadow:none;letter-spacing:.1em;cursor:pointer;position:relative;touch-action:manipulation}
+.role-pill{appearance:none;display:inline-flex;align-items:center;min-height:44px;padding:.15rem 0;border-radius:0;background:transparent;box-shadow:none;letter-spacing:.1em;text-decoration:none;cursor:pointer;position:relative;touch-action:manipulation}
 .role-pill::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;opacity:.66;transition:transform var(--motion-base) var(--ease-out)}
-.role-pill:hover::after,.role-pill:focus-visible::after,.role-pill[aria-pressed="true"]::after{transform:scaleX(1)}
-.role-pill[aria-pressed="true"]{color:var(--cream)}
+.role-pill:hover::after,.role-pill:focus-visible::after,.role-pill.is-on::after{transform:scaleX(1)}
+.role-pill.is-on{color:var(--cream)}
 .role-product{color:var(--mint)}.role-ux{color:var(--pool)}.role-game{color:var(--sunset-purple)}.role-vfx{color:var(--coral)}
 .btn,.c-link{border-radius:8px;transition:transform var(--motion-base) var(--ease-out),border-color var(--motion-base),color var(--motion-base),background var(--motion-base),box-shadow var(--motion-base)}
 .btn-primary{box-shadow:0 4px 20px rgba(0,212,255,.14)}
@@ -555,14 +555,13 @@ html.is-rich .proj:hover .proj-thumb img{scale:1.035}
 html.is-rich .btn,html.is-rich .c-link,html.is-rich .hero-motion-toggle,html.is-rich .proj-link.featured-primary,html.is-rich .contact-copy,html.is-rich .nav-logo{transition-property:color,background-color,border-color,box-shadow,opacity,gap,text-shadow;will-change:transform}
 html.is-rich .btn-primary:hover{transform:none}
 html.is-gsap-marquee .tools-track{animation:none!important;will-change:transform}
-.cursor{position:fixed;top:0;left:0;z-index:10001;pointer-events:none;opacity:0;transition:opacity var(--motion-fast)}
+.cursor{--arrow:26px;position:fixed;top:0;left:0;z-index:10001;pointer-events:none;opacity:0;transition:opacity var(--motion-fast);will-change:transform}
 .cursor.is-visible{opacity:1}
 html.cursor-live,html.cursor-live *{cursor:none!important}
-@property --arrow{syntax:'<length>';inherits:true;initial-value:26px}
-.cursor-scene{--arrow:26px;--depth:1.3px;position:absolute;left:0;top:0;width:0;height:0;perspective:320px;perspective-origin:0 0;transition:--arrow var(--motion-base) var(--ease-out)}
-.cursor.is-active .cursor-scene{--arrow:30px}
-.cursor.has-label .cursor-scene{--arrow:32px}
-.cursor.is-down .cursor-scene{--arrow:23px}
+/* Size changes scale the whole arrow from its tip, so the seven layers are never re-laid out. */
+.cursor-scene{--depth:1.3px;position:absolute;left:0;top:0;width:0;height:0;perspective:320px;perspective-origin:0 0;transform-origin:0 0;transition:transform var(--motion-base) var(--ease-out)}
+.cursor.is-active .cursor-scene{transform:scale(1.15)}
+.cursor.has-label .cursor-scene{transform:scale(1.23)}
 .cursor-spin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
 .cursor-arrow{position:absolute;left:calc(var(--arrow) * -0.1875);top:calc(var(--arrow) * -0.125);width:var(--arrow);height:var(--arrow);transform-style:preserve-3d}
 .arrow-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(calc(var(--i) * var(--depth) * -1))}
@@ -1247,8 +1246,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
   <div class="hero-content">
     <div class="hero-tag">Product Engineer at Sammurai ✦</div>
     <h1><span class="line">Small <span class="accent">worlds</span></span> <span class="line">you'll want</span> <span class="line">to stay in.</span></h1>
-    <p class="sr-only" id="heroFlowHelp">Choose a discipline to gently reshape the decorative particle current.</p>
-    <div class="hero-roles" role="group" aria-label="Explore design disciplines" aria-describedby="heroFlowHelp"><button class="role-pill role-product" type="button" data-flow-mode="product" aria-pressed="true">✦ Product Engineer</button><button class="role-pill role-ux" type="button" data-flow-mode="ux" aria-pressed="false">◎ UI/UX Designer</button><button class="role-pill role-game" type="button" data-flow-mode="game" aria-pressed="false">◆ Game Designer</button><button class="role-pill role-vfx" type="button" data-flow-mode="vfx" aria-pressed="false">✦ VFX Artist</button></div>
+    <div class="hero-roles" role="group" aria-label="Jump to work by discipline"><a class="role-pill role-product is-on" href="#proj-sammy" data-flow-mode="product">✦ Product Engineer<span class="sr-only">: see Sammy by Sammurai</span></a><a class="role-pill role-ux" href="#proj-bizsim" data-flow-mode="ux">◎ UI/UX Designer<span class="sr-only">: see AI Business Simulator</span></a><a class="role-pill role-game" href="#proj-exile" data-flow-mode="game">◆ Game Designer<span class="sr-only">: see Freestyle Exile</span></a><a class="role-pill role-vfx" href="#proj-dream" data-flow-mode="vfx">✦ VFX Artist<span class="sr-only">: see Dream Raiders 2</span></a></div>
     <p class="hero-desc">Product Engineer at Sammurai. I take a product from first sketch to shipped front end, with a game designer's sense of play and a VFX artist's eye.</p>
     <div class="hero-cta"><a href="#projects" class="btn btn-primary">View My Work ↓</a><a href="#contact" class="btn btn-ghost">Get in Touch</a></div>
   </div>
@@ -1298,7 +1296,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
   <div class="particle-bridge" id="particleBridge" aria-hidden="true"><span></span></div>
   <div class="projects-inner">
     <div class="stag">✦ Product + Creative Practice</div><h2 class="stitle">Selected Work</h2>
-    <p class="section-note">Shipped product work leads the story, followed by selected worlds, systems, and visual craft.</p>
+    <p class="section-note">Shipped product work first, then the worlds, games and effects behind my craft, closing with an AI product prototype.</p>
     <div class="projects-layout">
 
       <div class="proj" id="proj-sammy" data-stage-motif="waves" data-stage-label="Sammy">
@@ -1415,7 +1413,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
       <div class="proj" id="proj-bizsim" data-stage-motif="nodes" data-stage-label="Simulator">
         <div class="proj-top flip">
           <div class="proj-info">
-            <div class="featured-case-kicker"><span>Featured Product Case</span><span>Product · AI · Front-end</span></div>
+            <div class="featured-case-kicker"><span>Hackathon Prototype</span><span>Product · AI · Front-end</span></div>
             <h3>AI Business Simulator</h3>
             <p class="featured-lede">An agent-led learning platform that turns passive case reading into active business decision-making. I shaped the product experience and front end around a CEO moderator and role-specific AI agents.</p>
             <div class="proj-case-meta"><div><span>Role</span><strong>Product Design / Front-end</strong></div><div><span>Challenge</span><strong>Active case learning</strong></div><div><span>Outcome</span><strong>Live AI prototype</strong></div></div>
@@ -1428,7 +1426,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
           </div>
           <button class="proj-thumb" type="button" aria-label="Open AI Business Simulator image preview">
             <img id="bizsim-hero" src="assets/images/ai-business-simulator-hero.webp" alt="AI Business Simulator case library interface" width="2000" height="1007" loading="lazy" decoding="async">
-            <span class="proj-label label-ai">Featured · AI Product</span>
+            <span class="proj-label label-ai">Prototype · AI Product</span>
           </button>
         </div>
         <div class="proj-gallery" role="group" aria-label="AI Business Simulator image gallery">
@@ -1464,6 +1462,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
       <p>Hi, I'm <strong>Toby</strong> — a <strong>Product Engineer</strong> who works at the intersection of <strong>UI/UX design</strong>, <strong>game design</strong>, and <strong>visual effects art</strong>.</p>
       <p>I believe the best design feels like a waking dream — intuitive yet unexpected, functional yet beautiful. My UX-driven approach ensures every interface serves its users, while my VFX background adds layers of <strong>visual storytelling</strong> that turn interactions into moments.</p>
       <p>Whether it's crafting seamless user flows, designing gameplay systems, or building particle simulations — I bring a <strong>holistic vision</strong> that bridges art and logic.</p>
+      <p>Right now I'm building <strong>Sammy</strong> at Sammurai, and I'm open to full-time <strong>product engineer</strong> and <strong>design engineer</strong> roles in NYC or remote.</p>
     </div>
   </div>
   <div class="expertise-merged" id="expertise">
@@ -1472,7 +1471,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
     <div class="expertise-cards">
       <div class="exp-card exp-card-product" data-capability="product" data-expertise-mode="grid">
         <div class="exp-row"><span class="exp-index">01</span><h3>Product Design</h3><span class="product-kicker">Primary Focus</span><button class="exp-card-icon exp-motion-trigger icon-product" type="button" aria-expanded="true" aria-controls="exp-detail-1" aria-label="Preview Product Design particle grid">PD</button></div>
-        <div class="exp-detail" id="exp-detail-1"><div class="exp-detail-inner"><p>I design the product layer and build the front end behind it: flows, interaction models, design systems, and polished interfaces that can move from Figma into production.</p><div class="exp-tags"><span>Product Thinking</span><span>Figma to React</span><span>Ship-ready UI</span></div></div></div>
+        <div class="exp-detail" id="exp-detail-1"><div class="exp-detail-inner"><p>I design the product layer and build the front end behind it: flows, interaction models, design systems, and polished interfaces that can move from Figma into production.</p><div class="exp-tags"><span>Product Thinking</span><span>Figma to React</span><span>TypeScript</span><span>Next.js</span><span>Ship-ready UI</span></div></div></div>
       </div>
       <div class="exp-card exp-card-ux" data-capability="ux" data-expertise-mode="nodes">
         <div class="exp-row"><span class="exp-index">02</span><h3>UI / UX Design</h3><span class="product-kicker" aria-hidden="true"></span><button class="exp-card-icon exp-motion-trigger icon-ux" type="button" aria-expanded="true" aria-controls="exp-detail-2" aria-label="Preview UI and UX flow nodes">UX</button></div>
@@ -1493,10 +1492,10 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
 <div class="tools-section">
   <div class="tools-track" aria-label="Tools and technologies">
     <div class="tools-set">
-      <span class="tool-chip">◎ Figma</span><span class="tool-chip">◎ Unity</span><span class="tool-chip">◎ Blender</span><span class="tool-chip">◎ Houdini</span><span class="tool-chip">◎ Maya</span><span class="tool-chip">◎ After Effects</span><span class="tool-chip">◎ Photoshop</span><span class="tool-chip">◎ Substance Painter</span><span class="tool-chip">◎ 3DS MAX</span><span class="tool-chip">◎ Illustrator</span><span class="tool-chip">◎ Premiere</span><span class="tool-chip">◎ Python</span><span class="tool-chip">◎ C#</span><span class="tool-chip">◎ Perforce</span><span class="tool-chip">◎ GitHub</span>
+      <span class="tool-chip">◎ Figma</span><span class="tool-chip">◎ React</span><span class="tool-chip">◎ TypeScript</span><span class="tool-chip">◎ JavaScript</span><span class="tool-chip">◎ Next.js</span><span class="tool-chip">◎ Unity</span><span class="tool-chip">◎ Blender</span><span class="tool-chip">◎ Houdini</span><span class="tool-chip">◎ Maya</span><span class="tool-chip">◎ After Effects</span><span class="tool-chip">◎ Photoshop</span><span class="tool-chip">◎ Substance Painter</span><span class="tool-chip">◎ 3DS MAX</span><span class="tool-chip">◎ Illustrator</span><span class="tool-chip">◎ Premiere</span><span class="tool-chip">◎ Python</span><span class="tool-chip">◎ C#</span><span class="tool-chip">◎ Perforce</span><span class="tool-chip">◎ GitHub</span>
     </div>
     <div class="tools-set" aria-hidden="true">
-      <span class="tool-chip">◎ Figma</span><span class="tool-chip">◎ Unity</span><span class="tool-chip">◎ Blender</span><span class="tool-chip">◎ Houdini</span><span class="tool-chip">◎ Maya</span><span class="tool-chip">◎ After Effects</span><span class="tool-chip">◎ Photoshop</span><span class="tool-chip">◎ Substance Painter</span><span class="tool-chip">◎ 3DS MAX</span><span class="tool-chip">◎ Illustrator</span><span class="tool-chip">◎ Premiere</span><span class="tool-chip">◎ Python</span><span class="tool-chip">◎ C#</span><span class="tool-chip">◎ Perforce</span><span class="tool-chip">◎ GitHub</span>
+      <span class="tool-chip">◎ Figma</span><span class="tool-chip">◎ React</span><span class="tool-chip">◎ TypeScript</span><span class="tool-chip">◎ JavaScript</span><span class="tool-chip">◎ Next.js</span><span class="tool-chip">◎ Unity</span><span class="tool-chip">◎ Blender</span><span class="tool-chip">◎ Houdini</span><span class="tool-chip">◎ Maya</span><span class="tool-chip">◎ After Effects</span><span class="tool-chip">◎ Photoshop</span><span class="tool-chip">◎ Substance Painter</span><span class="tool-chip">◎ 3DS MAX</span><span class="tool-chip">◎ Illustrator</span><span class="tool-chip">◎ Premiere</span><span class="tool-chip">◎ Python</span><span class="tool-chip">◎ C#</span><span class="tool-chip">◎ Perforce</span><span class="tool-chip">◎ GitHub</span>
     </div>
   </div>
 </div>
@@ -1581,12 +1580,12 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
     <h2 class="stitle contact-title"><span>Ready to</span><span>Build Something</span><span class="contact-out">Beautiful?</span></h2>
     <div class="contact-grid">
       <div class="contact-main">
-        <p class="contact-desc">Always open to new projects, creative ideas, or opportunities to be part of your vision.</p>
+        <p class="contact-desc">I'm open to full-time product engineer and design engineer roles, in NYC or remote. If you're building something people should love using, I'd like to hear about it.</p>
         <div class="contact-row">
           <a href="mailto:taczuishuai@gmail.com" class="contact-email">taczuishuai@gmail.com</a>
           <button class="contact-copy" id="copyEmail" type="button" data-copy="taczuishuai@gmail.com" aria-label="Copy email address to clipboard">Copy</button>
         </div>
-        <div class="contact-meta"><span class="contact-clock" id="contactClock" data-timezone="America/New_York"><span class="clock-dot" aria-hidden="true"></span>Port Washington, NY · <time>--:--</time></span></div>
+        <div class="contact-meta"><span class="contact-clock" id="contactClock" data-timezone="America/New_York"><span class="clock-dot" aria-hidden="true"></span>Open to full-time roles · Port Washington, NY · <time>--:--</time></span></div>
         <span class="sr-only" id="copyStatus" aria-live="polite"></span>
       </div>
       <div class="contact-btns" role="group" aria-label="Find me elsewhere">
