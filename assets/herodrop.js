@@ -8,7 +8,8 @@
    across it as it turns. Cards that fall through the hero window's waterline
    splash a ripple. On first load a few cards drift down on their own so the idea
    is discoverable. Cards that reach the water inside the window sink into it. Nothing runs under reduced motion, Pause Motion or the Static
-   profile; the loop only runs while cards are alive. */
+   profile; the loop only runs while cards are alive. Clicking a card opens
+   that work. */
 (function(){
   'use strict';
 
@@ -18,27 +19,30 @@
   var reduceQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
   var ART='assets/images/art/';
 
-  /* Works as stickers: image, die-cut shape and, for polaroids, a caption. */
+  /* Works as stickers: image, die-cut shape and, for polaroids, a caption.
+     Clicking a card opens the work: 3D pieces in the site's lightbox at their
+     3D Worlds image (view), the rest on their ArtStation page (art). */
+  var AS='https://www.artstation.com/artwork/';
   var WORKS=[
-    {img:'3d-last-train',shape:'polaroid',cap:'Last Train'},
-    {img:'3d-pool-of-dread',shape:'roundsq'},
-    {img:'3d-normal-dream',shape:'polaroid',cap:'A Normal Dream'},
-    {img:'3d-normal-dream-heart',shape:'heart'},
-    {img:'3d-cybernetic-seascape',shape:'circle'},
-    {img:'3d-orbital-harmony',shape:'diamond'},
-    {img:'3d-rifle-shatter',shape:'burst'},
-    {img:'3d-lighting-test',shape:'roundsq'},
-    {img:'cyber-pop-sphere',shape:'circle'},
+    {img:'3d-last-train',shape:'polaroid',cap:'Last Train',view:'last-train'},
+    {img:'3d-pool-of-dread',shape:'roundsq',view:'pool-of-dread'},
+    {img:'3d-normal-dream',shape:'polaroid',cap:'A Normal Dream',view:'normal-dream'},
+    {img:'3d-normal-dream-heart',shape:'heart',view:'normal-dream'},
+    {img:'3d-cybernetic-seascape',shape:'circle',view:'cybernetic-seascape'},
+    {img:'3d-orbital-harmony',shape:'diamond',view:'collage'},
+    {img:'3d-rifle-shatter',shape:'burst',view:'collage'},
+    {img:'3d-lighting-test',shape:'roundsq',view:'collage'},
+    {img:'cyber-pop-sphere',shape:'circle',art:'mAzaQ9'},
     {img:'serene-lotus-pond',shape:'circle'},
-    {img:'the-tome-of-ethereal-whispers',shape:'hex'},
-    {img:'temple-in-the-clouds',shape:'roundsq'},
-    {img:'firework',shape:'burst'},
-    {img:'ethereal-evaporation',shape:'circle'},
-    {img:'nft-coin',shape:'diamond'},
-    {img:'hand-puppy-rigging-animation',shape:'heart'},
-    {img:'the-sentinel-of-sunset',shape:'star'},
-    {img:'reverie-on-the-last-train',shape:'polaroid',cap:'Reverie'},
-    {img:'storyboard-design',shape:'polaroid',cap:'Storyboard'}
+    {img:'the-tome-of-ethereal-whispers',shape:'hex',art:'bg0GAE'},
+    {img:'temple-in-the-clouds',shape:'roundsq',art:'XJ1mO3'},
+    {img:'firework',shape:'burst',art:'0l3y9Y'},
+    {img:'ethereal-evaporation',shape:'circle',view:'ethereal-evaporation'},
+    {img:'nft-coin',shape:'diamond',art:'dya5YJ'},
+    {img:'hand-puppy-rigging-animation',shape:'heart',art:'a0EPWq'},
+    {img:'the-sentinel-of-sunset',shape:'star',art:'98NARq'},
+    {img:'reverie-on-the-last-train',shape:'polaroid',cap:'Reverie',view:'last-train'},
+    {img:'storyboard-design',shape:'polaroid',cap:'Storyboard',art:'V2Egrb'}
   ];
 
   var G=1400;            /* gravity, px/s² */
@@ -110,6 +114,7 @@
     var w=size*(work.shape==='polaroid'?.86:1),h=work.shape==='polaroid'?size*1.04:size;
     var el=document.createElement('div');
     el.className='drop';
+    if(work.view)el.dataset.view=work.view;else el.dataset.art=work.art?AS+work.art:'https://tobytang.artstation.com/';
     el.style.width=w.toFixed(0)+'px';
     el.style.height=h.toFixed(0)+'px';
     el.style.marginLeft=(-w/2).toFixed(0)+'px';
@@ -245,8 +250,16 @@
     if(cards.length)frameId=requestAnimationFrame(step);
   }
 
+  function openWork(card){
+    var view=card.dataset.view;
+    if(view&&window.siteLightbox&&window.siteLightbox.open('proj-worlds','assets/images/3d-worlds-'+view+'.webp'))return;
+    window.open(card.dataset.art||'https://tobytang.artstation.com/','_blank','noopener');
+  }
+
   var IGNORE='a,button,input,textarea,select,label,[role="button"],.hw-sticker,.hero-motion-toggle';
   hero.addEventListener('click',function(event){
+    var card=event.target.closest&&event.target.closest('.drop');
+    if(card){openWork(card);return;}
     if(!allowed()||hero.classList.contains('is-diving'))return;
     if(event.target.closest&&event.target.closest(IGNORE))return;
     var box=ensureLayer().getBoundingClientRect();

@@ -266,7 +266,7 @@ function collectLightboxItems(project,image){
     if(hero)add(hero.dataset.lightboxSrc||hero.currentSrc||hero.src,hero.dataset.lightboxAlt||hero.alt);
     Array.prototype.forEach.call(project.querySelectorAll('.gallery-thumb img'),function(thumb){add(thumb.currentSrc||thumb.src,thumb.alt);});
   }
-  add(image.currentSrc||image.src,image.alt);
+  if(image)add(image.currentSrc||image.src,image.alt);
   return items;
 }
 
@@ -287,20 +287,33 @@ function stepLightbox(delta){
   showLightboxItem(lightboxIndex+delta);
 }
 
-function openLightbox(trigger,image){
-  if(!image)return;
+function presentLightbox(items,startHref,trigger){
+  if(!items.length)return false;
   setMenu(false,false);
-  lastLightboxTrigger=trigger;
-  lightboxItems=collectLightboxItems(trigger.closest('.proj'),image);
-  var currentHref=absoluteUrl(image.currentSrc||image.src);
-  var startIndex=lightboxItems.findIndex(function(item){return item.href===currentHref;});
+  lastLightboxTrigger=trigger||null;
+  lightboxItems=items;
+  var startIndex=lightboxItems.findIndex(function(item){return item.href===startHref;});
   showLightboxItem(startIndex<0?0:startIndex);
   lightbox.hidden=false;
   lightbox.classList.add('show');
   document.body.classList.add('lightbox-open');
   setPageInert(true);
   window.setTimeout(function(){lightboxClose.focus();},0);
+  return true;
 }
+
+function openLightbox(trigger,image){
+  if(!image)return;
+  presentLightbox(collectLightboxItems(trigger.closest('.proj'),image),absoluteUrl(image.currentSrc||image.src),trigger);
+}
+
+// The hero's falling works open their project's images here, starting at the matching one.
+window.siteLightbox={
+  open:function(projectId,src){
+    var project=document.getElementById(projectId);
+    return project?presentLightbox(collectLightboxItems(project,null),absoluteUrl(src),null):false;
+  }
+};
 
 function closeLightbox(restoreFocus){
   if(lightbox.hidden)return;

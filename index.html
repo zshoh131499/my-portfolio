@@ -779,7 +779,9 @@ html.has-hero-window .hero-window{display:block;position:absolute;z-index:4;left
   html.has-hero-window .hero-stage{align-items:flex-end;padding:5rem max(1.25rem,env(safe-area-inset-right)) max(1.5rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left))}
   html.has-hero-window .hero-content{max-width:100%}
   html.has-hero-window .hero h1{font-size:clamp(2.2rem,9.5vw,3.2rem)}
-  html.has-hero-window .hero-desc,html.has-hero-window .hero-tag{display:none}
+  html.has-hero-window .hero-desc{display:none}
+  /* Phones keep the one-line intro: who Toby is and where, above the headline. */
+  html.has-hero-window .hero-tag{font-size:.66rem;letter-spacing:.18em;margin-bottom:.7rem}
   html.has-hero-window .hero-roles{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 1rem;margin-bottom:.9rem}
   html.has-hero-window .role-pill{letter-spacing:.05em;white-space:nowrap;text-align:left}
   html.has-hero-window .hero-cta{flex-direction:row;margin-top:.9rem;gap:.6rem}
@@ -1047,7 +1049,7 @@ html.has-sky .about-text::before,html.has-sky .edu-cards::before{content:'';posi
 
 /* Hero drop (assets/herodrop.js): clicked-out stickers of the works, two-sided cards in CSS 3D. */
 .hero-drop{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;perspective:1100px;perspective-origin:50% 50%}
-.drop{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.drop{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform;pointer-events:auto;cursor:pointer}
 .drop-face{position:absolute;inset:0;overflow:hidden;background:#fff5eb;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .drop-front{box-shadow:0 14px 26px -10px rgba(0,0,0,.6)}
 .drop-back{transform:rotateY(180deg);background:repeating-linear-gradient(135deg,rgba(120,90,60,.05) 0 2px,transparent 2px 6px),linear-gradient(135deg,#f6eadb,#e6d3bd)}
@@ -1229,7 +1231,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
     <li><a href="#expertise" >Expertise</a></li>
     <li><a href="#experience" >Experience</a></li>
     <li><a href="#contact" >Contact</a></li>
-  <li><a href="assets/aicheng-toby-tang-resume.pdf" download="Aicheng-Toby-Tang-Product-Engineer-Resume.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--pool);font-weight:700">Resume <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></li>
+  <li><a href="assets/aicheng-toby-tang-resume.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--pool);font-weight:700">Resume <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></li>
   </ul>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </nav>
@@ -1247,7 +1249,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
     <div class="hero-tag">Product Engineer at Sammurai ✦</div>
     <h1><span class="line">Small <span class="accent">worlds</span></span> <span class="line">you'll want</span> <span class="line">to stay in.</span></h1>
     <div class="hero-roles" role="group" aria-label="Jump to work by discipline"><a class="role-pill role-product is-on" href="#proj-sammy" data-flow-mode="product">✦ Product Engineer<span class="sr-only">: see Sammy by Sammurai</span></a><a class="role-pill role-ux" href="#proj-bizsim" data-flow-mode="ux">◎ UI/UX Designer<span class="sr-only">: see AI Business Simulator</span></a><a class="role-pill role-game" href="#proj-exile" data-flow-mode="game">◆ Game Designer<span class="sr-only">: see Freestyle Exile</span></a><a class="role-pill role-vfx" href="#proj-dream" data-flow-mode="vfx">✦ VFX Artist<span class="sr-only">: see Dream Raiders 2</span></a></div>
-    <p class="hero-desc">Product Engineer at Sammurai. I take a product from first sketch to shipped front end, with a game designer's sense of play and a VFX artist's eye.</p>
+    <p class="hero-desc">I take a product from first sketch to shipped front end, with a game designer's sense of play and a VFX artist's eye.</p>
     <div class="hero-cta"><a href="#projects" class="btn btn-primary">View My Work ↓</a><a href="#contact" class="btn btn-ghost">Get in Touch</a></div>
   </div>
   <div class="hero-window" id="heroWindow">
@@ -1360,7 +1362,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
             <p>Built real-time UI VFX in Unity — HUD cues, damage/heal feedback, menu & combat prompts. Designed character skill VFX using Particle System, VFX Graph and Shader Graph.</p>
             <div class="proj-case-meta"><div><span>Role</span><strong>UI VFX Artist</strong></div><div><span>Challenge</span><strong>Readable combat feedback</strong></div><div><span>Outcome</span><strong>Shipped Unity effects</strong></div></div>
             <div class="proj-tags"><span>Unity</span><span>VFX Graph</span><span>Shader Graph</span><span>Particle System</span><span>Texture Atlasing</span></div>
-            <a href="https://apps.apple.com/ph/app/dream-raiders-2-wilds/id6743147434" class="proj-link" target="_blank" rel="noopener noreferrer">View Project <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://apps.apple.com/ph/app/dream-raiders-2-wilds/id6743147434" class="proj-link" target="_blank" rel="noopener noreferrer">Get it on the App Store <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
           </div>
         </div>
         <div class="proj-gallery" role="group" aria-label="Dream Raiders 2 image gallery">
@@ -1376,7 +1378,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
             <p>Lead concept 2D & 3D artist for an award-winning game. Designed concept art for environments, props, and characters. Won Excellence in Design at RPI GameFest '23.</p>
             <div class="proj-case-meta"><div><span>Role</span><strong>Lead 2D / 3D Artist</strong></div><div><span>Challenge</span><strong>Cohesive game world</strong></div><div><span>Outcome</span><strong>Excellence in Design</strong></div></div>
             <div class="proj-tags"><span>Game Design</span><span>Concept Art</span><span>3D Modeling</span><span>Texturing</span><span>UV Unwrap</span></div>
-            <a href="https://freestyle-exile.carrd.co/" class="proj-link" target="_blank" rel="noopener noreferrer">View Project <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://freestyle-exile.carrd.co/" class="proj-link" target="_blank" rel="noopener noreferrer">Visit the game site <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
           </div>
           <button class="proj-thumb" type="button" aria-label="Open Freestyle Exile image preview">
             <img id="exile-hero" src="assets/images/freestyle-exile-hero.webp" alt="Freestyle Exile environment concept art" width="794" height="446" loading="lazy" decoding="async">
@@ -1401,7 +1403,7 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
             <p>Combined traditional Chinese calligraphy with 3D animation at Collar Works gallery. Used Blender and Houdini to create ink painting shaders and textures.</p>
             <div class="proj-case-meta"><div><span>Role</span><strong>3D / VFX Artist</strong></div><div><span>Challenge</span><strong>Calligraphy as space</strong></div><div><span>Outcome</span><strong>Gallery exhibition</strong></div></div>
             <div class="proj-tags"><span>Blender</span><span>Houdini</span><span>Shader Dev</span><span>Installation Art</span></div>
-            <a href="https://tobytang.artstation.com/projects/RKnA2y" class="proj-link" target="_blank" rel="noopener noreferrer">View Project <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://tobytang.artstation.com/projects/RKnA2y" class="proj-link" target="_blank" rel="noopener noreferrer">View on ArtStation <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
           </div>
         </div>
         <div class="proj-gallery" role="group" aria-label="Calligraphy and 3D image gallery">

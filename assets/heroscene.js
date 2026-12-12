@@ -418,7 +418,7 @@
   },{passive:true});
   hero.addEventListener('pointerdown',function(event){
     if(!animated())return;
-    if(event.target&&event.target.closest&&event.target.closest('a,button'))return;
+    if(event.target&&event.target.closest&&event.target.closest('a,button,.drop'))return;
     var p=toWindow(event.clientX,event.clientY);
     if(p.x<0||p.x>1||p.y<0||p.y>1)return;
     addRipple(p.x,Math.max(p.y,WATERLINE+.02),1);

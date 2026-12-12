@@ -319,6 +319,9 @@
       if(target.closest('.lightbox-nav'))return target.closest('.lightbox-prev')?'Prev':'Next';
       if(target.closest('.lightbox-close'))return 'Close';
       if(target.closest('.role-pill'))return 'See work';
+      /* Hero art: 3D cards open in the lightbox; the other works live on ArtStation. */
+      if(target.closest('.drop[data-view]'))return 'View';
+      if(target.closest('.drop, .hw-art'))return 'ArtStation ↗';
       return '';
     };
     var isInteractive=function(target){
