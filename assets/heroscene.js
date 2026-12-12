@@ -426,14 +426,37 @@
 
   /* ---------------- stickers ---------------- */
 
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function cssNumber(el,name,fallback){
+    var v=parseFloat(getComputedStyle(el).getPropertyValue(name));
+    return isNaN(v)?fallback:v;
+  }
+  /* Every bounce is new: its jump, tilt, squash and speed are drawn on each pop. */
   function pop(el){
     if(!el||!animated())return;
     el.classList.remove('is-pop');
+    el.style.setProperty('--pj',rnd(-16,-5).toFixed(1)+'px');
+    el.style.setProperty('--ps',rnd(1.1,1.26).toFixed(3));
+    el.style.setProperty('--pr',((Math.random()<.5?-1:1)*rnd(2,8)).toFixed(1)+'deg');
+    el.style.setProperty('--pq',rnd(.92,.98).toFixed(3));
+    el.style.setProperty('--pt',rnd(.5,.82).toFixed(2)+'s');
     void el.offsetWidth;
     el.classList.add('is-pop');
   }
+  /* Idle float: the stylesheet gives each sticker its own rhythm; each visit nudges
+     the period, height and easing and bends the path into an arc, so no two
+     stickers (and no two visits) bob in step. */
+  var EASES=['ease-in-out','cubic-bezier(.45,0,.55,1)','cubic-bezier(.3,0,.2,1)','cubic-bezier(.6,0,.4,1)','cubic-bezier(.37,0,.63,1)'];
   Array.prototype.forEach.call(hero.querySelectorAll('.hw-sticker'),function(el){
     el.addEventListener('animationend',function(event){if(event.animationName==='hw-heart')el.classList.remove('is-pop');});
+    /* Pressing a sticker bounces it; the chat bubble bounces when its next line lands. */
+    if(!el.classList.contains('hw-chat'))el.addEventListener('pointerdown',function(){pop(el);},{passive:true});
+    if(el.classList.contains('hw-cursor'))return; /* wanders on its own path */
+    el.style.setProperty('--ft',(cssNumber(el,'--ft',5.5)*rnd(.78,1.3)).toFixed(2)+'s');
+    el.style.setProperty('--fdy',(cssNumber(el,'--fdy',-9)*rnd(.7,1.35)).toFixed(1)+'px');
+    el.style.setProperty('--fdx',(cssNumber(el,'--fdx',0)+rnd(-3,3)).toFixed(1)+'px');
+    el.style.setProperty('--fcx',((Math.random()<.5?-1:1)*rnd(2,7)).toFixed(1)+'px');
+    el.style.setProperty('--fe',EASES[Math.floor(Math.random()*EASES.length)]);
   });
 
   function pressedMode(){

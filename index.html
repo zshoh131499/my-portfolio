@@ -615,10 +615,10 @@ html.has-hero-window .hero h1 .line{width:fit-content}
 html.has-hero-window .hero-motion-caption,html.has-hero-window .hero-motion-toggle{opacity:calc(1 - var(--p,0) * 4)}
 html.has-hero-window .hero-window{display:block;position:absolute;z-index:4;left:var(--wx,50%);top:var(--wy,14%);width:var(--ww,45%);height:var(--wh,74%);border-radius:var(--wr,28px);pointer-events:none;box-shadow:0 0 0 1px rgba(255,245,235,calc(.16 * (1 - var(--p,0) * 2))),0 60px 120px -40px rgba(0,0,0,calc(.7 * (1 - var(--p,0) * 2))),0 0 90px -20px rgba(192,132,252,calc(.38 * (1 - var(--p,0) * 2)))}
 .hw-sticker{position:absolute;pointer-events:auto;transform:translate3d(calc(var(--fx) * var(--fly,0) * 34vw + var(--mx,0) * var(--d) * 6px),calc(var(--fy) * var(--fly,0) * 30vh + var(--my,0) * var(--d) * 6px),0) scale(calc(1 + var(--fly,0) * .35));opacity:calc(1 - var(--fly,0) * 1.5);animation:hw-pop .8s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:var(--delay,.5s)}
-.hw-float{animation:hw-float var(--ft,5.5s) ease-in-out infinite alternate;animation-delay:calc(var(--delay,.5s) * -3)}
+.hw-float{animation:hw-float var(--ft,5.5s) var(--fe,ease-in-out) infinite alternate;animation-delay:calc(var(--delay,.5s) * -3)}
 .hw-body{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem .65rem .7rem;border-radius:16px;background:rgba(10,16,52,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,245,235,.14);box-shadow:0 18px 40px -12px rgba(0,0,0,.55);color:var(--cream);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color var(--motion-fast),box-shadow var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
-.hw-body:hover,.hw-body:focus-visible{border-color:rgba(0,212,255,.45);box-shadow:0 22px 48px -12px rgba(0,0,0,.6),0 0 0 4px rgba(0,212,255,.08);transform:translateY(-3px) scale(1.03)}
-.hw-sticker.is-pop .hw-body{animation:hw-heart .62s cubic-bezier(.34,1.56,.64,1)}
+.hw-body:hover,.hw-body:focus-visible{border-color:rgba(0,212,255,.45);box-shadow:0 22px 48px -12px rgba(0,0,0,.6),0 0 0 4px rgba(0,212,255,.08);transform:translateY(var(--hy,-3px)) scale(var(--hsc,1.03)) rotate(var(--hrz,0deg))}
+.hw-sticker.is-pop .hw-body{animation:hw-heart var(--pt,.62s) cubic-bezier(.34,1.56,.64,1)}
 .hw-meta{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
 .hw-msg,.hw-title{display:block;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--cream)}
 .hw-avatar{width:32px;height:32px;border-radius:10px;flex:none}
@@ -656,7 +656,7 @@ html.has-hero-window .hero-window{display:block;position:absolute;z-index:4;left
 .hw-art .hw-art-body{rotate:var(--rot,0deg)}
 .hw-art-body{position:relative;display:block;filter:drop-shadow(2px 0 0 #fff5eb) drop-shadow(-2px 0 0 #fff5eb) drop-shadow(0 2px 0 #fff5eb) drop-shadow(0 -2px 0 #fff5eb) drop-shadow(0 12px 14px rgba(0,0,0,.45));transition:transform var(--ht,.45s) cubic-bezier(.34,1.56,.64,1),rotate var(--ht,.45s) cubic-bezier(.34,1.56,.64,1),filter .35s ease}
 .hw-art:hover .hw-art-body{transform:scale(1.1)}
-.hw-sticker.is-pop .hw-art-body{animation:hw-heart .62s cubic-bezier(.34,1.56,.64,1)}
+.hw-sticker.is-pop .hw-art-body{animation:hw-heart var(--pt,.62s) cubic-bezier(.34,1.56,.64,1)}
 .hw-shape{position:relative;display:block;overflow:hidden}
 .hw-shape img{display:block;width:100%;height:100%;object-fit:cover}
 .hw-label{position:absolute;left:50%;top:calc(100% + 8px);z-index:2;padding:.28rem .55rem;border-radius:6px;background:rgba(10,16,52,.92);border:1px solid rgba(255,245,235,.16);font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;white-space:nowrap;color:var(--cream);pointer-events:none;opacity:0;transform:translate(-50%,-4px) scale(.9);transition:opacity var(--motion-fast),transform var(--motion-base) cubic-bezier(.34,1.56,.64,1)}
@@ -731,7 +731,7 @@ html.has-hero-window .hero-window{display:block;position:absolute;z-index:4;left
 .hw-art-star{--ft:6.8s;--fdx:-7px;--fdy:-10px;--frz:7deg}
 .hw-art-ticket{--ft:5.6s;--fdx:4px;--fdy:-6px;--frz:2deg}
 .hw-art-polaroid{--ft:7.4s;--fdx:-5px;--fdy:-9px;--frz:-3deg}
-.hw-chat{--ft:6.6s;--fdy:-7px}.hw-build{--ft:4.6s;--fdx:4px;--fdy:-6px}.hw-ship{--ft:7s;--fdx:-3px;--fdy:-11px}.hw-badge{--ft:5s;--fdy:-8px;--frz:4deg}
+.hw-chat{--ft:6.6s;--fdy:-7px;--hy:-6px;--hrz:-1.5deg}.hw-build{--ft:4.6s;--fdx:4px;--fdy:-6px;--hy:-2px;--hsc:1.08;--hrz:2deg}.hw-ship{--ft:7s;--fdx:-3px;--fdy:-11px;--hy:-9px;--hsc:1.04;--hrz:1deg}.hw-badge{--ft:5s;--fdy:-8px;--frz:4deg;--hy:-5px;--hsc:1}
 /* planet turns on its axis */
 .hw-art-planet .hw-shape img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .hw-art-planet:hover .hw-art-body{transform:scale(1.12) rotate(14deg)}
@@ -765,9 +765,9 @@ html.has-hero-window .hero-window{display:block;position:absolute;z-index:4;left
 .motion-paused .hw-art *,html[data-motion-profile="static"] .hw-art *{animation:none!important}
 @keyframes hw-pop{0%{opacity:0;scale:.55}60%{opacity:1}100%{opacity:1;scale:1}}
 @keyframes hw-pop-c{0%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
-@keyframes hw-float{0%{translate:0 0;rotate:0deg}100%{translate:var(--fdx,0) var(--fdy,-9px);rotate:var(--frz,0deg)}}
+@keyframes hw-float{0%{translate:0 0;rotate:0deg}50%{translate:calc(var(--fdx,0px) * .5 + var(--fcx,0px)) calc(var(--fdy,-9px) * .5);rotate:calc(var(--frz,0deg) * .5)}100%{translate:var(--fdx,0px) var(--fdy,-9px);rotate:var(--frz,0deg)}}
 @keyframes hw-wander{0%,100%{translate:0 0}30%{translate:14px -18px}60%{translate:-6px 12px}}
-@keyframes hw-heart{0%{transform:none}35%{transform:scale(1.22) rotate(-3deg)}65%{transform:scale(.96)}100%{transform:none}}
+@keyframes hw-heart{0%{transform:none}32%{transform:translateY(var(--pj,-6px)) scale(var(--ps,1.2)) rotate(var(--pr,-3deg))}64%{transform:translateY(calc(var(--pj,-6px) * -.2)) scale(var(--pq,.96)) rotate(calc(var(--pr,-3deg) * -.4))}84%{transform:translateY(calc(var(--pj,-6px) * .08)) scale(1.01)}100%{transform:none}}
 @keyframes hw-dot{0%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
 @keyframes hw-ping{0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)}70%,100%{box-shadow:0 0 0 9px rgba(94,234,212,0)}}
 @keyframes hw-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.6)}}
