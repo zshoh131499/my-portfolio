@@ -507,7 +507,12 @@
   window.siteEnhance={
     scrollTo:function(top,smooth){
       if(!state.lenis||!smooth)return false;
-      state.lenis.scrollTo(top,{duration:1.1,easing:function(t){return 1-Math.pow(1-t,4);}});
+      /* a short hop settles quickly; a long one is a dive, slow to let go and long enough to see the water go by */
+      var screens=Math.abs(top-window.scrollY)/Math.max(1,window.innerHeight),far=screens>3;
+      state.lenis.scrollTo(top,{
+        duration:far?Math.min(2.3,1.25+screens*.065):1.1,
+        easing:far?function(t){return t<.35?3.647*t*t:1-2.014*Math.pow(1-t,3);}:function(t){return 1-Math.pow(1-t,4);}
+      });
       return true;
     },
     refresh:function(){ScrollTrigger.refresh();},

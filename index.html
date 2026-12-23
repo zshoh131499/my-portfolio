@@ -849,11 +849,16 @@ html.has-stage .stage{display:block;position:relative;margin:1.5rem -2.5rem 0;he
 .stage-rail button[aria-current="true"]{color:var(--navy);font-weight:700}
 .stage-rail-ind{position:absolute;left:0;top:.3rem;bottom:.3rem;width:0;border-radius:8px;background:rgb(var(--stage-accent));will-change:transform,width}
 
-/* Site sky: one fixed animated backdrop behind every section below the hero. */
+/* The deep (assets/ocean.js): one fixed pixel-art backdrop, dusk sky behind the hero copy and sea below it. */
 .site-sky{display:none}
 html.has-sky{background:#060b26}
 html.has-sky body{background:transparent}
 html.has-sky .site-sky{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+/* One-line hints for the water, in the voice of the hero's caption. */
+.ocean-hint{position:fixed;right:2.5rem;bottom:2.3rem;z-index:90;pointer-events:none;display:flex;align-items:center;gap:.65rem;padding:.55rem .9rem .55rem .75rem;border-radius:999px;background:rgba(6,11,38,.92);font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,245,235,.84);opacity:0;translate:0 10px;transition:opacity var(--motion-base) var(--ease-out),translate var(--motion-base) var(--ease-out)}
+.ocean-hint::before{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--pool))}
+.ocean-hint.is-on{opacity:1;translate:0 0}
+@media(max-width:700px){.ocean-hint{right:auto;left:50%;bottom:1.2rem;translate:-50% 10px;white-space:nowrap}.ocean-hint.is-on{translate:-50% 0}}
 html.has-sky .about,html.has-sky .projects,html.has-sky .signal-lab,html.has-sky .experience-section,html.has-sky .education-section,html.has-sky .contact-section{background:transparent}
 /* The hero dissolves into the sky instead of ending on a hard navy edge. */
 html.has-sky .hero-video,html.has-sky .hero-overlay{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.72) 64%,rgba(0,0,0,.3) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.72) 64%,rgba(0,0,0,.3) 84%,transparent 100%)}
@@ -1185,6 +1190,31 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
   .c-note{display:none}
   .contact-btns .c-link{grid-template-columns:2.2rem minmax(0,1fr) auto}
 }
+
+/* The last train (assets/station.js): the way back up. Platform and train are painted on the ocean layer behind this box. */
+.station{position:relative;z-index:2;display:flex;justify-content:center;margin-top:4rem}
+.station-ride{position:relative;display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem 1.1rem .55rem 1.2rem;border-radius:999px;background:rgba(255,245,235,.92);color:#1b1452;font-family:var(--font-mono);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transition:background var(--motion-fast),opacity var(--motion-base) var(--ease-out)}
+.station-ride:hover,.station-ride:focus-visible{background:#fff}
+.station-ride-ring{position:absolute;inset:-6px;border-radius:inherit;border:2px solid rgba(255,245,235,.6);animation:station-ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes station-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.1,1.24)}}
+.station-ride-arrow{display:inline-block;animation:hw-bob 1.6s ease-in-out infinite reverse}
+.motion-paused .station-ride-ring,.motion-paused .station-ride-arrow,html[data-motion-profile="static"] .station-ride-ring,html[data-motion-profile="static"] .station-ride-arrow{animation:none}
+html.has-station .contact-section{padding-bottom:0}
+html.has-station .station{height:calc(var(--deep-block,4px) * 78);margin:2.5rem -2.5rem 0;align-items:flex-end;padding-bottom:10px}
+html.has-station .contact-section::before{display:none}
+html.has-station footer{background:none}
+/* While it runs, only the water is on screen. */
+html.is-riding main>section:not(#hero)>*:not(.station),html.is-riding main>.tools-section,html.is-riding footer{opacity:0!important;visibility:hidden!important;transition:opacity .35s var(--ease-out),visibility 0s linear .35s!important}
+html.is-riding .stage-sticky{display:none}
+html.is-riding nav{transform:translateY(-100%)}
+html.is-riding .station-ride{opacity:0;pointer-events:none}
+html.is-riding .ocean-hint{opacity:0}
+/* The evening's clock, at the end of the progress line. */
+.scroll-clock{position:fixed;left:0;top:0;z-index:99;pointer-events:none;padding:.3rem .45rem .2rem;border-radius:0 0 7px 7px;background:rgba(6,11,38,.8);font-family:var(--font-mono);font-size:var(--text-micro);font-weight:700;letter-spacing:.08em;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--pool);opacity:0;transition:opacity var(--motion-base) var(--ease-out)}
+.scroll-clock.is-on{opacity:.9}
+html[data-motion-profile="static"] .scroll-clock{display:none}
+@media(prefers-reduced-motion:reduce){.scroll-clock{display:none}.station-ride-ring,.station-ride-arrow{animation:none}}
+@media(max-width:900px){html.has-station .station{margin:2.5rem -1.5rem 0}}
 
 /* Projects on narrow screens: no card shells, full-bleed imagery */
 @media(max-width:900px){
@@ -1597,6 +1627,9 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
       </div>
     </div>
   </div>
+  <div class="station" id="station">
+    <a class="station-ride" href="#hero"><span class="station-ride-ring" aria-hidden="true"></span><span class="station-ride-label">Last train up</span><span class="station-ride-arrow" aria-hidden="true">↑</span><span class="sr-only"> (back to the top)</span></a>
+  </div>
 </section>
 </main>
 
@@ -1613,8 +1646,9 @@ html.has-xp .edu-inner{max-width:min(78rem,100%)}
 <script src="assets/sections.js" defer></script>
 <script src="assets/signal.js" defer></script>
 <script src="assets/experience.js" defer></script>
-<script src="assets/sky.js" defer></script>
+<script src="assets/ocean.js" defer></script>
 <script src="assets/heroscene.js" defer></script>
 <script src="assets/herodrop.js" defer></script>
+<script src="assets/station.js" defer></script>
 </body>
 </html>

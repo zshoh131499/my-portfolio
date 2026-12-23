@@ -37,7 +37,7 @@
     'uniform sampler2D uTex;uniform vec2 uTexSize;uniform vec2 uRes;uniform float uT;',
     'uniform vec4 uRect;uniform float uRad;uniform float uDive;uniform float uOpen;uniform float uZoom;uniform vec2 uPar;',
     'uniform float uW;uniform float uShift;uniform float uBlock;',
-    'uniform vec3 uTint;uniform vec3 uDeep;uniform vec4 uCopy;uniform float uCopyAmt;',
+    'uniform vec3 uTint;uniform vec3 uDeep;uniform vec4 uCopy;uniform float uCopyAmt;uniform float uNight;uniform vec4 uSign;',
     'uniform vec4 uRip['+RIPPLES+'];',
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
@@ -55,13 +55,40 @@
     ' t=clamp(t,vec2(.001),vec2(.999));',
     ' return vec2(t.x,1.-t.y);',
     '}',
-    'vec3 scene(vec2 s,vec2 rr){return texture2D(uTex,texUV(s,rr)).rgb;}',
+    /* After the last train: the same town by moonlight. The sky cools, the sun's disc becomes the
+       moon, and whatever is lit (windows, signs, neon) stays lit. */
+    'vec3 hour(vec3 c,vec2 t){',
+    ' if(uNight<=0.)return c;',
+    ' float l=dot(c,vec3(.30,.56,.14));',
+    ' float lamp=smoothstep(.03,.12,c.g-c.b)*smoothstep(.32,.5,c.r);',
+    ' float neon=smoothstep(.34,.48,c.b-c.r)*smoothstep(.30,.44,c.g);',
+    ' vec2 q=vec2(t.x-.453,(1.-t.y-.592)*uTexSize.y/uTexSize.x);float d=length(q);',
+    ' float disc=smoothstep(.2095,.2070,d)*smoothstep(.34,.46,l);',
+    ' vec3 sky=mix(vec3(.022,.030,.095),vec3(.105,.150,.400),smoothstep(.10,.72,l))*(1.+.55*exp(-max(d-.207,0.)*9.));',
+    ' vec3 moon=mix(vec3(.40,.50,.82),vec3(.86,.92,1.),smoothstep(.48,.90,l));',
+    ' vec3 n=mix(sky,moon,disc);',
+    ' n=mix(n,c*vec3(1.08,1.,.88),lamp);n=mix(n,c*1.12,neon*(1.-disc));',
+    /* the roof clock (15:40 by day) keeps time: a lit board of 41 by 7 lamps over the painted digits */
+    ' vec2 b=(vec2(t.x*1920.,(1.-t.y)*1050.)-vec2(906.,674.))/vec2(284.,48.);',
+    ' if(b.x>0.&&b.x<1.&&b.y>0.&&b.y<1.){',
+    '  vec2 g=floor(b*vec2(41.,7.));',
+    '  n=vec3(.030,.034,.11)+vec3(.05,.045,.13)*step(6.,g.y);',
+    '  for(int i=0;i<4;i++){',
+    '   vec2 o=g-vec2(4.+float(i)*8.+(i>1?6.:0.),1.);',
+    '   float bits=i==0?uSign.x:i==1?uSign.y:i==2?uSign.z:uSign.w;',
+    '   if(o.x>=0.&&o.x<3.&&o.y>=0.&&o.y<5.&&mod(floor(bits/exp2(14.-o.x-o.y*3.)+.01),2.)>.5)n=i<2?vec3(.47,.91,1.):vec3(.81,.59,1.);',
+    '  }',
+    '  if(abs(g.x-20.5)<1.&&(g.y==2.||g.y==4.))n=vec3(1.,.96,.92);',
+    ' }',
+    ' return mix(c,n,uNight);',
+    '}',
+    'vec3 scene(vec2 s,vec2 rr){vec2 t=texUV(s,rr);return hour(texture2D(uTex,t).rgb,t);}',
     /* the footage is soft, so the part shown above water gets a light unsharp mask */
     'vec3 sceneSharp(vec2 s,vec2 rr){',
     ' vec2 t=texUV(s,rr);vec2 px=1./uTexSize;',
     ' vec3 c=texture2D(uTex,t).rgb;',
     ' vec3 n=texture2D(uTex,t+vec2(px.x,0.)).rgb+texture2D(uTex,t-vec2(px.x,0.)).rgb+texture2D(uTex,t+vec2(0.,px.y)).rgb+texture2D(uTex,t-vec2(0.,px.y)).rgb;',
-    ' return clamp(c+(c-n*.25)*.85,0.,1.);',
+    ' return hour(clamp(c+(c-n*.25)*.85,0.,1.),t);',
     '}',
     'void main(){',
     ' vec2 frag=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);',
@@ -82,6 +109,9 @@
     ' float cs=copyShade(sStage);',
     ' if(s.y<W){',
     '  vec3 col=sceneSharp(s,rr);',
+    /* more stars come out over the roofs */
+    '  float star=step(.9975,hash(cell+7.))*step(s.y,.42)*step(col.g,.20)*uNight;',
+    '  col+=star*vec3(.75,.85,1.)*(.45+.55*sin(uT*1.6+hash(cell)*40.));',
     '  col=mix(col,col*vec3(.3,.28,.46),.72*cs);',
     '  gl_FragColor=vec4(col*aAll*mask,aAll*mask);return;',
     ' }',
@@ -164,7 +194,7 @@
   var loc=gl.getAttribLocation(program,'p');
   gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   var U={};
-  ['uTex','uTexSize','uRes','uT','uRect','uRad','uDive','uOpen','uZoom','uPar','uW','uShift','uBlock','uTint','uDeep','uCopy','uCopyAmt','uRip'].forEach(function(name){U[name]=gl.getUniformLocation(program,name);});
+  ['uTex','uTexSize','uRes','uT','uRect','uRad','uDive','uOpen','uZoom','uPar','uW','uShift','uBlock','uTint','uDeep','uCopy','uCopyAmt','uNight','uSign','uRip'].forEach(function(name){U[name]=gl.getUniformLocation(program,name);});
 
   var texture=gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -187,6 +217,15 @@
   var lastDrop=0, lastSpawn={x:-1,y:-1,t:0};
   var progress=0, lastProgress=-1;
   var par=[0,0], parTarget=[0,0];
+  var night=0, nightTarget=0, nightSince=0;
+  /* 3 by 5 digits as 15-bit numbers, top left first */
+  var DIGITS=[31599,11415,29671,29647,23497,31183,31215,29257,31727,31695], sign=new Float32Array(4);
+  function signDigits(){
+    var minute=(8+Math.floor((performance.now()-nightSince)/60000))%1440;
+    var text=('0'+Math.floor(minute/60)).slice(-2)+('0'+minute%60).slice(-2);
+    for(var i=0;i<4;i++)sign[i]=DIGITS[+text.charAt(i)];
+    return sign;
+  }
   var introStart=0;
   var rect=[0,0,1,1], radius=0, dive=0, open=0, zoom=1;
 
@@ -345,6 +384,8 @@
     gl.uniform3fv(U.uDeep,DEEP);
     gl.uniform4fv(U.uCopy,copyBox());
     gl.uniform1f(U.uCopyAmt,clamp(1-progress*3,0,1));
+    gl.uniform1f(U.uNight,night);
+    if(night>0)gl.uniform4fv(U.uSign,signDigits());
     packRipples();
     gl.uniform4fv(U.uRip,ripData);
     gl.drawArrays(gl.TRIANGLES,0,3);
@@ -378,6 +419,8 @@
     var k=live?1-Math.exp(-step*3):1;
     par[0]+=(parTarget[0]-par[0])*k;par[1]+=(parTarget[1]-par[1])*k;
     for(var j=0;j<3;j++)tint[j]+=(tintTarget[j]-tint[j])*(live?1-Math.exp(-step*2.4):1);
+    night+=(nightTarget-night)*(live?1-Math.exp(-step*2.4):1);
+    if(Math.abs(nightTarget-night)<.004)night=nightTarget;
     if(live&&progress<.3&&time-lastDrop>4+Math.random()*4){
       lastDrop=time;
       addRipple(.25+Math.random()*.6,WATERLINE+.03+Math.random()*.15,.3+Math.random()*.2);
@@ -490,9 +533,11 @@
     });
     heading.addEventListener('pointerleave',function(){lastLine=null;});
   }
-  var chat=hero.querySelector('.hw-chat');
+  var chat=hero.querySelector('.hw-chat'),sayHour=null;
   if(chat){
-    var MESSAGES=["Hi, I'm Toby. Welcome to my side of town.","I make small worlds you'll want to stay in.","Tap anywhere. My work rains down.","Ready? Dive in to see the work ↓"];
+    var DAY_LINES=["Hi, I'm Toby. Welcome to my side of town.","I make small worlds you'll want to stay in.","Tap anywhere. My work rains down.","Ready? Dive in to see the work ↓"];
+    var NIGHT_LINES=["You made the last train. Welcome back up.","It's quieter up here at night.","Tap anywhere. My work still rains down.","First train's at 05:00, if you dive again ↓"];
+    var MESSAGES=DAY_LINES;
     var msgIndex=0,typing=0;
     var msgEl=chat.querySelector('.hw-msg');
     chat.querySelector('.hw-body').addEventListener('click',function(){
@@ -507,6 +552,26 @@
         pop(chat);
       },650);
     });
+    sayHour=function(on){
+      MESSAGES=on?NIGHT_LINES:DAY_LINES;msgIndex=0;
+      window.clearTimeout(typing);typing=0;
+      chat.classList.remove('is-typing');
+      msgEl.textContent=MESSAGES[0];
+    };
+  }
+
+  /* Day or night, set by the last train (station.js). */
+  var stub=hero.querySelector('.hw-stub');
+  function setNight(on){
+    nightTarget=on?1:0;
+    if(on)nightSince=performance.now();
+    if(!visible||!animated())night=nightTarget;
+    if(sayHour)sayHour(on);
+    if(stub){
+      stub.querySelector('b').textContent=on?'FIRST':'LAST';
+      stub.querySelector('i').textContent=on?'05:00':'23:59';
+    }
+    dirty=true;wake();
   }
 
   /* ---------------- lifecycle ---------------- */
@@ -539,6 +604,7 @@
   wake();
   window.siteHeroScene={
     isActive:function(){return hasFrame&&!lost;},
+    setNight:setNight,
     ripple:function(x,y,s){addRipple(typeof x==='number'?x:.6,typeof y==='number'?y:WATERLINE+.06,s||1);},
     capture:function(){progress=readProgress();layout(performance.now());draw();return canvas.toDataURL('image/png');},
     debug:function(){return {hasFrame:hasFrame,lost:lost,visible:visible,running:!!frameId,windowMode:windowMode(),progress:+progress.toFixed(3),rect:rect.map(function(v){return Math.round(v);}),dive:+dive.toFixed(3),w:canvas.width,h:canvas.height,tex:texSize,video:videoReady(),ripples:ripples.length,tier:tier(),animated:animated(),time:+time.toFixed(2)};}

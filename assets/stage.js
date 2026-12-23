@@ -218,6 +218,7 @@
         chapter.box={w:w,h:h,x:pose.cx*vw-w/2,y:vh*.5-h/2};
         chapter.panel.style.left=(pose.cl*vw).toFixed(1)+'px';
         chapter.panel.style.width=(pose.cw*vw).toFixed(1)+'px';
+        chapter.panelH=chapter.panel.offsetHeight||vh*.5;
         chapter.sats.forEach(function(sat){
           sat.w=sat.ratio<1?satW*.72:satW;
           sat.h=Math.min(sat.w/sat.ratio,satW*1.35);
@@ -326,6 +327,8 @@
 
       var active=clamp(Math.round(xs),0,N-1);
       if(active!==current){
+        /* changing project pushes the water, and whatever swims in it, along with the morph */
+        if(current>=0&&window.siteOcean&&window.siteOcean.current)window.siteOcean.current(active>current?-26:26);
         current=active;
         pills.forEach(function(pill,index){
           if(index===active)pill.setAttribute('aria-current','true');
@@ -463,6 +466,16 @@
         (MOTIF_BY_NAME[chapter.project.getAttribute('data-stage-motif')]||MOTIFS[index%MOTIFS.length])(t,weight,chapter.accent.join(','));
         ctx.restore();
       });
+      /* the motifs thin out under the copy, softly, so no line runs through a sentence */
+      ctx.globalCompositeOperation='destination-out';
+      chapters.forEach(function(chapter,index){
+        var weight=clamp(1-Math.abs(xs-index)/.62,0,1)*ks;
+        if(weight<.01)return;
+        var w=chapter.pose.cw*vw,h=chapter.panelH,x=chapter.pose.cl*vw,y=(vh-h)/2;
+        ctx.fillStyle='rgba(0,0,0,'+(.3*weight).toFixed(3)+')';
+        for(var ring=1;ring<6;ring++)ctx.fillRect(x-ring*14,y-ring*14,w+ring*28,h+ring*28);
+      });
+      ctx.globalCompositeOperation='source-over';
     }
 
     function frame(now){
