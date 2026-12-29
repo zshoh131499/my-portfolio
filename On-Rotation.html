@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c20">
+<meta name="description" content="Toby Tang’s screening room. Three short films, pressed on virtual vinyl.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<title>On Rotation · Toby Tang’s Screening Room</title>
+<link rel="preload" as="font" type="font/woff2" href="assets/borrowed-light/fonts/Day.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/borrowed-light/fonts/Dusk.woff2" crossorigin>
+<link rel="stylesheet" href="assets/cinema/room.css">
+<script defer src="assets/rotation/pressing.js"></script>
+<script defer src="assets/cinema/sky.js"></script>
+<script defer src="assets/cinema/room.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="icons">
+ <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.5 4.58c0-1 1.07-1.62 1.93-1.1l12 7.4a1.3 1.3 0 0 1 0 2.24l-12 7.4c-.86.52-1.93-.1-1.93-1.1z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.2"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M18.5 5v14" stroke-width="2.4"/><path stroke="none" fill="currentColor" d="M5 5.7q0-1.7 1.5-.9l10 6.3q1.4.9 0 1.8l-10 6.3Q5 20 5 18.3z"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+ <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m2.6-9q6 6 0 12"/></symbol>
+ <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 .5 5 5m0-5-5 5"/></symbol>
+ <symbol id="star" viewBox="0 0 40 40"><path d="M20 0C21.8 16.5 23.2 18.3 40 20 23.2 21.6 21.5 23.3 20 40 18.4 23.3 16.6 21.7 0 20 16.6 18.2 18.3 16.6 20 0Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="spin" viewBox="0 0 24 24"><path d="M5 10a7.5 7.5 0 1 1 1.3 7M4.8 4.7v5.6h5.5"/></symbol>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="lobby">
+ <header>
+  <a class="brand" href="./index.html" aria-label="Toby Tang’s portfolio"><img width="34" height="34" src="assets/images/favicon.svg" alt="">Toby Tang</a>
+  <nav aria-label="Screening room">
+   <button id="motion" type="button" aria-label="Pause particles" title="Pause particles"><svg><use href="#pause"/></svg></button>
+   <a href="./index.html" id="return"><svg><use href="#back"/></svg>Back to portfolio</a>
+  </nav>
+ </header>
+ <section class="collection" aria-labelledby="title">
+  <div class="mast">
+   <div class="eyebrow"><i></i>Personal screening room<i></i></div>
+   <h1 id="title"><span>On</span> <em>Rotation</em>
+    <svg aria-hidden="true" viewBox="0 0 500 160" preserveAspectRatio="none" class="signature">
+     <path d="M41 116C-15 134 -20 109 17 89C54 67 125 48 178 41M389 15C556 0 527 47 442 75C400 90 378 99 360 104"/>
+     <use href="#star" x="456" y="1" width="21" height="24"/><use href="#star" x="21" y="113" width="14" height="16"/>
+    </svg>
+   </h1>
+  </div>
+  <div class="shelf">
+   <button class="record" data-id="minus-one" aria-label="Play Minus One, 20 seconds" aria-haspopup="dialog" type="button" style="--tone:#89f2c4;--turn:-5deg">
+    <span class="package">
+     <span class="vinyl"><canvas width="600" height="600"></canvas></span>
+     <span class="jacket">
+      <img class="art" src="assets/cinema/octane.jpg" alt="" draggable="false">
+      <span class="minus-title" aria-hidden="true">Minus<span>One</span></span>
+      <span class="obi" aria-hidden="true"><b>01</b><i>Minus One</i><u></u><b>TT</b></span>
+      <span class="foil"></span>
+     </span>
+    </span>
+    <span class="track"><span class="play-dot"><svg><use href="#play"/></svg></span><span class="info"><strong>Minus One</strong><span class="meta">Motion design <i></i> 00:20</span></span></span>
+   </button>
+   <button class="record" data-id="borrowed-light" type="button" aria-label="Play Borrowed Light, 1 minute 8 seconds" aria-haspopup="dialog" style="--tone:#ffb288;--turn:-2deg">
+    <span class="package">
+     <span class="vinyl"><canvas width="600" height="600"></canvas></span>
+     <span class="jacket">
+      <img class="art" src="assets/borrowed-light/cover.webp" alt="" draggable="false">
+      <img class="moon-title" src="assets/borrowed-light/wordmark.svg" alt="" draggable="false">
+      <span class="obi" aria-hidden="true"><b>02</b><i>Borrowed Light</i><u></u><b>TT</b></span>
+      <span class="foil"></span>
+     </span>
+    </span>
+    <span class="track"><span class="play-dot"><svg><use href="#play"/></svg></span><span class="info"><strong>Borrowed Light</strong><span class="meta">Visual poem <i></i> 01:08</span></span></span>
+   </button>
+   <button class="record" data-id="bizsim" type="button" aria-label="Play AI Business Simulator, 38 seconds" aria-haspopup="dialog" style="--tone:#a7bcff;--turn:4deg">
+    <span class="package">
+     <span class="vinyl"><canvas width="600" height="600"></canvas></span>
+     <span class="jacket">
+      <img class="art" src="assets/rotation/simulator-sleeve.jpg" alt="" draggable="false">
+      <span class="obi" aria-hidden="true"><b>03</b><i>AI Business Simulator</i><u></u><b>TT</b></span>
+      <span class="foil"></span>
+     </span>
+    </span>
+    <span class="track"><span class="play-dot"><svg><use href="#play"/></svg></span><span class="info"><strong>AI Business Simulator</strong><span class="meta">Product film <i></i> 00:38</span></span></span>
+   </button>
+  </div>
+  <div class="program">
+   <button id="playAll" aria-haspopup="dialog" type="button" aria-label="Play all three films, 2 minutes 6 seconds"><svg><use href="#play"/></svg>Play all <span>02:06</span></button>
+  </div>
+ </section>
+</main>
+<dialog id="screen" aria-labelledby="now">
+ <video id="film" playsinline preload="none" aria-label="Film"></video>
+ <div class="bar top">
+  <button id="leave" type="button" aria-label="Back to screening room"><svg><use href="#back"/></svg><span>All films</span></button>
+  <div id="now"><span id="number"></span><strong aria-live="polite"></strong></div>
+  <button type="button" id="format" aria-label="Switch aspect ratio">16:9</button>
+ </div>
+ <div class="transport">
+  <label class="timeline"><input id="seek" aria-label="Seek" type="range" min="0" max="100" value="0" step="0.01"></label>
+  <div class="bar">
+   <button type="button" id="prev" aria-label="Previous film" title="Previous film (←)"><svg><use href="#next"/></svg></button>
+   <button type="button" id="toggle" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+   <button type="button" id="nextFilm" aria-label="Next film" title="Next film (→)"><svg><use href="#next"/></svg></button>
+   <span id="clock"><time>00:00</time> / <span></span></span>
+   <button type="button" id="sub" title="Captions" aria-label="Captions" hidden>CC</button>
+   <button type="button" id="sound" aria-label="Mute"><svg><use href="#loud"/></svg></button>
+   <button type="button" id="full" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+  </div>
+ </div>
+ <div id="verse" lang="en" hidden></div>
+ <div id="notice" role="status" hidden></div>
+ <button type="button" id="resume" aria-label="Resume playback" hidden><svg><use href="#play"/></svg></button>
+</dialog>
+</body>
+</html>

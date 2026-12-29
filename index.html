@@ -1237,7 +1237,7 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 }
 </style>
 <link rel="stylesheet" href="assets/borrowed-light/portfolio.css">
-<link rel="stylesheet" href="assets/rotation/rotation.css">
+<link rel="stylesheet" href="assets/rotation/rotation.css?v=screening">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1257,7 +1257,7 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 
 <nav id="nav" aria-label="Primary navigation">
   <a class="nav-logo" href="#hero"><img class="nav-mark" src="assets/images/favicon.svg" alt="" width="64" height="64">TOBY TANG</a>
-  <button class="or-entry" type="button" aria-haspopup="dialog" data-rotation aria-label="On rotation, browse projects as records"><i aria-hidden="true"></i><span>On rotation</span></button>
+  <a href="./On-Rotation.html" id="theatre-link" class="or-entry" aria-label="On Rotation, personal screening room"><i aria-hidden="true"></i><span>On Rotation</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#projects">Selected Work</a></li>
     <li><a href="#about" >About</a></li>
@@ -1672,11 +1672,10 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 <script src="assets/heroscene.js" defer></script>
 <script src="assets/herodrop.js" defer></script>
 <script src="assets/station.js" defer></script>
-<dialog id="crate" aria-label="On rotation, projects by Toby Tang" data-lenis-prevent>
+<dialog id="crate" aria-label="AI Business Simulator film and frame notes" data-lenis-prevent>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol viewBox="0 0 24 24" id="or-arr"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
     <symbol viewBox="0 0 24 24" id="or-x"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol viewBox="0 0 24 24" id="or-go"><path stroke="none" fill="currentColor" d="M5 4c0-1.7 1.5-2.4 3-1.5l13 8q2 1.5 0 3l-13 8c-1.5.9-3 .2-3-1.5Z"/></symbol>
   </svg>
   <div class="or-shell">
     <header class="or-mast">
@@ -1684,45 +1683,9 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
       <div class="or-mode"><i class="or-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>On rotation</div>
       <button class="or-close" id="or-exit" type="button" aria-label="Back to portfolio"><span>Back to portfolio</span><svg aria-hidden="true"><use href="#or-x"/></svg></button>
     </header>
-    <div id="or-browser">
-      <div class="or-show">
-        <div class="or-art">
-          <button type="button" id="or-object" tabindex="-1" aria-label="Play AI Business Simulator">
-            <span class="or-tilt">
-              <span class="or-disc">
-                <canvas width="800" height="800" aria-hidden="true"></canvas>
-              </span>
-              <span class="or-case" aria-hidden="true">
-                <img id="or-image" alt="" draggable="false">
-                <span class="or-obi"><strong id="or-no">01</strong><span id="or-spine">AI Business Simulator</span><i></i><b>TT</b></span>
-                <span class="or-foil"></span>
-              </span>
-            </span>
-          </button>
-        </div>
-        <div class="or-copy">
-          <div aria-live="polite" aria-atomic="true">
-            <div class="or-meta"><span id="or-counter">01 / 07</span><i></i><span id="or-genre">Product design</span></div>
-            <h2 class="or-title"><span id="or-name">AI Business Simulator</span><span class="or-stop">.</span></h2>
-          </div>
-          <p id="or-story"><span id="or-copytext"></span> <button type="button" id="or-project" hidden>View project <span aria-hidden="true">→</span></button></p>
-          <div class="or-actions">
-            <button id="or-cta" type="button" class="or-main" autofocus><svg aria-hidden="true"><use href="#or-go"/></svg><span>Play film</span><em>0:38</em></button>
-            <button id="or-notes" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Frame notes</button>
-          </div>
-        </div>
-      </div>
-      <div class="or-shelf" role="group" aria-label="Choose a project">
-        <div class="or-shelf-head"><span>Record collection</span><i></i><span class="or-hint">Use ← → to browse</span>
-          <button id="or-prev" type="button" aria-label="Previous record"><svg aria-hidden="true"><use href="#or-arr"/></svg></button>
-          <button id="or-next" type="button" aria-label="Next record"><svg aria-hidden="true"><use href="#or-arr"/></svg></button>
-        </div>
-        <div class="or-scroll" data-lenis-prevent><div class="or-list"></div></div>
-      </div>
-    </div>
-    <div id="or-cinema" class="or-biz" hidden>
+    <div id="or-cinema" class="or-biz">
       <div class="or-tools">
-        <button id="or-back" type="button"><svg aria-hidden="true"><use href="#or-arr"/></svg>Collection</button>
+        <a id="or-back" href="./On-Rotation.html" aria-label="All films in the screening room"><svg aria-hidden="true"><use href="#or-arr"/></svg>All films</a>
         <div class="or-versions">
           <div class="or-fmt" role="group" aria-label="Film format">
           <button id="or-wide" type="button" aria-pressed="true"><i></i>16:9</button>
@@ -1768,7 +1731,6 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
   </div>
 </dialog>
 
-<script src="assets/rotation/pressing.js" defer></script>
-<script src="assets/rotation/rotation.js" defer></script>
+<script src="assets/rotation/rotation.js?v=screening" defer></script>
 </body>
 </html>
