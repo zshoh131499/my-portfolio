@@ -28,7 +28,7 @@
     {cx:.68,w:.52,ar:1.78,ry:-10,rx:4,cl:.06,cw:.33},
     {cx:.36,w:.56,ar:2.2,ry:9,rx:3,cl:.68,cw:.26},
     {cx:.688,w:.51,ar:1.6,ry:-9,rx:2,cl:.06,cw:.325},
-    {cx:.33,w:.5,ar:1.6,ry:12,rx:3,cl:.62,cw:.32}
+    {cx:.33,w:.5,ar:16/9,ry:5,rx:1,cl:.62,cw:.32}
   ];
   /* Satellite anchors relative to the window box, kept on the side away from the copy. */
   var SAT_RIGHT=[{x:.98,y:.44,d:1},{x:.74,y:1.01,d:.55},{x:.66,y:-.03,d:.3}];
@@ -41,6 +41,31 @@
   var UNITS=(N-1)+.7;
   var built=null;
   var jump=null;     /* goTo of the live stage, for links to a single project */
+
+  // Share one silent preview between the responsive card and the pinned stage.
+  // An inactive slide is transparent but can still intersect the viewport.
+  var preview=grid.querySelector('video[data-preview-src]');
+  var previewInView=false;
+  function syncPreview(){
+    if(!preview)return;
+    var active=!root.classList.contains('has-stage')||preview.parentNode.classList.contains('is-film');
+    if(!active||!previewInView||document.hidden||reduceQuery.matches||
+       (siteMotion&&!siteMotion.isAllowed())||document.body.classList.contains('lightbox-open')){
+      if(!preview.paused)preview.pause();
+      return;
+    }
+    if(!preview.hasAttribute('src'))preview.src=preview.dataset.previewSrc;
+    if(preview.paused)preview.play().catch(function(){ /* Leave the poster and full player available. */ });
+  }
+  if(preview&&'IntersectionObserver' in window){
+    preview.muted=true;
+    new IntersectionObserver(function(entries){
+      previewInView=entries[entries.length-1].intersectionRatio>=.25;
+      syncPreview();
+    },{threshold:[0,.25]}).observe(preview);
+    if(siteMotion)siteMotion.subscribe(syncPreview);
+    window.addEventListener('pageshow',syncPreview);
+  }
 
   function clamp(v,a,b){return v<a?a:v>b?b:v;}
   function lerp(a,b,k){return a+(b-a)*k;}
@@ -89,7 +114,9 @@
       if(label)Object.keys(ACCENTS).forEach(function(key){if(label.classList.contains(key))accent=ACCENTS[key];});
 
       var bloom=project.id==='proj-borrowed-light';
-      var slide=el(bloom?'video':'img','stage-slide');
+      var film=preview&&thumb===preview.parentNode;
+      var slide=film?preview:el(bloom?'video':'img','stage-slide');
+      if(film)slide.classList.add('stage-slide');
       if(bloom){
         slide.muted=true;
         slide.loop=true;
@@ -106,7 +133,7 @@
       slide.draggable=false;
       win.appendChild(slide);
       var glow=el('img','stage-glow');
-      glow.src=bloom?slide.poster:slide.src;
+      glow.src=bloom||film?slide.poster:slide.src;
       glow.alt='';
       glow.style.setProperty('--ax',(pose.cx*100).toFixed(0)+'%');
       ambient.appendChild(glow);
@@ -132,11 +159,13 @@
       sticky.appendChild(panel);
 
       var anchors=pose.cx>.5?SAT_RIGHT:SAT_LEFT;
+      var gallery=Array.prototype.slice.call(project.querySelectorAll('.gallery-thumb'));
       /* data-stage-sats caps the satellites: a collage card already shows several works in its window. */
       var satLimit=project.hasAttribute('data-stage-sats')?Number(project.getAttribute('data-stage-sats'))||0:anchors.length;
-      var sats=Array.prototype.slice.call(project.querySelectorAll('.gallery-thumb')).slice(0,Math.min(anchors.length,satLimit)).map(function(source,k){
+      // Keep the full gallery below the film so the labels remain readable.
+      var sats=(film?gallery:gallery.slice(0,Math.min(anchors.length,satLimit))).map(function(source,k){
         var image=source.querySelector('img');
-        var sat=el('button','stage-sat','<span></span>');
+        var sat=el('button',film?'stage-sat film-still':'stage-sat','<span></span>');
         sat.type='button';
         sat.setAttribute('aria-label',source.getAttribute('aria-label')||'Open image');
         var copyImage=el('img');
@@ -149,11 +178,11 @@
         sat.addEventListener('click',function(){proxy(source,sat);});
         sticky.appendChild(sat);
         var ratio=(Number(image.getAttribute('width'))||4)/(Number(image.getAttribute('height'))||3);
-        return {node:sat,anchor:anchors[k],ratio:ratio,x:0,y:0,w:0,h:0,on:null};
+        return {node:sat,anchor:film?{d:0}:anchors[k],ratio:ratio,x:0,y:0,w:0,h:0,on:null};
       });
 
       return {
-        project:project,thumb:thumb,slide:slide,chip:chip,panel:panel,sats:sats,pose:pose,accent:accent,glow:glow,ghost:ghost,
+        project:project,thumb:thumb,slide:slide,film:film,chip:chip,panel:panel,sats:sats,pose:pose,accent:accent,glow:glow,ghost:ghost,
         fromRight:index>0&&pose.cx<POSES[(index-1)%POSES.length].cx,side:pose.cl<.5?-1:1,
         name:project.getAttribute('data-stage-label')||(title?title.textContent:'Project '+(index+1)),
         title:title?title.textContent:'project',
@@ -214,6 +243,7 @@
     win.addEventListener('click',function(event){
       if(drag.eat){drag.eat=false;event.preventDefault();return;}
       var chapter=chapters[clamp(Math.round(xs),0,N-1)];
+      if(chapter.film){chapter.thumb.click();return;}
       if(chapter.thumb)proxy(chapter.thumb,win);
     });
 
@@ -225,15 +255,22 @@
         var pose=chapter.pose;
         var w=Math.min(pose.w*vw,maxH*pose.ar);
         var h=w/pose.ar;
-        chapter.box={w:w,h:h,x:pose.cx*vw-w/2,y:vh*.5-h/2};
+        chapter.box={w:w,h:h,x:pose.cx*vw-w/2,y:vh*.5-h/2-(chapter.film?Math.min(42,vh*.05):0)};
         chapter.panel.style.left=(pose.cl*vw).toFixed(1)+'px';
         chapter.panel.style.width=(pose.cw*vw).toFixed(1)+'px';
         chapter.panelH=chapter.panel.offsetHeight||vh*.5;
-        chapter.sats.forEach(function(sat){
-          sat.w=sat.ratio<1?satW*.72:satW;
-          sat.h=Math.min(sat.w/sat.ratio,satW*1.35);
-          sat.x=chapter.box.x+sat.anchor.x*w-sat.w/2;
-          sat.y=chapter.box.y+sat.anchor.y*h-sat.h/2;
+        chapter.sats.forEach(function(sat,index){
+          if(chapter.film){
+            sat.w=Math.min(w*.149,vh*.12,122);
+            sat.h=Math.max(44,sat.w*.56);
+            sat.x=pose.cx*vw+(index-(chapter.sats.length-1)/2)*(sat.w+10)-sat.w/2;
+            sat.y=chapter.box.y+h+Math.max(19,h*.065);
+          }else{
+            sat.w=sat.ratio<1?satW*.72:satW;
+            sat.h=Math.min(sat.w/sat.ratio,satW*1.35);
+            sat.x=chapter.box.x+sat.anchor.x*w-sat.w/2;
+            sat.y=chapter.box.y+sat.anchor.y*h-sat.h/2;
+          }
           sat.node.style.width=sat.w.toFixed(1)+'px';
           sat.node.style.height=sat.h.toFixed(1)+'px';
         });
@@ -345,8 +382,14 @@
           else pill.removeAttribute('aria-current');
         });
         var isBloom=chapters[active].project.id==='proj-borrowed-light';
+        var isFilm=chapters[active].film;
         win.classList.toggle('is-bloom',isBloom);
-        win.setAttribute('aria-label',isBloom?'Enter Borrowed Light':'Open '+chapters[active].title+' image preview');
+        win.classList.toggle('is-film',!!isFilm);
+        if(isFilm)win.setAttribute('aria-haspopup','dialog');
+        else win.removeAttribute('aria-haspopup');
+        win.setAttribute('aria-label',isFilm?chapters[active].thumb.getAttribute('aria-label'):
+          isBloom?'Enter Borrowed Light':'Open '+chapters[active].title+' image preview');
+        syncPreview();
       }
     }
 
@@ -643,8 +686,16 @@
       window.removeEventListener('pointerup',onUp);
       window.removeEventListener('resize',onResize);
       document.removeEventListener('keydown',onKey);
+      chapters.forEach(function(chapter){
+        if(!chapter.film)return;
+        preview.pause();
+        preview.classList.remove('stage-slide');
+        preview.removeAttribute('style');
+        chapter.thumb.prepend(preview);
+      });
       root.classList.remove('has-stage');
       stage.remove();
+      syncPreview();
     };
   }
 

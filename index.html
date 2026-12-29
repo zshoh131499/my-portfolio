@@ -1237,7 +1237,7 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 }
 </style>
 <link rel="stylesheet" href="assets/borrowed-light/portfolio.css">
-<link rel="stylesheet" href="assets/rotation/rotation.css?v=screening">
+<link rel="stylesheet" href="assets/rotation/rotation.css?v=preview">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1477,13 +1477,14 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
               <a href="https://github.com/zhouheng0118/AI-Business-Simulator" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">GitHub <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
             </div>
           </div>
-          <button class="proj-thumb" type="button" aria-label="Open AI Business Simulator image preview">
-            <img id="bizsim-hero" src="assets/images/ai-business-simulator-hero.webp" alt="AI Business Simulator case library interface" width="2000" height="1007" loading="lazy" decoding="async">
+          <button class="proj-thumb" type="button" data-rotation="play" data-film="bizsim" aria-haspopup="dialog" aria-label="Play the full AI Business Simulator film, 38 seconds">
+            <video muted loop playsinline preload="none" data-preview-src="assets/rotation/simulator-preview.mp4" poster="assets/rotation/16x9-sent.jpg" width="1280" height="720" aria-hidden="true"></video>
             <span class="proj-label label-ai">Prototype · AI Product</span>
           </button>
         </div>
         <div class="proj-gallery" role="group" aria-label="AI Business Simulator image gallery">
-          <button class="gallery-thumb active" type="button" aria-label="Open AI Business Simulator case detail" aria-pressed="true"><img src="assets/images/ai-business-simulator-case-detail.webp" alt="AI Business Simulator case detail view" width="839" height="1267" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator case library" aria-pressed="false"><img src="assets/images/ai-business-simulator-hero.webp" alt="AI Business Simulator case library interface" width="2000" height="1007" loading="lazy" decoding="async"></button>
+          <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator case detail" aria-pressed="false"><img src="assets/images/ai-business-simulator-case-detail.webp" alt="AI Business Simulator case detail view" width="839" height="1267" loading="lazy" decoding="async"></button>
           <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator CFO agent interview" aria-pressed="false"><img src="assets/images/ai-business-simulator-cfo-agent.webp" alt="AI Business Simulator CFO agent interview" width="2000" height="1007" loading="lazy" decoding="async"></button>
           <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator instructor dashboard" aria-pressed="false"><img src="assets/images/ai-business-simulator-instructor-dashboard.webp" alt="AI Business Simulator instructor dashboard" width="2000" height="1035" loading="lazy" decoding="async"></button>
           <button class="gallery-thumb" type="button" aria-label="Open AI Business Simulator creation form" aria-pressed="false"><img src="assets/images/ai-business-simulator-create-simulation.webp" alt="AI Business Simulator creation form" width="2000" height="759" loading="lazy" decoding="async"></button>
@@ -1663,7 +1664,7 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script src="assets/enhance.js" defer></script>
-<script src="assets/stage.js" defer></script>
+<script src="assets/stage.js?v=preview" defer></script>
 <script src="assets/borrowed-light/portfolio.js" defer></script>
 <script src="assets/sections.js" defer></script>
 <script src="assets/signal.js" defer></script>
@@ -1731,6 +1732,6 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
   </div>
 </dialog>
 
-<script src="assets/rotation/rotation.js?v=screening" defer></script>
+<script src="assets/rotation/rotation.js?v=preview" defer></script>
 </body>
 </html>

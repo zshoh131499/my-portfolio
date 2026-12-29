@@ -8,6 +8,21 @@
 @media(max-width:425px){#nav{padding-inline:15px}#nav .nav-logo{font-size:1.08rem}}
 @media(max-width:359px){#nav .nav-logo{font-size:14px;gap:3px}#nav #theatre-link{font-size:.55rem;gap:5px}}
 
+/* The film already includes labels and captions. Keep its full 16:9 frame visible. */
+#proj-bizsim .proj-thumb{aspect-ratio:16/9;align-self:center;min-height:0;background:black}
+#proj-bizsim .proj-thumb video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#proj-bizsim .proj-thumb :is(.project-fx,.proj-label),
+.stage-window.is-film :is(.stage-chips,.stage-glare,.stage-hint){display:none}
+.stage-window.is-film{background:black}
+.stage-window.is-film video[data-preview-src]{object-fit:contain;background:black}
+.stage-sat.film-still>span{animation:none;border-radius:6px;box-shadow:0 6px 16px #02052452}
+.stage-sat.film-still img{opacity:.8;transition:opacity var(--motion-base)}
+.stage-sat.film-still:is(:hover,:focus-visible) img{opacity:1}
+@media(max-width:900px){
+  #proj-bizsim .proj-thumb{width:calc(100% + 3rem)}
+  #proj-bizsim .proj-info::before{top:0}
+}
+
 /* Case study chapter player */
 html body #crate,html body #crate *{cursor:auto!important}
 html body #crate :is(button,a,summary),html body #crate button *{cursor:pointer!important}

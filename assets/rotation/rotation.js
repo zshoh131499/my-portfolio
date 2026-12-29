@@ -225,7 +225,8 @@
   }
   function openChapters(button){
     if(box.open)return;
-    opener=button;
+    // The pinned preview forwards activation to the original card.
+    opener=button?.matches('.proj-thumb') ? document.querySelector('.stage-window.is-film')||button : button;
     document.body.classList.add('rotation-open','lightbox-open');
     box.classList.toggle('or-quiet',!!quiet());
     box.showModal();
@@ -249,5 +250,16 @@
     else if(box.open&&!opener)closeChapters();
   }
   window.addEventListener('hashchange',openRequested);
+  function locateCard(){
+    if(location.hash!=='#proj-bizsim')return;
+    const project=document.getElementById('proj-bizsim');
+    requestAnimationFrame(()=>{
+      if(project&&!window.siteStage?.show(project,true)){
+        project.scrollIntoView({block:project.offsetHeight>innerHeight-80?'start':'center',behavior:'instant'});
+      }
+    });
+  }
+  window.addEventListener('load',locateCard);
+  window.addEventListener('hashchange',locateCard);
   openRequested();
 })();
