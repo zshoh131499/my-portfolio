@@ -364,7 +364,7 @@ document.addEventListener('click',function(event){
   }
 
   var projectImageButton=event.target.closest('.proj-thumb');
-  if(projectImageButton){openLightbox(projectImageButton,projectImageButton.querySelector('img'));return;}
+  if(projectImageButton&&!projectImageButton.matches('a[href]')){openLightbox(projectImageButton,projectImageButton.querySelector('img'));return;}
 
   if(event.target.closest('#lightboxPrev')){stepLightbox(-1);return;}
   if(event.target.closest('#lightboxNext')){stepLightbox(1);return;}

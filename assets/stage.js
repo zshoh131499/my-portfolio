@@ -27,7 +27,8 @@
     {cx:.30,w:.27,ar:.8,ry:15,rx:2,cl:.52,cw:.36},
     {cx:.68,w:.52,ar:1.78,ry:-10,rx:4,cl:.06,cw:.33},
     {cx:.36,w:.56,ar:2.2,ry:9,rx:3,cl:.68,cw:.26},
-    {cx:.67,w:.5,ar:1.6,ry:-12,rx:3,cl:.06,cw:.33}
+    {cx:.688,w:.51,ar:1.6,ry:-9,rx:2,cl:.06,cw:.325},
+    {cx:.33,w:.5,ar:1.6,ry:12,rx:3,cl:.62,cw:.32}
   ];
   /* Satellite anchors relative to the window box, kept on the side away from the copy. */
   var SAT_RIGHT=[{x:.98,y:.44,d:1},{x:.74,y:1.01,d:.55},{x:.66,y:-.03,d:.3}];
@@ -87,8 +88,17 @@
       var accent=[0,212,255];
       if(label)Object.keys(ACCENTS).forEach(function(key){if(label.classList.contains(key))accent=ACCENTS[key];});
 
-      var slide=el('img','stage-slide');
-      if(hero){
+      var bloom=project.id==='proj-borrowed-light';
+      var slide=el(bloom?'video':'img','stage-slide');
+      if(bloom){
+        slide.muted=true;
+        slide.loop=true;
+        slide.playsInline=true;
+        slide.preload='none';
+        slide.poster=hero.getAttribute('src');
+        slide.dataset.bloomLoop='';
+        slide.setAttribute('aria-hidden','true');
+      }else if(hero){
         slide.src=hero.dataset.lightboxSrc||hero.getAttribute('src');
         slide.alt=hero.dataset.lightboxAlt||hero.alt;
       }
@@ -96,7 +106,7 @@
       slide.draggable=false;
       win.appendChild(slide);
       var glow=el('img','stage-glow');
-      glow.src=slide.src;
+      glow.src=bloom?slide.poster:slide.src;
       glow.alt='';
       glow.style.setProperty('--ax',(pose.cx*100).toFixed(0)+'%');
       ambient.appendChild(glow);
@@ -285,7 +295,7 @@
         var cut=((1-reveal)*100).toFixed(2)+'%';
         chapter.slide.style.opacity=reveal>0?'1':'0';
         chapter.slide.style.clipPath=reveal>=1||reveal<=0?'none':(chapter.fromRight?'inset(0 0 0 '+cut+')':'inset(0 '+cut+' 0 0)');
-        chapter.slide.style.transform='translateX('+((1-reveal)*(chapter.fromRight?5:-5)+clamp(d,0,1)*(chapters[Math.min(N-1,index+1)].fromRight?-4:4)).toFixed(2)+'%) scale('+(1.1+.04*clamp(Math.abs(d),0,1)).toFixed(4)+')';
+        chapter.slide.style.transform='translateX('+((1-reveal)*(chapter.fromRight?5:-5)+clamp(d,0,1)*(chapters[Math.min(N-1,index+1)].fromRight?-4:4)).toFixed(2)+'%) scale('+((chapter.slide.tagName==='VIDEO'?1:1.1)+.04*clamp(Math.abs(d),0,1)).toFixed(4)+')';
         var near=clamp(1-Math.abs(d)/.7,0,1)*ks;
         chapter.glow.style.opacity=(near*.6).toFixed(3);
         chapter.ghost.style.opacity=near.toFixed(3);
@@ -334,7 +344,9 @@
           if(index===active)pill.setAttribute('aria-current','true');
           else pill.removeAttribute('aria-current');
         });
-        win.setAttribute('aria-label','Open '+chapters[active].title+' image preview');
+        var isBloom=chapters[active].project.id==='proj-borrowed-light';
+        win.classList.toggle('is-bloom',isBloom);
+        win.setAttribute('aria-label',isBloom?'Enter Borrowed Light':'Open '+chapters[active].title+' image preview');
       }
     }
 
@@ -511,15 +523,21 @@
       if(!on&&raf){window.cancelAnimationFrame(raf);raf=0;}
     }
 
-    function scrollToUnit(u){
+    function scrollToUnit(u,instant){
       var rect=stage.getBoundingClientRect();
       var top=rect.top+window.scrollY+(u/UNITS)*(rect.height-vh);
+      if(instant){
+        var lenis=window.siteEnhance&&window.siteEnhance.lenis&&window.siteEnhance.lenis();
+        if(lenis)lenis.scrollTo(top,{immediate:true});
+        else window.scrollTo({top:top,behavior:'instant'});
+        return;
+      }
       var handled=Boolean(window.siteEnhance&&typeof window.siteEnhance.scrollTo==='function'&&window.siteEnhance.scrollTo(top,true));
       if(!handled)window.scrollTo({top:top,behavior:'smooth'});
     }
-    function goTo(index){
+    function goTo(index,instant){
       index=clamp(index,0,N-1);
-      scrollToUnit(index+(index<N-1?.3:.35));
+      scrollToUnit(index+(index<N-1?.3:.35),instant);
     }
     function pinned(){
       var rect=stage.getBoundingClientRect();
@@ -651,10 +669,10 @@
   window.siteStage={
     isActive:function(){return Boolean(built);},
     /* Scroll the pinned stage to one project's chapter. False when the grid is showing. */
-    show:function(project){
+    show:function(project,instant){
       var index=projects.indexOf(project);
       if(!jump||index<0)return false;
-      jump(index);
+      jump(index,instant);
       return true;
     }
   };

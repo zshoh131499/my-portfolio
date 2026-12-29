@@ -1,0 +1,34 @@
+/* Eclipse opens in landscape. First Bloom keeps its 4:5 print frame. */
+#proj-borrowed-light{grid-column:1/-1}
+#proj-borrowed-light .proj-top{display:grid;grid-template-columns:1fr min(54%,48rem);align-items:center}
+#proj-borrowed-light .proj-thumb{grid-area:1/2;aspect-ratio:16/10;width:100%;min-height:0;margin:0;background:#280709}
+#proj-borrowed-light .proj-thumb :is(img,video){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none!important;scale:1;filter:none}
+#proj-borrowed-light .proj-thumb::after,.stage-window.is-bloom::after{content:"";position:absolute;inset:8% auto auto 6%;width:20%;aspect-ratio:321/198;background:url(wordmark.svg) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 4px #37040d99)}
+#proj-borrowed-light .proj-label,.stage-window.is-bloom :is(.stage-chips,.stage-hint,.stage-glare){display:none}
+#proj-borrowed-light .bloom-info{padding:clamp(2rem,5vw,5rem);max-width:42rem}
+#proj-borrowed-light h3{font-size:clamp(2.2rem,4vw,3.4rem)}
+.bloom-info .proj-link.featured-primary{background:#ffb898;color:#1b0910}
+.bloom-info .proj-link.featured-primary:hover{background:#ffd6b7}
+.bloom-info button.proj-link{background:none;border:0;color:#ffd8c8;font:500 .78rem var(--font-mono);padding:.75rem 0;cursor:pointer}
+.bloom-info button.proj-link:hover{color:white;text-decoration:underline;text-underline-offset:.28em}
+.bloom-info .proj-tags{display:flex;flex-wrap:wrap}
+@media(min-width:1024px) and (max-width:1260px){.stage-rail button{padding-inline:.65rem}}
+@media(max-width:900px){
+ #proj-borrowed-light .proj-top{display:flex}
+ #proj-borrowed-light .proj-thumb{width:calc(100% + 3rem);margin:0 -1.5rem;align-self:center}
+ #proj-borrowed-light .bloom-info{padding:1.65rem 0 0;width:100%;max-width:none}
+ #proj-borrowed-light h3{font-size:clamp(1.9rem,8.6vw,2.8rem)}
+}
+@media(max-width:620px){
+ .bloom-info button.proj-link{border:1px solid rgba(255,216,200,.24)}
+ .bloom-info .featured-actions{grid-template-columns:1fr 1fr}
+ .bloom-info .featured-actions .proj-link{padding:.58rem .32rem;font-size:.7rem}
+}
+@media(max-width:359px){.bloom-info .featured-actions{grid-template-columns:1fr}}
+.bloom-cinema{margin:auto;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;padding:1.5rem;background:radial-gradient(ellipse at center,#320b10,#0c060e 75%);color:#ffebd8;border:0}
+.bloom-cinema[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem}
+.bloom-cinema::backdrop{background:#0c060e}
+.bloom-cinema video{display:block;max-width:100%;max-height:calc(100% - 4rem);aspect-ratio:4/5;object-fit:contain}
+.bloom-cinema footer{width:min(100%,72vh);padding:0;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.bloom-cinema :is(a,button){display:inline-flex;align-items:center;min-height:44px;font:500 .8rem var(--font-mono);color:#ffcfb5;text-decoration:none;border:0;background:none;cursor:pointer}
+.bloom-cinema :is(a,button):hover{text-decoration:underline;text-underline-offset:.28em;color:white}
