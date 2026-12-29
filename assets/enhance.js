@@ -74,7 +74,7 @@
     var ctas=$('.hero-cta .btn',hero);
     var corner=[hero.querySelector('.hero-motion-toggle'),hero.querySelector('.hero-motion-caption')].filter(Boolean);
     var video=hero.querySelector('.hero-video');
-    var navItems=$('.nav-logo, .nav-links li, .menu-btn');
+    var navItems=$('.nav-logo, .or-entry, .nav-links li, .menu-btn');
 
     var tl=gsap.timeline({
       defaults:{ease:EASE_OUT},
@@ -218,7 +218,7 @@
     state.baseTriggers.forEach(function(trigger){trigger.kill();});
     state.baseTweens=[];state.baseTriggers=[];
     state.heroMasks.forEach(function(mask){mask.classList.add('is-open');});
-    gsap.set('.hero-tag, .hero h1 .line, .role-pill, .hero-desc, .hero-cta .btn, .hero-motion-toggle, .hero-motion-caption, .nav-logo, .nav-links li, .menu-btn, .proj, .proj-thumb, .proj-thumb img, .proj-info > *, .proj-gallery, .stag, .section-note, .about-text p, .about-card, .exp-card, .edu-card, .signal-intro, .contact-desc, .contact-btns a, .contact-row, .contact-meta, .timeline-progress, .scroll-progress',{clearProps:'all'});
+    gsap.set('.hero-tag, .hero h1 .line, .role-pill, .hero-desc, .hero-cta .btn, .hero-motion-toggle, .hero-motion-caption, .nav-logo, .or-entry, .nav-links li, .menu-btn, .proj, .proj-thumb, .proj-thumb img, .proj-info > *, .proj-gallery, .stag, .section-note, .about-text p, .about-card, .exp-card, .edu-card, .signal-intro, .contact-desc, .contact-btns a, .contact-row, .contact-meta, .timeline-progress, .scroll-progress',{clearProps:'all'});
     root.classList.remove('is-enhanced');
   }
 

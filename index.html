@@ -1237,6 +1237,7 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 }
 </style>
 <link rel="stylesheet" href="assets/borrowed-light/portfolio.css">
+<link rel="stylesheet" href="assets/rotation/rotation.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1256,6 +1257,7 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 
 <nav id="nav" aria-label="Primary navigation">
   <a class="nav-logo" href="#hero"><img class="nav-mark" src="assets/images/favicon.svg" alt="" width="64" height="64">TOBY TANG</a>
+  <button class="or-entry" type="button" aria-haspopup="dialog" data-rotation aria-label="On rotation, browse projects as records"><i aria-hidden="true"></i><span>On rotation</span></button>
   <ul class="nav-links" id="navLinks">
     <li><a href="#projects">Selected Work</a></li>
     <li><a href="#about" >About</a></li>
@@ -1469,7 +1471,8 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
             <div class="proj-case-meta"><div><span>Role</span><strong>Product Design / Front-end</strong></div><div><span>Challenge</span><strong>Active case learning</strong></div><div><span>Outcome</span><strong>Live AI prototype</strong></div></div>
             <div class="proj-tags"><span>Product Strategy</span><span>Multi-Agent UX</span><span>React</span><span>FastAPI</span></div>
             <div class="featured-actions">
-              <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/ai-business-simulator" class="proj-link featured-primary" target="_blank" rel="noopener noreferrer">Read Case Study <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
+              <button type="button" class="proj-link or-watch" data-rotation="play" data-film="bizsim" aria-haspopup="dialog" aria-label="Play AI Business Simulator film">▶ Play film</button>
+              <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/ai-business-simulator" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">Read Case Study <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
               <a href="https://bizsimai.vercel.app/" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">Live Demo <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
               <a href="https://github.com/zhouheng0118/AI-Business-Simulator" class="proj-link featured-secondary" target="_blank" rel="noopener noreferrer">GitHub <span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a>
             </div>
@@ -1669,5 +1672,103 @@ html[data-motion-profile="static"] .scroll-clock{display:none}
 <script src="assets/heroscene.js" defer></script>
 <script src="assets/herodrop.js" defer></script>
 <script src="assets/station.js" defer></script>
+<dialog id="crate" aria-label="On rotation, projects by Toby Tang" data-lenis-prevent>
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol viewBox="0 0 24 24" id="or-arr"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="or-x"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="or-go"><path stroke="none" fill="currentColor" d="M5 4c0-1.7 1.5-2.4 3-1.5l13 8q2 1.5 0 3l-13 8c-1.5.9-3 .2-3-1.5Z"/></symbol>
+  </svg>
+  <div class="or-shell">
+    <header class="or-mast">
+      <div class="or-brand"><img src="assets/images/favicon.svg" width="34" height="34" alt="">TOBY TANG</div>
+      <div class="or-mode"><i class="or-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>On rotation</div>
+      <button class="or-close" id="or-exit" type="button" aria-label="Back to portfolio"><span>Back to portfolio</span><svg aria-hidden="true"><use href="#or-x"/></svg></button>
+    </header>
+    <div id="or-browser">
+      <div class="or-show">
+        <div class="or-art">
+          <button type="button" id="or-object" tabindex="-1" aria-label="Play AI Business Simulator">
+            <span class="or-tilt">
+              <span class="or-disc">
+                <canvas width="800" height="800" aria-hidden="true"></canvas>
+              </span>
+              <span class="or-case" aria-hidden="true">
+                <img id="or-image" alt="" draggable="false">
+                <span class="or-obi"><strong id="or-no">01</strong><span id="or-spine">AI Business Simulator</span><i></i><b>TT</b></span>
+                <span class="or-foil"></span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="or-copy">
+          <div aria-live="polite" aria-atomic="true">
+            <div class="or-meta"><span id="or-counter">01 / 07</span><i></i><span id="or-genre">Product design</span></div>
+            <h2 class="or-title"><span id="or-name">AI Business Simulator</span><span class="or-stop">.</span></h2>
+          </div>
+          <p id="or-story"><span id="or-copytext"></span> <button type="button" id="or-project" hidden>View project <span aria-hidden="true">→</span></button></p>
+          <div class="or-actions">
+            <button id="or-cta" type="button" class="or-main" autofocus><svg aria-hidden="true"><use href="#or-go"/></svg><span>Play film</span><em>0:38</em></button>
+            <button id="or-notes" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Frame notes</button>
+          </div>
+        </div>
+      </div>
+      <div class="or-shelf" role="group" aria-label="Choose a project">
+        <div class="or-shelf-head"><span>Record collection</span><i></i><span class="or-hint">Use ← → to browse</span>
+          <button id="or-prev" type="button" aria-label="Previous record"><svg aria-hidden="true"><use href="#or-arr"/></svg></button>
+          <button id="or-next" type="button" aria-label="Next record"><svg aria-hidden="true"><use href="#or-arr"/></svg></button>
+        </div>
+        <div class="or-scroll" data-lenis-prevent><div class="or-list"></div></div>
+      </div>
+    </div>
+    <div id="or-cinema" class="or-biz" hidden>
+      <div class="or-tools">
+        <button id="or-back" type="button"><svg aria-hidden="true"><use href="#or-arr"/></svg>Collection</button>
+        <div class="or-versions">
+          <div class="or-fmt" role="group" aria-label="Film format">
+          <button id="or-wide" type="button" aria-pressed="true"><i></i>16:9</button>
+          <button id="or-phone" type="button" aria-pressed="false"><i></i>9:16</button>
+          </div>
+        </div>
+      </div>
+      <div class="or-projection">
+        <div class="or-screen">
+          <video controls playsinline preload="none" aria-label="AI Business Simulator, a 38-second case study with five AI agents and a student investigating Spotify in India" aria-describedby="or-summary"></video>
+          <p id="or-error" hidden role="status">The film couldn’t load. <a href="assets/rotation/ai-business-simulator-16x9.mp4">Open the MP4</a></p>
+        </div>
+        <div class="or-sheet">
+          <div class="or-meta"><span id="or-filmname">AI Business Simulator</span> <i></i> <span>2026</span></div>
+          <h2>Frame notes<span class="or-stop">.</span></h2>
+          <p class="or-sub">Pick a cut to pause on that frame.</p>
+          <div id="or-cuts"></div>
+          <p id="or-method"></p>
+          <details id="or-summary"><summary>Film description &amp; credits</summary>
+            <div id="or-sim-caption">
+              <div class="or-transcript"><ol>
+                <li><time>00:00</time> Spotify in India. Stay or exit?</li>
+                <li><time>00:04</time> Five AI agents appear on the case sheet.</li>
+                <li><time>00:11</time> Only 3% pay. The CEO asks you to find out why. Three arrows show your questions for the CFO, Local Expert and Customer Rep.</li>
+                <li><time>00:14</time> The CFO says 15% of listeners must pay to break even.</li>
+                <li><time>00:18</time> The Customer Rep says some listeners might pay for podcasts.</li>
+                <li><time>00:20</time> The Local Expert calls for more shows in regional languages.</li>
+                <li><time>00:22</time> The answers converge in your report. You cite the 15% break-even target and propose testing regional podcasts.</li>
+                <li><time>00:24</time> The CEO verifies your findings and asks you to investigate delays with the Head of Operations.</li>
+                <li><time>00:26</time> The Head of Operations explains that royalty disputes are holding up 12% of the Bollywood catalog.</li>
+                <li><time>00:28</time> The CEO checks “Royalties” and “12%” and sends the completed report to you. Stay and Exit appear. A cursor clicks Stay. A blue light carries your answer back to the CEO.</li>
+                <li><time>00:31</time> The CEO sends Stay to the CFO, Operations, Customer Rep and Local Expert. Each portrait lights up and receives a green check.</li>
+                <li><time>00:34</time> The checks follow four colored paths back to the CEO and merge into one. “All confirmed” holds beneath the CEO.</li>
+                <li><time>00:36</time> The check and four colored lines fold into the AI Business Simulator logo. The logo pulses once on the final beat. Its soft glow fades with the music. Five AI agents. One decision. Yours.</li>
+              </ol></div>
+              <p>I designed the case experience and built the front end for <a href="https://github.com/zhouheng0118/AI-Business-Simulator" target="_blank" rel="noopener noreferrer">BizSimAI</a>. This film uses the project’s case sheet, portraits and interview components. I condensed the dialogue for the film. The figures come from the <a href="https://github.com/zhouheng0118/AI-Business-Simulator/blob/b8be302da790a466de14835237f528b9733df582/seeds.sql" target="_blank" rel="noopener noreferrer">classroom case</a>.</p>
+              <p>Motion design in Metal and Core Text. The original 120 BPM instrumental was generated with Sound.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/rotation/pressing.js" defer></script>
+<script src="assets/rotation/rotation.js" defer></script>
 </body>
 </html>
